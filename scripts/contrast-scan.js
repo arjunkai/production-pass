@@ -93,7 +93,9 @@
     let note = "";
     for (let i = skipFirst ? 1 : 0; i < stack.length; i++) {
       const s = getComputedStyle(stack[i]);
-      if (s.backgroundImage !== "none" && !note) note = "image or gradient behind: check by eye";
+      // A form control's own background image is its chevron or check mark, not a picture behind text.
+      const control = stack[i].matches("select, input, textarea, button");
+      if (s.backgroundImage !== "none" && !control && !note) note = "image or gradient behind: check by eye";
       const c = rgba(s.backgroundColor);
       const a = c[3] * Number(s.opacity);
       if (a > 0) layers.push([c[0], c[1], c[2], a]);
@@ -115,7 +117,10 @@
     return s;
   }
   function disabled(el) {
-    return !!el.closest(":disabled, [aria-disabled='true'], [inert]");
+    if (el.closest(":disabled, [aria-disabled='true'], [inert]")) return true;
+    // The label of a disabled control is disabled too (lessons.md, 65).
+    const label = el.closest("label");
+    return !!label?.querySelector(":disabled") || !!(label?.control && label.control.disabled);
   }
 
   const textFails = [];
@@ -223,7 +228,8 @@
   const strip = (rows) => rows.map(({ node, ...rest }) => rest);
   console.log(
     `contrast-scan: ${textChecked} texts checked, ${textFails.filter((f) => f.ratio < f.needs).length} below AA, ` +
-      `${textFails.filter((f) => f.note).length} to check by eye, ${controlFails.length} weak control edges, ` +
+      `${textFails.filter((f) => f.note).length} to check by eye, ` +
+      `${controlFails.filter((f) => f.needs.includes("required")).length} control edges below 3:1 (${controlFails.filter((f) => f.needs.includes("advisory")).length} more advisory), ` +
       `${skipped} disabled skipped (system theme: ${scheme}; the app's own theme switch may differ)`,
   );
   if (textFails.length) console.table(strip(textFails));

@@ -25,6 +25,9 @@ reference covers the rule in depth, it is named.
 
 ## The checks
 
+**Which lessons apply.** Lessons 28, 30, 37, 38, 40, 42, 46 to 48, 50, 51, 54 and 55 are about
+maps, canvases and 3D scenes: skip them on an app without one. The rest apply to any interface.
+
 1. **Controls of different kinds get their own rows, next to what they are about.**
    Case: two disclosures and a checkbox sat side by side on one line, read as the same kind of
    thing, and opened in different places.
@@ -414,3 +417,34 @@ reference covers the rule in depth, it is named.
     thousand calls.
     Fix: when filters are set and nothing matches, say so ("No calls match these filters") with
     the way to clear them beside it; keep the first-run empty state for a list that really is empty.
+
+62. **A model to copy is outside the thing being checked.**
+    Case: the repository guide named one project as its model front page, and the next pass was
+    on that same project, so the guide could only agree with it.
+    Fix: compare a front page or a screen with two or three well-kept projects of the same kind
+    that the pass is not about, and say which.
+
+63. **The page the README becomes elsewhere is checked too.**
+    Case: a README that read well on GitHub was also the package's description on PyPI, where one
+    picture given by a relative path showed as a broken image.
+    Fix: open every page the README is copied to (PyPI, npm, a docs site) and use absolute image
+    addresses in it.
+
+64. **A scripted click is not a person's click.**
+    Case: a dialog opened by a script's `.click()` never gave focus to its trigger, so "focus not
+    returned after closing" looked like a fault when the app was right.
+    Fix: focus the trigger first, or use real key and pointer events, before judging where focus
+    goes.
+
+65. **A disabled control's label is disabled too.**
+    Case: the contrast scan flagged the label of a disabled checkbox at 3:1, and a select's chevron
+    (a background image) as "check by eye", among twenty advisory edges on buttons that had text.
+    Fix: treat text inside a disabled control's label as disabled (exempt from the ratios), judge a
+    select by its chevron, and read the scan's advisory rows as a count to look through, not a list
+    of failures.
+
+66. **"Said to be good" names the exact thing.**
+    Case: the owner had praised a README's "table of contents"; the README had none, so the pass
+    could not tell whether GitHub's own outline was meant or something since removed.
+    Fix: each entry in the ledger's "Said good" names the element and where it is, and when one is
+    unclear, ask rather than guess.

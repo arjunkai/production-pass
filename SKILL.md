@@ -82,7 +82,16 @@ Load the others when the page calls for them:
 - **Find the themes.** Light, dark and any others, and how each is switched (an app setting, the
   system setting, or both), so you can switch from a script.
 - **Read the project's own rules.** Style guide, design tokens, copy linter, earlier pass
-  records. Where the project has a rule, it wins over this skill.
+  records, and any design or agent notes at the root (`DESIGN.md`, `.impeccable.md`,
+  `CLAUDE.md`, `AGENTS.md`). Where the project has a rule, it wins over this skill. A surface the
+  project keeps in one theme on purpose (an always-dark viewer, say) is checked in that theme
+  only, and the ledger says why.
+- **Run it without side effects.** Read the app's entry point before starting it: an installer or
+  launcher may write the registry, make shortcuts, open windows or check for updates. Point its
+  data, home and settings folders at a scratch folder, turn the update check off, and start the
+  server directly if the launcher can't be tamed. Never open the owner's real projects.
+- **When the pass may change nothing** (the user asked for proposals only, or it is someone
+  else's app), the ledger and the scores go in the report instead of the repository.
 - **Read the ledger, or create it** (references/ledger.md): list every surface and feature
   before the first page, so coverage is measured against the whole app, not the pages you
   happened to open.

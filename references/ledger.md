@@ -91,7 +91,9 @@ note. Look for backing in sources.md.
 
 ## 4. Said good
 
-What the owner has said is right. These are never changed by a pass; if a rule disagrees, ask.
+What the owner has said is right. These are never changed by a pass; if a rule disagrees, ask. Name the
+exact element and where it is ("the release list at the top of Settings", not "the layout"), so a
+later pass can find it; when an entry is unclear, ask (lessons.md, 66).
 
 ```markdown
 | What | What the owner said | When |

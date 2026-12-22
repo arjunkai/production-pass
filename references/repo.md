@@ -3,7 +3,9 @@
 Load this when the app's repository is public or about to be: its README and its GitHub page are
 the first surface most people see, and they get the same pass as any page of the app. The model
 here is a real repository that reads well (wormscore, by this skill's author, as of
-2026-12-22); check the current version of any repo you cite before copying it.
+2026-12-22). When the repository under review is that one, or any you would cite, compare it with
+two or three other well-kept repositories of the same kind instead (lesson 62); check the current
+version of any repo you cite before copying it.
 
 ## 1. The README, top to bottom
 
@@ -46,11 +48,15 @@ Order matters more than length: a visitor decides in the first screen whether to
 - **Releases**: tagged, with notes in plain words (what changed, who is affected) and the built
   downloads attached, so the README's buttons can point at `releases/latest/download/...`.
 - **Social preview image**: the app's picture at 1280 by 640, so a shared link shows the app.
+- **Tabs**: turn off Wiki, Projects and Discussions when they are empty; an empty tab reads as
+  an abandoned project.
 - **Files at the root**: README, LICENSE, CHANGELOG; ROADMAP and CONTRIBUTING if they say
   something. Build output, local data and secrets are ignored, never committed.
 
 ## 4. Checks, as for any page
 
+- The README is often also the package's page (PyPI, npm): open those too, and give images
+  absolute addresses, since a relative path breaks there (lesson 63).
 - Every link and every image works from a logged-out browser (images by absolute raw URLs or
   paths that GitHub serves); every image has alt text that says what it shows.
 - Read it in GitHub's light and dark themes: a logo or diagram with a transparent background can
