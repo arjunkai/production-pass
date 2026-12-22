@@ -69,7 +69,9 @@ Load the others when the page calls for them:
 7. **Recommend; ask only about taste.** Every proposed change comes with your recommendation and
    its reason, so the user can approve a list rather than answer questions. Brand colour, density,
    a choice between two patterns that production apps both use, removing something the owner
-   made: put these as questions with the options and your pick.
+   made: put these as questions with the options and your pick. When the choice has no precedent
+   in the app and turns on feel, build two or three of the options and show them side by side
+   rather than describing them (pstack, "exhaust the design space").
 
 ## Before you start
 
@@ -372,8 +374,10 @@ from four points of view; it does not replace watching real users.
   reply "do 1, 3 and 5".
 - **Propose, then fix.** Show the page's findings and the changes you would make; once the user
   approves, make them all in the same pass, page by page, then recapture the same sizes and themes
-  and compare with the first capture side by side. A user who has said to go ahead without asking
-  gets the fixes first and the list after.
+  and compare with the first capture side by side. Close each finding with one verdict from that
+  comparison: verified, not verified, or inconclusive (with what would settle it); a fix that
+  only looks right in the code is not verified (Cursor team kit, "verify-this"). A user who has
+  said to go ahead without asking gets the fixes first and the list after.
 - **Fix the system, not the instance.** A wrong spacing everywhere is a token; a wrong button
   everywhere is the shared component. One-off overrides are how unevenness starts.
 - **Smallest change that matches the pattern.** Restyle before restructuring; restructure only
@@ -425,4 +429,6 @@ Two habits for the report:
   reduces anchoring on your own reading, but it is the same kind of reviewer, so it does not
   count as the independent evaluators the rubric asks for (rubric.md, section 8).
 - **Say how each figure was got.** Every number in the report says whether it was measured on the
-  running app, estimated from the code, or not measured.
+  running app, estimated from the code, or not measured. A timing (a load, a frame, a response)
+  also gives how many runs, their spread and what limits it; a change smaller than the spread
+  between runs is not a change (pstack, "explain the number").

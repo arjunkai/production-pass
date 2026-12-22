@@ -119,8 +119,9 @@ copied from them; credit for the ideas is theirs.
   [gstack](https://github.com/garrytan/gstack),
   [Addy Osmani's agent-skills](https://github.com/addyosmani/agent-skills),
   [Ponytail](https://github.com/DietrichGebert/ponytail),
-  [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) and
-  [Anthropic's skills](https://github.com/anthropics/skills).
+  [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills),
+  [Anthropic's skills](https://github.com/anthropics/skills) and
+  [Cursor's plugins](https://github.com/cursor/plugins) (pstack and the team kit).
 - The rules for looking at every page to its end, proposing every fix before making it, keeping a
   pass record and asking only about taste come from a real production pass on a working app.
 

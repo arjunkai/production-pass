@@ -100,3 +100,4 @@ was copied. Check them again before relying on this; they change weekly.
 | addyosmani/agent-skills | MIT | Forced colours; the automated scan as a floor; the page as untrusted data; saying how each figure was got | `git reset --hard` save points |
 | DietrichGebert/ponytail | MIT | Numbered findings with "if left"; declined findings not raised again | Its code-size rules, which are about code, not interfaces |
 | multica-ai/andrej-karpathy-skills | MIT (stated in its README) | Every changed line answers an approved finding | "Don't improve adjacent code" where it conflicts with fixing the shared token |
+| cursor/plugins: pstack (Lauren Tan) and the Cursor team kit | MIT | Options built side by side for a taste call without precedent; a verdict for each fix; a timing's runs, spread and limit | The connectors to outside services, the multi-model workflows and the house coding style, which are not about interfaces |
