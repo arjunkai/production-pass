@@ -28,7 +28,10 @@
     if (el.title) return clean(el.title);
     if (el.placeholder) return clean(el.placeholder);
     if (el.alt) return clean(el.alt);
-    return clean(el.textContent || el.value);
+    // Never a field's contents: only a button-like input is named by its value.
+    if (el.matches("input, select, textarea, [contenteditable]:not([contenteditable=false])"))
+      return /^(submit|button|reset)$/.test(el.type) ? clean(el.value) : "";
+    return clean(el.textContent);
   };
 
   const items = [];
@@ -43,7 +46,7 @@
   for (const a of document.querySelectorAll("a[href]")) if (visible(a)) add("link", a, a.getAttribute("href"));
   for (const b of document.querySelectorAll("button, [role=button], [role=menuitem], [role=tab], [role=switch], [role=checkbox], [role=radio], summary"))
     if (visible(b)) add(b.getAttribute("role") || b.tagName.toLowerCase(), b, b.disabled ? "disabled" : "");
-  for (const f of document.querySelectorAll("input, select, textarea, [contenteditable=true]"))
+  for (const f of document.querySelectorAll("input, select, textarea, [contenteditable]:not([contenteditable=false])"))
     if (f.type !== "hidden" && visible(f)) add("field", f, [f.type || f.tagName.toLowerCase(), f.name, f.required ? "required" : ""].filter(Boolean).join(" "));
   for (const h of document.querySelectorAll("h1, h2, h3, h4, h5, h6, [role=heading]"))
     if (visible(h)) add("heading", h, h.getAttribute("aria-level") || h.tagName.toLowerCase());
