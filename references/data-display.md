@@ -76,6 +76,13 @@ The cell got longer, and the page became one users could believe and check.
     weights stated. [OECD and JRC, Handbook on Constructing Composite Indicators]
 11. **Order by meaning.** Columns by importance to the task, rows by the figure users compare
     on, or by name when no order means anything. [NN/g data tables]
+12. **As many digits as the figure supports.** Percentages in whole numbers between 10% and
+    90%; one decimal under 10%, and over 90% only when what is left matters; an interval one
+    digit less precise than its figure, if anything. A share from a small count ("1 of 2")
+    carries its range beside the count (for a proportion, Wilson's interval), never a bare
+    "50.0%". Round on screen and in text meant for people only: files meant for other software
+    keep their precision. Where the project's methods name a rule, theirs wins. [Cole 2015;
+    Wilson 1927; Brown, Cai and DasGupta 2001]
 
 ## 3. Significance and strength
 
@@ -115,6 +122,7 @@ The cell got longer, and the page became one users could believe and check.
 - [ ] Significance by weight and words, not by red and green
 - [ ] No unlabelled mini chart; one statistic per column
 - [ ] Tabular, right-aligned numbers with consistent decimals
+- [ ] Digits the figure supports; a share's range beside its count
 - [ ] No composite score without its parts
 - [ ] Quieter ink still at least 4.5:1
 ```
@@ -134,6 +142,13 @@ The cell got longer, and the page became one users could believe and check.
   https://doi.org/10.1145/2858036.2858558
 - Jessica Hullman, "Why Authors Don't Visualize Uncertainty", IEEE TVCG 26(1), 2020,
   https://doi.org/10.1109/TVCG.2019.2934287
+- T. J. Cole, "Too many digits: the presentation of numerical data", Arch Dis Child 100(7),
+  608-609, 2015, https://doi.org/10.1136/archdischild-2014-307149 (Table 1, rounding rules;
+  "recommendations not requirements").
+- E. B. Wilson, "Probable inference, the law of succession, and statistical inference", J Am
+  Stat Assoc 22, 209-212, 1927, https://doi.org/10.1080/01621459.1927.10502953
+- L. D. Brown, T. T. Cai, A. DasGupta, "Interval estimation for a binomial proportion", Stat Sci
+  16(2), 101-133, 2001, https://doi.org/10.1214/ss/1009213286 (Wilson's interval for small n).
 - Jacob Cohen, *Statistical Power Analysis for the Behavioral Sciences* (2nd ed., Erlbaum, 1988).
 - OECD and European Commission JRC, *Handbook on Constructing Composite Indicators: Methodology
   and User Guide* (OECD, 2008).

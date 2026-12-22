@@ -4,7 +4,7 @@ title: "production-pass: an Agent Skill for production-standard interface passes
 authors:
   - family-names: Bansal
     given-names: Arjun
-version: 1.0.0
+version: 1.1.0
 date-released: 2026-12-22
 license: MIT
 repository-code: "https://github.com/arjunkai/production-pass"

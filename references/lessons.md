@@ -448,3 +448,27 @@ maps, canvases and 3D scenes: skip them on an app without one. The rest apply to
     could not tell whether GitHub's own outline was meant or something since removed.
     Fix: each entry in the ledger's "Said good" names the element and where it is, and when one is
     unclear, ask rather than guess.
+
+67. **A proposal is checked against the project's own sources before it is made.**
+    Case: on a science app's results, a pass proposed "whole percents with an interval" for
+    "1/2 (50.0%)". The project's sources already promised an interval for every share, and its
+    code left it out of the main result; the published rounding rule (Cole 2015) keeps one
+    decimal under 10%. The proposal was right in direction and too broad in detail, and the gap
+    between the docs and the code went unnoticed.
+    Fix: read the methods and sources first; quote the rule a change to a figure follows; report
+    a place where the docs and the code disagree as a finding of its own.
+
+68. **Text that contradicts the app's method ranks with a bug.**
+    Case: after the key was opened, a blind-scoring step still said "file names and genotypes
+    stay hidden" and offered "Continue scoring" as the next step. The app's own Methods draft
+    marks those scores as not blind and asks for them to be reported apart. The pass caught a
+    wrong step state; why it mattered, and the right fix, came only from the methods.
+    Fix: a sentence that tells users something the project's method says is false is severity 3
+    at least. The fix says what the app will record; it does not take away a path the app keeps
+    on purpose (here, scoring after unblinding).
+
+69. **A tinted control is measured in every state.**
+    Case: a red label on a red-tinted button passed at rest on one surface and fell to 3.7 to
+    4.2:1 on hover, where the tint deepens, and below 4.5 at rest on a darker surface.
+    Fix: work out the contrast of a tinted control (a `color-mix` over whatever is below it) at
+    rest, hover and pressed, on each surface it sits on, and report the worst.

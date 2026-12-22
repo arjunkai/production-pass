@@ -86,6 +86,12 @@ Load the others when the page calls for them:
   `CLAUDE.md`, `AGENTS.md`). Where the project has a rule, it wins over this skill. A surface the
   project keeps in one theme on purpose (an always-dark viewer, say) is checked in that theme
   only, and the ledger says why.
+- **Read its methods and sources too,** in an app whose screens report results or follow a
+  method (science, health, finance): `METHODS.md`, `SOURCES.md`, a paper, a citation list. A
+  proposal that changes a figure's format, a test or a claim on screen is checked against them
+  first and names the rule it follows. Text on screen that contradicts the project's documented
+  method is severity 3 at least; a place where the docs and the code disagree is a finding of
+  its own (lessons.md, 67 and 68).
 - **Run it without side effects.** Read the app's entry point before starting it: an installer or
   launcher may write the registry, make shortcuts, open windows or check for updates. Point its
   data, home and settings folders at a scratch folder, turn the update check off, and start the
