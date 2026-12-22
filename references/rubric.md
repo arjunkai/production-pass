@@ -220,7 +220,9 @@ are a convention of this rubric, not a finding.
 - **An inspection is not a user test.** Heuristic scores predict some problems real users meet
   and miss others; watching five users try the core tasks finds problems no inspection does.
 - **An AI reviewer is still one reviewer**, with its own blind spots, and the same model re-run
-  is not an independent second evaluator.
+  is not an independent second evaluator. A fresh agent given only the captures and this rubric,
+  never the first reader's findings, is still worth running: it reduces anchoring, and where the
+  two disagree is where to look again. Report it as a second reading, not a second evaluator.
 
 To strengthen a score: have two or three people (or different reviewers) score the same
 surfaces independently and compare; run a short user test of the core tasks; and, to validate

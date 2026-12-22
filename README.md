@@ -20,7 +20,11 @@ its end, in light and dark themes, at the window sizes people use. On each page 
   can't;
 - rewrites interface text to be plain, short and consistent;
 - checks that things are where users look for them;
-- tries every interaction for real, including keyboard and the alternative to every drag;
+- tries every interaction for real, including keyboard and the alternative to every drag, and
+  walks each page's main task as four kinds of user;
+- checks forms, odd text (long, right-to-left, emoji), forced colours and the console, and records
+  what each page does before a fix so nothing is lost after it;
+- checks claims and figures against the app's own methods and sources when it follows one;
 - measures text and control contrast in each theme with a bundled script;
 - keeps a coverage ledger: every surface with its passes and scores, every feature with what
   backs it and whether that matters for your app, what you said to keep, and what is left; and
@@ -44,12 +48,13 @@ production-pass/
 │   ├── assets.md                free icon sets, type, imagery and libraries, with licences
 │   ├── lessons.md               checks from a real pass, each with its case and fix
 │   ├── signifiers.md            what bold, colour and highlights mean, and an audit
-│   ├── sources.md               where to look things up, with access notes
+│   ├── sources.md               where to look things up; the other skills this one drew on
 │   ├── ledger.md                the coverage ledger: surfaces, scores, feature backing, report
 │   ├── repo.md                  the repository's README and GitHub page, as a surface of its own
 │   └── rubric.md                scoring each surface 0 to 4 per dimension, from Nielsen, WCAG, ISO 9241-110
 └── scripts/
-    └── contrast-scan.js         paste into the browser console: WCAG AA text and control contrast
+    ├── contrast-scan.js         paste into the browser console: WCAG AA text and control contrast
+    └── wiring-snapshot.js       run before and after a fix: what the page lost or gained
 ```
 
 ## Install
@@ -105,6 +110,17 @@ copied from them; credit for the ideas is theirs.
   Microsoft Fluent 2 and the Microsoft Writing Style Guide, GitHub Primer, the Atlassian Design
   System, IBM Carbon and Nielsen Norman Group: the standards in `references/app-standards.md`,
   each cited where it is used.
+- From a survey of the most-starred interface skills (December 2026), ideas only, each cited
+  where it is used and listed in `references/sources.md`, section 7:
+  [Hallmark](https://github.com/Nutlope/hallmark),
+  [taste-skill](https://github.com/Leonxlnx/taste-skill),
+  [Humanizer](https://github.com/blader/humanizer),
+  [ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill),
+  [gstack](https://github.com/garrytan/gstack),
+  [Addy Osmani's agent-skills](https://github.com/addyosmani/agent-skills),
+  [Ponytail](https://github.com/DietrichGebert/ponytail),
+  [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) and
+  [Anthropic's skills](https://github.com/anthropics/skills).
 - The rules for looking at every page to its end, proposing every fix before making it, keeping a
   pass record and asking only about taste come from a real production pass on a working app.
 

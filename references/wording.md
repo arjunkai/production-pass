@@ -62,6 +62,10 @@ in a state (loading, offline, selected). For standard names of common controls, 
   "1 files" and "0 results found." are bugs.
 - **Width test.** Long names, translations and large text settings: does it wrap well, truncate
   with an ellipsis and a tooltip, or overflow?
+- **Same-claim test.** Put each rewrite beside the original. It keeps every number, name and
+  limit, keeps cause apart from correlation, and claims exactly as much: no stronger, no weaker.
+  A rewording that changes what a result means is not a wording fix; in an app that follows a
+  method it is a finding against the method [Humanizer, "what to protect"].
 
 ## 3. Phrasing to cut
 
@@ -79,6 +83,17 @@ These read as generated or as marketing. Rewrite them in plain words, with a num
   "currently" (when it is always current), "successfully" ("Saved" says it).
 - **Structures:** "not just X, but Y"; "X, Y, and Z" lists of three adjectives; a question as a
   heading ("Ready to dive in?"); a colon reveal ("The best part: ...").
+- **In longer text** (help, READMEs, reports, release notes): a dramatic one-line closer; arguing
+  with no one ("It's not about X"); the same opening on sentence after sentence; an "-ing" tail
+  that adds nothing ("..., ensuring a smooth experience"); "serves as" and "features" for is and
+  has; chatbot leftovers ("I hope this helps", "Great question"); text about the document
+  instead of its subject ("This section explains...") [Humanizer; Wikipedia, "Signs of AI
+  writing"].
+
+One sign alone proves little: a single dash or a single "serves as" is normal writing. Report a
+cluster, with the instances, not each one [Humanizer]. And watch for what these rules produce
+when pushed too hard: comma splices, invented specifics to sound concrete, and a drumbeat of
+short fragments [taste-skill, copy tells].
 
 ### Too compressed: the opposite failure
 
@@ -198,3 +213,9 @@ interface strings in one file, check the whole file against it.
   https://www.nngroup.com/articles/plain-language-experts/
 - The clarify skill (Impeccable) and the ux-writing skill (Christopher Greer) for the button,
   error and empty-state patterns.
+- [Humanizer]: blader/humanizer (MIT), https://github.com/blader/humanizer: what a rewrite must
+  keep, a pattern counting only in a cluster, and the patterns of longer AI-written text.
+- [taste-skill, copy tells]: Leonxlnx/taste-skill (MIT), https://github.com/Leonxlnx/taste-skill:
+  what over-corrected copy looks like.
+- [Wikipedia]: "Wikipedia:Signs of AI writing",
+  https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing

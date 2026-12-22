@@ -9,6 +9,10 @@ Sources: NN/g, "Confirmation Dialogs Can Prevent User Errors (If Not Overused)" 
 Guidelines"; Apple HIG, Alerts; GitHub Primer, ConfirmationDialog; Atlassian Design System, modal
 dialog (danger); Material 3, dialogs; OWASP, CSRF prevention cheat sheet; the Impeccable family's
 `harden` skill (overflow, i18n, error states, edge cases, first run, validation, resilience).
+On forms: Baymard Institute, "Inline form validation"; Wroblewski, "Inline Validation in Web
+Forms" (A List Apart, 2009); GOV.UK Design System, the validation pattern and the error summary;
+WCAG 2.2, 1.3.5, 3.3.1, 3.3.3, 3.3.7 and 3.3.8; the forms rules of ui-ux-pro-max. On odd text:
+the worst-case values in gstack's QA skill; MDN, `Intl`; W3C Internationalization.
 
 ## 1. Actions that lose something
 
@@ -72,14 +76,40 @@ dialog (danger); Material 3, dialogs; OWASP, CSRF prevention cheat sheet; the Im
 13. **Empty, first run, loading, error, offline, long content, 200% zoom**: open each surface in
     each (app-standards.md, section 5). An error says what happened and what to do; an empty state
     says what will fill it.
-14. **Long and odd text**: a 120-character name, emoji, a word with no spaces, CJK; nothing
-    overflows, nothing is cut mid-word without an ellipsis and a way to read the whole.
+14. **Long and odd text**: a 120-character name; an email or address with no break points;
+    emoji, including joined ones (a family, a flag) and letters with their accent typed as a
+    second character; right-to-left text (Arabic, Hebrew) mixed with numbers; CJK; numbers in
+    another locale's format (1.234,5) and, in a translated app, other languages' plurals.
+    Nothing overflows, nothing is cut mid-word without an ellipsis and a way to read the whole,
+    and initials or avatars built from a name do not split a character. The usual fixes are
+    `min-width: 0` on flex and grid children, `overflow-wrap: anywhere` for long tokens (not
+    `word-break: break-all`), logical margins (`margin-inline-start`) and `Intl` for numbers,
+    dates and plurals.
 15. **A change the app makes by itself is said once** (it fell back to a lighter view, a limit
     stopped something), with a way to close it and a way back.
 16. **A failure of one part never blanks the page**: a boundary round each independent part, and
     the rest keeps working.
 
-## 5. Recording it
+## 5. Forms
+
+17. **Check a field when the user is done with it, not while they type.** An empty field is not
+    an error when it gets focus; a field is checked when the user leaves it after typing, or on
+    submit; its error goes as soon as the value is right. Errors shown before the user has
+    finished make forms slower and are the commonest complaint about inline checks (Baymard;
+    Wroblewski 2009).
+18. **An error keeps what was typed and says where it is.** Nothing typed is cleared. With more
+    than one error, a summary at the top lists each one as a link to its field and takes the
+    focus (GOV.UK error summary); each field's error sits beside it and is tied to it
+    (`aria-describedby`) [WCAG 3.3.1, 3.3.3].
+19. **Accept what people type and paste.** Spaces and dashes in a card or phone number, a pasted
+    value with a trailing space, the browser's autofill (`autocomplete` set) [WCAG 1.3.5], and
+    paste in every field, passwords and codes included [WCAG 3.3.8]. A form's submit button is
+    not disabled before anything is tried: pressed, it says what is missing. (Save on a settings
+    page, item 9, is different: until something changes there is nothing to send.)
+20. **Don't ask twice.** What the user already gave in the same flow is filled in or offered
+    [WCAG 3.3.7], and help (contact, docs) sits in the same place on every page [WCAG 3.2.6].
+
+## 6. Recording it
 
 Add a "Hardening" column to the ledger's surface rows: the lossy actions found and what each got
 (confirm, undo, neither and why), and the states tried by hand.

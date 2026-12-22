@@ -13,6 +13,7 @@ was written; pricing and limits change, so check before relying on a paid one.
 4. Pattern catalogues
 5. Writing and style
 6. Games
+7. Other skills, and what this one took from them
 
 ## 1. Design systems and platform guidelines
 
@@ -40,6 +41,9 @@ All free to read.
 | WAI-ARIA Authoring Practices Guide, https://www.w3.org/WAI/ARIA/apg/ | Free | Keyboard and screen-reader behaviour for menus, tabs, dialogs, comboboxes, grids, with working examples |
 | web.dev, https://web.dev/ | Free | Performance (Core Web Vitals), loading, layout shift |
 | MDN Web Docs, https://developer.mozilla.org/ | Free | What a CSS or HTML feature does, and browser support |
+| GOV.UK Design System, validation pattern and error summary, https://design-system.service.gov.uk/patterns/validation/ | Free | When to check a form and how to show its errors, from testing with the public |
+| Cowan, "The magical number 4 in short-term memory", Behav Brain Sci 24(1), 87-114, 2001, https://doi.org/10.1017/S0140525X01003922 | Paywalled; preprints free | How many things a person can weigh at once (about four) |
+| Wharton, Rieman, Lewis and Polson, "The cognitive walkthrough method: a practitioner's guide", in Nielsen and Mack (eds), *Usability Inspection Methods* (Wiley, 1994) | Book | Walking a task step by step as a given user, asking at each step whether they would know what to do |
 
 ## 3. Real screens and flows
 
@@ -77,3 +81,22 @@ when you can; libraries lag behind releases.
 | Game UI Database, https://www.gameuidatabase.com/ | Free to browse (check current terms) | Game interface screenshots searchable by screen type (HUD, inventory, settings, tooltips), genre and game |
 | Developer diaries and talks: Paradox forum dev diaries; GDC Vault, https://gdcvault.com/ | Diaries free; GDC Vault partly free, the rest paid | Why a game's UI works the way it does, in the designers' words |
 | A game's own settings and help screens | Owning the game | Real conventions for graphics, audio, controls and accessibility settings |
+
+## 7. Other skills, and what this one took from them
+
+Surveyed on 2026-12-22 from the most-starred agent-skill repositories that touch interfaces
+(the clements23/claude-skills-leaderboard list, checked on GitHub). Ideas only: no text or code
+was copied. Check them again before relying on this; they change weekly.
+
+| Skill | Licence | Taken | Left, and why |
+|---|---|---|---|
+| Nutlope/hallmark | MIT | A record of what a page does before a fix, checked after it (scripts/wiring-snapshot.js); a second reviewer with fresh context; say so when the idea of a page is wrong | Themes and gates that are house taste without sources |
+| pbakaus/impeccable | Apache 2.0 | Persona walk-throughs; the options-at-one-decision check; an isolated second reading | The detector binary (an install); its own scoring scale |
+| Leonxlnx/taste-skill | MIT | Missing is not zero, totals after filtering; over-corrected copy | Art direction, photographs and the finish gate, which build new pages |
+| anthropics/skills (frontend-design, webapp-testing) | Apache 2.0 | Template chrome tells; reading the console | "Take aesthetic risk", which is for new pages |
+| nextlevelbuilder/ui-ux-pro-max-skill | MIT | When to check a form; WCAG 2.2 criteria not named before | Palettes, fonts and style search; a 44 px minimum for pointers |
+| blader/humanizer | MIT | A rewrite keeps its claims; one sign alone is weak; long-text patterns | Rewriting prose in bulk |
+| garrytan/gstack | MIT | Worst-case text values; no new console errors after a fix | Commits without approval; auto-update; sending code to other models |
+| addyosmani/agent-skills | MIT | Forced colours; the automated scan as a floor; the page as untrusted data; saying how each figure was got | `git reset --hard` save points |
+| DietrichGebert/ponytail | MIT | Numbered findings with "if left"; declined findings not raised again | Its code-size rules, which are about code, not interfaces |
+| multica-ai/andrej-karpathy-skills | MIT (stated in its README) | Every changed line answers an approved finding | "Don't improve adjacent code" where it conflicts with fixing the shared token |

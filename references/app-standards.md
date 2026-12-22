@@ -265,11 +265,13 @@ these, and capture them.
 | Transitions | 150 to 250 ms for small changes (hover, menus); up to about 400 ms for large moves | [NN/g animation]; Material 3 duration tokens |
 | Motion preference | Large motion off, or replaced by a fade, under `prefers-reduced-motion` | [MDN], [WCAG 2.3.3] |
 | Focus | Always visible on keyboard focus, never removed without a replacement | [WCAG 2.4.7] |
+| Focus not hidden | A focused control is not covered by a sticky header, footer, banner or chat button | [WCAG 2.4.11] |
+| Forced colours | In Windows contrast themes (`forced-colors: active`) every control edge, focus ring, selected state and meaningful icon still shows; nothing is told apart by background colour alone | [MDN forced-colors] |
 
 ## 7. Sources
 
-- [WCAG 1.4.1, 1.4.3, 1.4.4, 1.4.10, 1.4.11, 1.4.13, 2.1.4, 2.3.3, 2.4.2, 2.4.3, 2.4.7, 2.5.7,
-  2.5.8, 4.1.3]: Web Content Accessibility
+- [WCAG 1.3.5, 1.4.1, 1.4.3, 1.4.4, 1.4.10, 1.4.11, 1.4.13, 2.1.4, 2.3.3, 2.4.2, 2.4.3, 2.4.7,
+  2.4.11, 2.5.7, 2.5.8, 3.2.6, 3.3.1, 3.3.3, 3.3.7, 3.3.8, 4.1.3]: Web Content Accessibility
   Guidelines 2.2, https://www.w3.org/TR/WCAG22/ (each criterion has an "Understanding" page at
   https://www.w3.org/WAI/WCAG22/Understanding/)
 - [MS style]: Microsoft Writing Style Guide, https://learn.microsoft.com/style-guide/ (see the
@@ -312,5 +314,7 @@ these, and capture them.
   https://www.nngroup.com/articles/information-scent/
 - [NN/g findability tests]: "Low Findability and Discoverability: Four Testing Methods to
   Identify the Causes", https://www.nngroup.com/articles/navigation-ia-tests/
+- [MDN forced-colors]: MDN, `forced-colors`,
+  https://developer.mozilla.org/en-US/docs/Web/CSS/@media/forced-colors
 - [MDN]: `prefers-reduced-motion`,
   https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion

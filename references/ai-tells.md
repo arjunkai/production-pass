@@ -117,6 +117,17 @@ the top of a working app's pages.
 - Production apps: a list or table for things of one kind; varied sizes where importance varies.
 - Test: would a list or table say the same in less space?
 
+**Template chrome.** Small moves a generator repeats on every page: an arrow on the end of every
+link and button ("View all →"), one word of each headline picked out in italic or a colour,
+"01 / 02 / 03" on things that are not steps, every section fading and sliding up as it scrolls
+in, and the stock palettes (cream with terracotta; near-black with an acid green).
+- Cheap because: they are the generator's defaults, so they mark the page as generated
+  [Anthropic frontend-design skill].
+- Production apps: an arrow where the link leaves the page or moves on, numbers on real steps,
+  motion on what changed, and the app's own colours.
+- Test: does this mark say something here that its absence would not? A middle dot between meta
+  items ("3 files · 2 min ago") is normal (GitHub, YouTube) and is not on this list.
+
 **Greeting banners.** "Welcome back, Alex 👋" across the top of a tool.
 - Cheap because: it pushes the work down and says nothing (common practice).
 - Production apps: the work first; a greeting, if any, is small.
@@ -140,6 +151,8 @@ in app-standards.md section 5; anything missing is a finding, however good the p
 
 - [Anthropic 2025]: Anthropic, "Improving frontend design through Skills" (12 November 2025),
   https://claude.com/blog/improving-frontend-design-through-skills
+- [Anthropic frontend-design skill]: anthropics/skills, `frontend-design/SKILL.md` (Apache 2.0),
+  https://github.com/anthropics/skills (its list of template moves to avoid)
 - [prg.sh]: "Why Your AI Keeps Building the Same Purple Gradient Website" (26 October 2025),
   https://prg.sh/ramblings/Why-Your-AI-Keeps-Building-the-Same-Purple-Gradient-Website
 - [StrictThemes]: "AI slop in UI: the tells, and how to check for them",
