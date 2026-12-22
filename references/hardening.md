@@ -1,0 +1,85 @@
+# Hardening: what a working app does when things go wrong
+
+A production pass makes pages look and read right; a hardening pass makes them hold up when the
+user does something drastic, slow, repeated, odd or by mistake. Run it on every surface after the
+look and wording checks. Each check is a rule, the case that shows it, and the fix. Where another
+reference goes deeper it is named.
+
+Sources: NN/g, "Confirmation Dialogs Can Prevent User Errors (If Not Overused)" and "Error-Message
+Guidelines"; Apple HIG, Alerts; GitHub Primer, ConfirmationDialog; Atlassian Design System, modal
+dialog (danger); Material 3, dialogs; OWASP, CSRF prevention cheat sheet; the Impeccable family's
+`harden` skill (overflow, i18n, error states, edge cases, first run, validation, resilience).
+
+## 1. Actions that lose something
+
+1. **Ask before an action that loses work and cannot be undone.**
+   Case: "Clear call history" deleted thousands of records on one click.
+   Fix: a modal dialog. The title is a question naming what is lost ("Clear the call history?"),
+   one line says what happens and what stays, the safe choice is named ("Keep the history"), has
+   the focus and takes Escape; the action button names the action in the danger style, never "OK"
+   or "Yes" (Apple HIG alerts; Primer ConfirmationDialog; Atlassian danger modal; Material 3).
+2. **Prefer undo where it can exist; confirm only where it can't.** NN/g: a confirmation on every
+   routine step trains people to click through it. Archive, hide, move and status changes get an
+   "Undo" in a toast (Gmail's pattern); deletes, key removals, stopping long jobs and clearing
+   history get a dialog.
+3. **List every lossy action in the app before fixing one.** Search the code for clear, delete,
+   remove, reset, wipe, stop, cancel, fire, discard; decide confirm, undo or neither for each, and
+   write the list in the pass record.
+4. **Stopping a long job is lossy.** A run that took hours and can't resume is confirmed, and the
+   dialog says what is kept ("what it measured so far is kept").
+5. **Unsaved work is asked about on leaving**: "Save your changes?" with Save, Discard changes and
+   Keep editing (focused), and the browser's own prompt on closing the window.
+
+## 2. Doing it twice, doing it slowly
+
+6. **A button that starts something can't start it twice.** Disable it or mark it busy
+   (`aria-busy`) from the press until the answer, and make the server action idempotent where it
+   can be (a once-per-item mark).
+7. **A slow action shows it is working, and the kind of cue follows how long it takes** (NN/g,
+   "Response Times: The 3 Important Limits": 0.1 s feels instant, 1 s keeps the flow, 10 s is the
+   end of attention; NN/g, "Progress Indicators Make a Slow System Less Insufferable"; Material 3
+   and Carbon loading guidance):
+   - under 0.1 s: nothing;
+   - 0.1 to 1 s: the control that started it shows it is busy (`aria-busy`, pressed look) and takes
+     no second press;
+   - 1 to 10 s: a small spinner inside or beside that control and a word for what is happening
+     ("Estimating…"), never a page-wide overlay for one control's work;
+   - over 10 s: real progress (a determinate bar, or the step and its count: "step 3 of 12") and a
+     way to stop it;
+   - a page or panel loading its first content: a skeleton of what is coming, not a blank or a lone
+     spinner (NN/g, "Skeleton Screens 101").
+   Case: a "Show estimate" button took seconds and showed nothing, so it was pressed again and
+   again. Fix: the button turns busy with a spinner and "Estimating…" and ignores presses until the
+   answer is in. When the answer arrives it replaces the empty state in place.
+8. **A disabled control is solid and quiet, never dashed or faded past reading**, and the reason it
+   is disabled is next to it in words, or the control stays enabled and explains on press.
+9. **Save is disabled until something changed** (Vercel, GitHub settings), and enabled the moment
+   it does.
+
+## 3. Input and secrets
+
+10. **Every field refuses what would break it, with a sentence that says how to fix it**: length,
+    characters, range; a pasted value with spaces or line breaks.
+11. **A secret is write-only.** A key, token or password is typed in a masked field with Show,
+    never sent back to the page (only its last four characters), never logged, never put in an
+    event or a transcript, and stored where the app already keeps such things. An endpoint that
+    takes one checks Host, Origin and Sec-Fetch-Site, wants JSON and a header of the app's own
+    (OWASP CSRF; the Ollama and MCP Inspector CVEs).
+12. **Examples in empty fields are general**, never the builder's own data: every user sees them.
+
+## 4. States nobody designed
+
+13. **Empty, first run, loading, error, offline, long content, 200% zoom**: open each surface in
+    each (app-standards.md, section 5). An error says what happened and what to do; an empty state
+    says what will fill it.
+14. **Long and odd text**: a 120-character name, emoji, a word with no spaces, CJK; nothing
+    overflows, nothing is cut mid-word without an ellipsis and a way to read the whole.
+15. **A change the app makes by itself is said once** (it fell back to a lighter view, a limit
+    stopped something), with a way to close it and a way back.
+16. **A failure of one part never blanks the page**: a boundary round each independent part, and
+    the rest keeps working.
+
+## 5. Recording it
+
+Add a "Hardening" column to the ledger's surface rows: the lossy actions found and what each got
+(confirm, undo, neither and why), and the states tried by hand.
