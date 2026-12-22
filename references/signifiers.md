@@ -33,11 +33,11 @@ hunt and click wrongly.
 - **Games teach the same lesson at scale.** Strategy games with deep systems mark every term
   that has more behind it, and let the player open it in place (section 5).
 
-The owner's view tested against this: "highlighted values are calculated or can change; bold
-names are clickable; emphasis that is neither misleads". The research supports the principle
-(every cue has one meaning, applied everywhere) and the last clause strongly. The exact mapping
-is a convention each app sets; the one below matches what the production apps and games named
-here do, so it is the default.
+One app owner's rule, tested against this: "highlighted values are calculated or can change;
+bold names are clickable; emphasis that is neither misleads". The research supports the
+principle (every cue has one meaning, applied everywhere) and the last clause strongly. The
+exact mapping is a convention each app sets; the one below matches what the production apps
+and games named here do, so it is the default.
 
 ## 2. The rules: one meaning per kind of emphasis
 
@@ -134,18 +134,18 @@ now <fix>".
 The audit in section 6 starts from what is already emphasised. This one starts from the plain
 text, and finds the words that should be: a pass that only removes wrong emphasis leaves pages
 flat, with every name of a thing as dead text. Real case: a person's panel read "Associate at
-Claude Tower." in plain words; the tower has its own colour and its own panel, and nothing on
-the line said so or led there. The owner had to ask for it.
+Design team." in plain words; the team has its own colour and its own panel, and nothing on
+the line said so or led there. The app's owner had to ask for it.
 
 **What earns emphasis in running text: a named thing that has a place.** Nothing else. Not
 adjectives, not verbs, not a state word ("Idle"), not a number (those have their own rows in
 section 2).
 
 1. **List the app's entities once**: every kind of thing that has its own page, panel or place
-   (a person, a team, a project, a file, a tower), and the identity mark each kind already has
+   (a person, a team, a project, a file, a place), and the identity mark each kind already has
    elsewhere in the app (an avatar, a colour chip, an icon). Write the list in the pass record.
 2. **On each surface, read every sentence and label for a mention of one by name.** A proper
-   name ("Claude Tower", "Dara Novak", "round 24"), not the kind ("the tower", "a round").
+   name ("Design team", "Dara Novak", "Invoice 24"), not the kind ("the team", "an invoice").
 3. **Each mention becomes that entity's link, with its mark before the name**, in the one
    entity style used everywhere (section 2: "one style per meaning"). The mark is the entity's
    identity, the same wherever it appears; a colour chip says which, never how good.

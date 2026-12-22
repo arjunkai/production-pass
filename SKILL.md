@@ -1,6 +1,6 @@
 ---
 name: production-pass
-description: Takes a working web app's interface to the standard of a shipped production app, page by page. Checks every surface against a baseline of standard app names, placement, behaviour, states and numbers; looks at every page to its end in light and dark themes at real window sizes; fixes anything uneven, cramped, bare, misaligned, hollow or AI-looking in the same pass; checks each control is where users look for it; matches controls and wording to production apps; makes figures credible; tries every interaction; measures contrast in each theme; and keeps a written record. Use when the user asks for a production pass or a finishing pass over an app, wants an app to look and read like a real product, says pages look off, amateur, cheap, AI-made or confusing, asks what a label or figure means, or asks to check light and dark mode, wording, placement, spacing, figures or contrast across an app. Not for building a new feature or reviewing one component's code.
+description: Takes a working web app's interface to the standard of a shipped production app, page by page. Checks every surface against a baseline of standard app names, placement, behaviour, states and numbers; looks at every page to its end in light and dark themes at real window sizes; lists anything uneven, cramped, bare, misaligned, hollow or AI-looking with the fix it proposes, and makes the fixes the user approves; checks each control is where users look for it; matches controls and wording to production apps; makes figures credible; tries every interaction; measures contrast in each theme; and keeps a written record. Use when the user asks for a production pass or a finishing pass over an app, wants an app to look and read like a real product, says pages look off, amateur, cheap, AI-made or confusing, asks what a label or figure means, or asks to check light and dark mode, wording, placement, spacing, figures or contrast across an app. Not for building a new feature or reviewing one component's code.
 license: MIT
 compatibility: Needs a browser the agent can drive (Playwright, Chrome DevTools or similar) and the app's source. Written for Claude Code; works with any agent that reads Agent Skills.
 metadata:
@@ -11,7 +11,8 @@ metadata:
 
 A production pass takes an app that works and makes every page look, read and behave like a
 product people use every day. It is done page by page, with the app running, and it ends with
-two things: the fixes, made in the same pass, and a written record of what was checked.
+three things: a list of what is wrong and what would change, shown to the user before anything
+is changed; the fixes they approve; and a written record of what was checked.
 
 The question for every part of every page: would this pass unremarked in a shipped app? When
 the answer depends on how such apps do it, find out how they do it, and say where you found out.
@@ -51,18 +52,24 @@ Load the others when the page calls for them:
    the code to fix, not to judge.
 2. **Every page, to its end, in every theme, at real window sizes.** A page you did not scroll to
    the bottom of has not been checked. A theme you did not switch to has not been checked.
-3. **Fix it in the same pass.** Anything uneven, cramped, bare, misaligned or hollow gets fixed
-   now. "Minor" is not a reason to leave it. Only a taste call for the owner, or a change that
-   needs a decision outside the interface, is left, and the ledger says why.
+3. **Show what you would change, then change what is approved.** Before editing anything, give
+   the user the page's findings as a short list: what is wrong (with its severity and where it
+   is), the change you propose, and the app or design system it follows. Then wait for their
+   go-ahead, which may approve all of it, some of it, or change it. Make every approved fix in the
+   same pass: "minor" is not a reason to leave one. Only if the user has said to go ahead without
+   asking (for this pass, or as a standing instruction) do you fix as you go and report after.
+   What is left (a taste call, a change outside the interface, a fix they declined) goes in the
+   ledger with why.
 4. **Keep what the owner called good.** If the owner said something is right, it is not changed,
    even if a rule here disagrees. Ask before touching it.
 5. **Match production apps, and name them.** For each control, name the apps or design systems
    whose pattern it follows. If you cannot, research it before changing it.
 6. **Don't add bulk.** No explanatory text, helper buttons or badges a user does not need. A pass
    usually removes more than it adds.
-7. **Ask only about taste.** Brand colour, density, a choice between two patterns that production
-   apps both use, removing something the owner made: ask. Everything else: take the
-   best-supported option, do it, and say what was done and why.
+7. **Recommend; ask only about taste.** Every proposed change comes with your recommendation and
+   its reason, so the user can approve a list rather than answer questions. Brand colour, density,
+   a choice between two patterns that production apps both use, removing something the owner
+   made: put these as questions with the options and your pick.
 
 ## Before you start
 
@@ -106,7 +113,8 @@ Page: ______
 - [ ] Emphasis worth adding: every named thing that has a place is its link with its mark,
       at most one a line, and no bare panel sends the reader away to learn who or what it is
       (signifiers.md, section 7)
-- [ ] Fixed, recaptured at the same sizes and themes, compared with the first capture
+- [ ] Findings and proposed changes shown to the user; go-ahead received (or a standing one)
+- [ ] Approved fixes made, recaptured at the same sizes and themes, compared with the first capture
 - [ ] Ledger row updated: dates, themes, sizes, scores, open items, state
 ```
 
@@ -303,8 +311,10 @@ menu that flickers or opens off screen, a drag that drops in the wrong place.
 
 ## Fixing
 
-- **Fix in the same pass**, page by page, then recapture the same sizes and themes and compare
-  with the first capture side by side.
+- **Propose, then fix.** Show the page's findings and the changes you would make; once the user
+  approves, make them all in the same pass, page by page, then recapture the same sizes and themes
+  and compare with the first capture side by side. A user who has said to go ahead without asking
+  gets the fixes first and the list after.
 - **Fix the system, not the instance.** A wrong spacing everywhere is a token; a wrong button
   everywhere is the shared component. One-off overrides are how unevenness starts.
 - **Smallest change that matches the pattern.** Restyle before restructuring; restructure only

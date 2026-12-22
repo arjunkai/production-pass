@@ -62,9 +62,9 @@ Real renames from a production pass, each a name that failed this test:
 |---|---|---|
 | By the computer | System setting | The OS and Microsoft's own apps say "Use system setting" |
 | Still view | Reduce motion | Apple's name for the same setting, and the CSS feature's name |
-| Beside other graders | Compared with other graders | Says what the figure is; "beside" is a position, not a meaning |
+| Beside other reviewers | Compared with other reviewers | Says what the figure is; "beside" is a position, not a meaning |
 | About level | About the same | Plain speech; "level" read as a game level |
-| Writes without notes this season, for comparison | Notebook off this season (plus one line of why, nearby) | The state in three words; the reason goes in a line under it, not in the label |
+| Writes without notes this season, for comparison | Notes off this season (plus one line of why, nearby) | The state in three words; the reason goes in a line under it, not in the label |
 
 Signs a name needs the test: it is a metaphor ("Still view"), a preposition doing a noun's job
 ("Beside..."), the team's internal word, a whole sentence in a label, or a word that means
@@ -101,7 +101,7 @@ Rules that follow from the table:
 ### Checking placement: every control, every page
 
 For each control, ask: is it in the category and place a user would look for it? Real misplaced
-cases from one app: graphics quality, motion and sound sat in a 3D town's View menu (they are
+cases from one app: graphics quality, motion and sound sat in a 3D view's View menu (they are
 preferences, set once: Settings); a queue of upcoming briefs sat under an unrelated panel (it
 belongs beside the thing it feeds). Three quick methods, from information-architecture research:
 

@@ -1,7 +1,9 @@
 # Lessons from a real pass
 
-Fixes an owner asked for in one production pass of a working app, written as general
-checks. Each gives the rule, the real case in one line, and the fix. Run them on every page:
+Fixes asked for during the production passes of one working app, written as general checks.
+That app had a dashboard and a 3D scene of the things it manages, so some cases come from a
+scene; the rule under each is general. "The owner" is the person the app belongs to, who asked
+for the pass. Each gives the rule, the real case in one line, and the fix. Run them on every page:
 each is a mistake a working app makes easily and a production app does not. Where another
 reference covers the rule in depth, it is named.
 
@@ -74,10 +76,10 @@ reference covers the rule in depth, it is named.
     colour (data-display.md).
 
 11. **Use the field's standard names.**
-    Case: "Same order", "Beside other graders" and "Writes without notes" made the owner ask
-    what they meant.
-    Fix: the name the field uses ("Agreement (r)", "Compared with other graders", "Notebook
-    off"), with a header tooltip; any "what does X mean?" is a finding (wording.md).
+    Case: column headers "Same order" and "Beside other reviewers" made the owner ask what they
+    meant.
+    Fix: the name the field uses ("Agreement (r)", "Compared with other reviewers"), with a
+    header tooltip; any "what does X mean?" is a finding (wording.md).
 
 12. **The sidebar folds like a production app's.**
     Case: the folded sidebar flashed while folding, its tooltips floated far from their icons,
@@ -101,7 +103,7 @@ reference covers the rule in depth, it is named.
 
 15. **Settings summarise, then open on demand.**
     Case: dozens of identical dropdowns and a "Test this model" button on every row.
-    Fix: one summary line per item ("Every rank: Model X"), details opened on demand, one test
+    Fix: one summary line per item ("All roles: Model X"), details opened on demand, one test
     button where it is needed, short button labels, roomy rows.
 
 16. **Preferences live in Settings.**
@@ -168,8 +170,8 @@ reference covers the rule in depth, it is named.
     non-scaling, so nothing inside the thing is touched (Apple's maps: outline and colour).
 
 28. **A moving token follows the same path engine as its other view, or none.**
-    Case: a 2D map's delivery squares looped at odd speeds and cut straight through blocks to
-    their door, while the 3D view had a tested ride engine.
+    Case: on a flat map view, moving markers looped at odd speeds and cut straight through blocks
+    to their destination, while the 3D view of the same place had a tested movement engine.
     Fix: run the same simulation in both views and change only how it is drawn; keep tokens on
     the street, in a lane, coloured by where they are going.
 
@@ -181,13 +183,14 @@ reference covers the rule in depth, it is named.
     full speed", not "Skip the wait").
 
 30. **Overlays take the light of what they float over.**
-    Case: dark plates and a dark card sat on a sunlit map because they followed the dashboard's
-    dark theme.
-    Fix: the plates over a scene follow the scene's day or night, whatever the page's theme.
+    Case: dark labels and a dark card sat on a sunlit 3D scene because they followed the rest of
+    the app's dark theme.
+    Fix: the labels and cards over a scene follow the scene's day or night, whatever the page's
+    theme.
 
 31. **Try the researched pattern, then let the owner choose between two good ones.**
     Case: an anchored card beside the clicked thing (Apple Maps, Mapbox) was built; the owner
-    preferred the docked panel for its room and for matching the 3D view.
+    preferred the docked panel for its room and because the app's other view already used one.
     Fix: when shipped apps use both patterns, build the better-supported one, show it, and keep
     the owner's choice; write down that both were tried.
 
@@ -201,11 +204,13 @@ reference covers the rule in depth, it is named.
     Fix: a solid grey with the quieter ink, still readable; Save disabled until something changed.
 
 34. **Flavour text belongs where the play is, not on a settings page.**
-    Case: a tower's one-line character sketch sat under its settings row and read as nonsense.
-    Fix: settings rows say what a setting does; character lines stay in the game's own views.
+    Case: an item's playful one-line character sketch, written for the app's game-like view, sat
+    under its settings row and read as nonsense.
+    Fix: settings rows say what a setting does; character lines stay in the views where the play
+    happens.
 
 35. **Placeholders are general examples, never the builder's own data.**
-    Case: a profile box showed the owner's own projects as its example text.
+    Case: a profile box showed the developer's own projects as its example text.
     Fix: neutral examples any user could have.
 
 36. **A control that starts slow work says so on itself.**
@@ -214,7 +219,8 @@ reference covers the rule in depth, it is named.
     choose the cue by how long the work takes (hardening.md, item 7).
 
 37. **A state painted over a whole thing reads as a missing texture.**
-    Case: winter turned whole trees, lawns and roofs white, and the scene looked uncoloured.
+    Case: in a 3D scene, winter turned whole trees, lawns and roofs white, and the scene looked
+    uncoloured.
     Fix: the state lies on the thing and the thing shows at its edge (snow on the crown, inside the
     lawn's and the roof's edge), with soft rims, never torn ones.
 
@@ -232,7 +238,8 @@ reference covers the rule in depth, it is named.
     true multisampling.
 
 40. **Judge motion from a recording's numbers, not from stills.**
-    Case: scooters looked fine in screenshots and dropped off a ramp in two frames.
+    Case: small vehicles moving through a scene looked fine in screenshots and dropped off a ramp
+    in two frames.
     Fix: record positions frame by frame and read them for jumps of speed, heading and height;
     slow the thing where the ground changes, and tip it to the slope.
 
@@ -242,14 +249,15 @@ reference covers the rule in depth, it is named.
     present and capped, with the rest as a count (WCAG 2.2.2; overview first, details on demand).
 
 42. **A fixed view frames what the user came for, not the whole canvas.**
-    Case: a map fitted the whole town, so the seven things that mattered were 30 px squares whose
+    Case: a map fitted the whole canvas, so the seven things that mattered were 30 px squares whose
     names could not fit, and one lost its name.
     Fix: frame the things with a margin, cap how close it goes, put every name on its thing (two
     lines before a second format), and shade the rim so floating controls stand off it.
 
 43. **Everything that can be pressed says what it is without a press.**
-    Case: on a 3D town, built towers had name plates and towers not yet built were bare
-    scaffolds; the owner had to click each one to learn whose it was.
+    Case: on a 3D map of the app's providers, connected ones had name labels and ones still
+    waiting for an API key were bare placeholders; the owner had to click each one to learn
+    which it was.
     Fix: give the unlabelled sibling the same label as the rest, a step quieter (regular weight,
     a muted second line with a state word such as "No key yet"), never dimmed below 4.5:1, since
     it can still be pressed (NN/g: "Icon labels should be visible at all times"; Google Maps
@@ -271,8 +279,9 @@ reference covers the rule in depth, it is named.
     the line has no room.
 
 46. **A pointer lands on the thing it names, whichever way the thing is turned.**
-    Case: the stem under a person's name plate stood beside the person on every building that
-    faced another way: its offset was worked out along the scene's axis, not the object's own.
+    Case: in a 3D scene, the stem under a figure's name label stood beside the figure in every
+    building that faced another way: its offset was worked out along the scene's axis, not the
+    object's own.
     Fix: one tested function says where the thing is, and the pointer, the highlight and the
     drawing all use it. Check a pointer, callout or connector on things at every orientation and
     at both ends of the zoom, not on the one the screenshot happened to show.
@@ -286,21 +295,21 @@ reference covers the rule in depth, it is named.
 
 48. **A highlight follows the thing's own shape.**
     Case: the halo round a small figure was drawn from a capsule stood over it, and read as a
-    pill, a shape nothing else on the scene had.
+    pill, a shape nothing else in the scene had.
     Fix: read the outline from the geometry that is drawn; keep it visible, fainter, through
     what stands in front, so a thing hidden by another can still be found. Try removing a
     highlight before keeping it, and say what it is still needed for.
 
 49. **A named thing that has a place is a link with its mark; a bare panel introduces before it
     sends away.**
-    Case: a person's panel said "Associate at Claude Tower." in plain text, "Now: Idle", and a
-    button to the full staff file. The tower's name led nowhere and the panel said nothing
-    about the person.
-    Fix: the tower's name as its link with its colour chip; a portrait, the role and a
+    Case: a person's panel said "Associate at Design team." in plain text, "Now: Idle", and a
+    button to the full profile. The team's name led nowhere and the panel said nothing about
+    the person.
+    Fix: the team's name as its link with its colour chip; a portrait, the role and a
     one-line description before the button (signifiers.md, section 7). One emphasis a line.
 
 50. **A state of the scene reaches everything it should.**
-    Case: at night the town's lobbies and windows were lit and every office floor was dark, so
+    Case: at night a 3D scene's lobbies and windows were lit and every office floor was dark, so
     people sat working in the dark.
     Fix: when a scene changes state (night, rain, a season, an outage), list every kind of thing
     in it and check each one in that state; the ones nobody designed for it are the finding.
@@ -309,7 +318,8 @@ reference covers the rule in depth, it is named.
     Case: a roof's colour was relaid as a flat field a hair above the roof, which was exactly the
     height the snow layer lay at; every roof tore into streaks as the camera moved, and the still
     taken just after the change looked fine in summer.
-    Fix: before placing a flat thing, read what the kit already lifts by and keep a clear step
+    Fix: before placing a flat thing, read the heights the existing layers already sit at and
+    keep a clear step
     between layers; after touching a shared surface, look at it in every state that lays
     something on it (a season, a selection, a badge) and while the view is moving.
 
@@ -333,7 +343,7 @@ reference covers the rule in depth, it is named.
     extreme on every machine is a finding, not a result.
 
 54. **Keep a ledger of the things in a scene, not only of pages.**
-    Case: a pass over a 3D town's models fixed what it happened to look at; the owner had to ask
+    Case: a pass over a 3D scene's models fixed what it happened to look at; the owner had to ask
     for "a list of the models you've checked and the models you haven't" to know what was left.
     Fix: for a scene, a canvas or a component library, list every kind of object once, with the
     date it was last looked at closely, the states it was seen in (day, night, each season,
@@ -370,8 +380,8 @@ reference covers the rule in depth, it is named.
 
 58. **Anything that waits on a third party is tried end to end before it gets a place in the
     interface.**
-    Case: a model provider found on a list of free services was given a building site in the
-    owner's town, waiting for a key. When the owner went to get the key, the sign-up refused
+    Case: a model provider found on a list of free services was given a place in the app's
+    interface, waiting for a key. When the owner went to get the key, the sign-up refused
     their phone number on the web and wanted a foreign phone app; the free quota had ended; the
     data terms could not be found; and it had never been run from the app.
     Fix: before a provider, a payment step, a login or any outside service is shown as "waiting
@@ -399,8 +409,8 @@ reference covers the rule in depth, it is named.
     window's size, and a run whose numbers differ from the owner's screen is thrown away.
 
 61. **A list's empty answer to a filter is not the list's empty state.**
-    Case: on a call list filtered to a task with no calls, the page said "Calls appear here when
-    an agent asks a model something. Start a round to see them", in a world with ten thousand
-    calls.
+    Case: on a list of API calls filtered to a task with no calls, the page said "Calls appear
+    here when the app asks a model something. Start a run to see them", in an account with ten
+    thousand calls.
     Fix: when filters are set and nothing matches, say so ("No calls match these filters") with
     the way to clear them beside it; keep the first-run empty state for a list that really is empty.

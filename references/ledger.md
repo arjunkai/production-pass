@@ -2,7 +2,7 @@
 
 The ledger is how the user always knows what has been done for every part of their app: which
 surfaces have been looked at, read and tested, how they scored, what backs each feature, what the
-owner said to keep, and what is left. It lives in the repository (for example
+app's owner said to keep, and what is left. It lives in the repository (for example
 `docs/passes.md`, with features in `docs/feature-evidence.md` if the list is long) and is
 updated as the pass goes, not at the end.
 

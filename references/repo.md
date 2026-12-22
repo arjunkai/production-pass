@@ -2,8 +2,8 @@
 
 Load this when the app's repository is public or about to be: its README and its GitHub page are
 the first surface most people see, and they get the same pass as any page of the app. The model
-here is a real repository that reads well (the owner's wormscore, as of 2026-12-22); check the
-current version of any repo you cite before copying it.
+here is a real repository that reads well (wormscore, by this skill's author, as of
+2026-12-22); check the current version of any repo you cite before copying it.
 
 ## 1. The README, top to bottom
 
@@ -36,7 +36,7 @@ Order matters more than length: a visitor decides in the first screen whether to
 - Past about three screens, add a short "Contents" list of links under the pitch. Not before:
   on a short README it is bulk.
 - One idea per section, in the order above, so the same heading means the same thing in every
-  repository the owner keeps.
+  repository one person or team keeps.
 
 ## 3. The repository's own settings
 

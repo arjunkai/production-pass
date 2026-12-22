@@ -39,13 +39,13 @@ The cell got longer, and the page became one users could believe and check.
 2. **Label every figure and its unit, with the field's own name.** A number with no name or unit
    is not a figure. Put the unit in the column header when it is the same for the whole column
    ("Time (ms)"), otherwise beside the number. Name each measure the way the field names it,
-   never with a coined phrase: a header "Same order (r)" made the owner ask what it meant; graders
-   are described by "Agreement (r)" and "Leniency". A label a first-time user would have to ask
-   about has failed (wording.md, newcomer test). Every header that names a measure also has a
-   tooltip, on hover and keyboard focus, saying in one sentence what it measures and its range
-   ("How closely this grader's order matches the others', from -1 to 1"). The folded "How is
-   this calculated?" note gives the formula; the tooltip gives the meaning. [Tufte: clear,
-   detailed, thorough labelling; WCAG 1.4.13 for the tooltip's behaviour]
+   never with a coined phrase: a header "Same order (r)" made the app's owner ask what it meant;
+   reviewers are described by "Agreement (r)" and "Leniency". A label a first-time user would
+   have to ask about has failed (wording.md, newcomer test). Every header that names a measure
+   also has a tooltip, on hover and keyboard focus, saying in one sentence what it measures and
+   its range ("How closely this reviewer's order matches the others', from -1 to 1"). The
+   folded "How is this calculated?" note gives the formula; the tooltip gives the meaning.
+   [Tufte: clear, detailed, thorough labelling; WCAG 1.4.13 for the tooltip's behaviour]
 3. **Show the uncertainty.** A range beside the central figure, in words or a light bar, and the
    word "estimate" where it applies. Users read a bare figure as exact, and they decide better
    when the uncertainty is shown. [Analysis Function; Kay et al. 2016; Hullman 2020]

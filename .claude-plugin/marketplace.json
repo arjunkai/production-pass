@@ -1,0 +1,15 @@
+{
+  "name": "production-pass",
+  "description": "The production-pass skill: production-standard interface passes for web apps.",
+  "owner": {
+    "name": "Arjun Bansal",
+    "url": "https://github.com/arjunkai"
+  },
+  "plugins": [
+    {
+      "name": "production-pass",
+      "source": "./",
+      "description": "Production-standard interface passes for web apps, page by page, in every theme and window size."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "production-pass",
+  "version": "1.0.0",
+  "description": "Takes a working web app's interface to the standard of a shipped production app, page by page: finds what is off, proposes each fix with the pattern it follows, and makes the fixes you approve.",
+  "author": {
+    "name": "Arjun Bansal",
+    "url": "https://github.com/arjunkai"
+  },
+  "homepage": "https://github.com/arjunkai/production-pass",
+  "repository": "https://github.com/arjunkai/production-pass",
+  "license": "MIT",
+  "keywords": [
+    "ui",
+    "ux",
+    "accessibility",
+    "wcag",
+    "usability",
+    "design-review"
+  ],
+  "skills": [
+    "./"
+  ],
+  "icon": "./.claude-plugin/icon.png"
+}

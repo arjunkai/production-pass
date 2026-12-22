@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use production-pass in your work, please cite it as below."
+title: "production-pass: an Agent Skill for production-standard interface passes"
+authors:
+  - family-names: Bansal
+    given-names: Arjun
+version: 1.0.0
+date-released: 2026-12-22
+license: MIT
+repository-code: "https://github.com/arjunkai/production-pass"
+url: "https://github.com/arjunkai/production-pass"
+keywords:
+  - agent skills
+  - Claude Code
+  - user interface
+  - usability
+  - accessibility
+  - WCAG
+  - heuristic evaluation
+  - design review

@@ -27,8 +27,8 @@ the evidence attached, not as a measurement. Section 8 says what it would take t
 Look, Words, Placement, Interaction, Access, States, and Figures where the surface shows them.
 They match the ledger's columns.
 
-**For:** telling the owner where the app stands, which surfaces and dimensions are weakest, and
-whether a pass moved them.
+**For:** telling the app's owner where the app stands, which surfaces and dimensions are
+weakest, and whether a pass moved them.
 
 **Not for:** comparing different apps, certifying accessibility (WCAG conformance needs its own
 full audit), predicting adoption, or grading the people who built it.
@@ -183,8 +183,8 @@ or 4.
 ```
 | Dimension | Median across surfaces | Surfaces below 3 |
 |---|---|---|
-| Look | 3 | 2 (Reports, Lab) |
-| Words | 3 | 1 (Agents) |
+| Look | 3 | 2 (Reports, Billing) |
+| Words | 3 | 1 (Team) |
 | ...  |   |   |
 
 At production standard: 14 of 20 surfaces (70%). Never scored: 3 (Export dialog, ...).

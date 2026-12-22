@@ -44,10 +44,10 @@ in a state (loading, offline, selected). For standard names of common controls, 
 
 - **Newcomer test.** Any label, header or term a first-time user would have to ask about has
   failed. Rename it to the name the field already uses for that thing, not a phrase coined for
-  the app. A column headed "Same order (r)" made the owner ask "what does same order mean?"; the
-  measure is a correlation, and graders are described by "Agreement (r)" and "Leniency". When the
-  owner, or anyone, asks "what does X mean?", that is a finding: fix the name (and add a
-  tooltip), don't only answer the question.
+  the app. A column headed "Same order (r)" made the app's owner ask "what does same order
+  mean?"; the measure is a correlation, and reviewers are described by "Agreement (r)" and
+  "Leniency". When the owner, or anyone, asks "what does X mean?", that is a finding: fix the
+  name (and add a tooltip), don't only answer the question.
 - **Stranger test.** Would someone who uses Windows, a Mac or a phone daily, and has never seen
   this app, know what the control does from its words alone?
 - **Read-aloud test.** Read it aloud. If it sounds like a press release or a robot, rewrite it.
@@ -59,7 +59,7 @@ in a state (loading, offline, selected). For standard names of common controls, 
   know what it refers to and what to do? Headings, tabs and table headers are often read out of
   context, so each must make sense on its own [NN/g microcontent].
 - **State test.** Read the string in each state it appears in: empty, one, many, error, loading.
-  "1 ideas" and "0 results found." are bugs.
+  "1 files" and "0 results found." are bugs.
 - **Width test.** Long names, translations and large text settings: does it wrap well, truncate
   with an ellipsis and a tooltip, or overflow?
 
@@ -90,14 +90,14 @@ spot, because each string looks tidy. Real examples from one app, all since rewr
 |---|---|
 | "Plain counts." | A fragment: counts of what, and why plain? |
 | "Sat out", "Due", "Taken out" as headings | A verb or adjective with no subject; who sat out, what is due? |
-| "As a grader" as a tab | A preposition phrase, not the name of a place |
+| "As a reviewer" as a tab | A preposition phrase, not the name of a place |
 | "No ranks: each figure says how many grades it rests on, and is left out on too few." | Compressed rules joined by a colon; reads like a note to self |
 | "Your world it was given", "Who it was told it is" | Word order squeezed until it no longer parses |
 | "Opens at Small town" | Missing the subject and the meaning of "opens" (what opens, and where is Small town?) |
 
 The fix:
-- **A heading or tab names a thing**, in a complete noun phrase the field uses: "Agents who
-  missed this round", "Grades given", not "Sat out", "As a grader".
+- **A heading or tab names a thing**, in a complete noun phrase the field uses: "Members who
+  missed this week", "Reviews given", not "Sat out", "As a reviewer".
 - **A note is a sentence**, with a subject and a verb: "Figures based on fewer than 3 grades are
   hidden."
 - **Say what a word refers to** when it could refer to several things ("the brief it was given",
@@ -140,7 +140,7 @@ the repetition needs its evidence back, once.
 - **Section heading:** a noun phrase. "Members", "Danger zone", "Billing".
 - **Table header that names a measure:** the field's own name for it ("Agreement (r)", not a
   coined phrase), with its unit, and a hover tooltip (also shown on keyboard focus) that says in
-  one sentence what it measures: "How closely this grader's order matches the others', from -1
+  one sentence what it measures: "How closely this reviewer's order matches the others', from -1
   to 1."
 - **Field label:** a noun, above the field. "Email", "Project name". The placeholder is an example
   ("name@company.com"), never the label.

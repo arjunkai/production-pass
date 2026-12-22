@@ -9,7 +9,8 @@ its end, in light and dark themes, at the window sizes people use. On each page 
 - checks names, placement, behaviour, states and numbers against a baseline of standard app
   conventions ("System setting", not "By the computer"; preferences in Settings; empty, error
   and first-run states; 24 px targets; 4.5:1 text);
-- fixes anything uneven, cramped, bare, misaligned or hollow in the same pass;
+- lists anything uneven, cramped, bare, misaligned or hollow, with the fix it proposes, and makes
+  the fixes you approve;
 - removes what makes an interface look AI-made or cheap (emoji icons, purple gradients, cards in
   cards, badges everywhere) and picks free, well-made icons, type and components when something
   must be added;
@@ -25,7 +26,9 @@ its end, in light and dark themes, at the window sizes people use. On each page 
   backs it and whether that matters for your app, what you said to keep, and what is left; and
   ends each pass with a report from it.
 
-It asks you only about taste calls and takes the best-supported option for everything else.
+Before it changes anything it shows you what it found on each page and what it would change,
+with its recommendation for each; you approve all, some or none. Tell it to go ahead without
+asking and it fixes as it goes and reports after.
 
 ## Contents
 
@@ -51,7 +54,16 @@ production-pass/
 
 ## Install
 
-Claude Code, for yourself: copy the `production-pass` folder to `~/.claude/skills/`.
+Claude Code, as a plugin (version 2.1.275 or later):
+
+```
+/plugin install production-pass --marketplace arjunkai/production-pass
+```
+
+On an older version: `/plugin marketplace add arjunkai/production-pass`, then
+`/plugin install production-pass@production-pass`.
+
+Or by hand, for yourself: copy the `production-pass` folder to `~/.claude/skills/`.
 For one project: copy it to `.claude/skills/` in the repository and commit it.
 
 Other agents that read Agent Skills: put the folder wherever that agent loads skills from.
@@ -93,8 +105,8 @@ copied from them; credit for the ideas is theirs.
   Microsoft Fluent 2 and the Microsoft Writing Style Guide, GitHub Primer, the Atlassian Design
   System, IBM Carbon and Nielsen Norman Group: the standards in `references/app-standards.md`,
   each cited where it is used.
-- The rules for looking at every page to its end, fixing in the same pass, keeping a pass record
-  and asking only about taste come from a real production pass on a working app.
+- The rules for looking at every page to its end, proposing every fix before making it, keeping a
+  pass record and asking only about taste come from a real production pass on a working app.
 
 ## License
 
