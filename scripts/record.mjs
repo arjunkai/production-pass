@@ -14,7 +14,7 @@ import { fileURLToPath } from "node:url";
 
 const NAME = "pass-record.md";
 const FIRST = [
-  ["Whole page", "what it is for, and the three changes that would make the biggest difference"],
+  ["Whole page", "what it is for, what is good and must stay, and what holds it back most, if anything"],
   ["A page like it", "the address of the well-made page you opened beside it, and three things it does better"],
 ];
 const STEPS = [
@@ -27,48 +27,51 @@ const STEPS = [
 ];
 const TRIES = ["What it needs, and that broken or missing", "Pressed twice, and in two windows", "Back in the middle, and undone", "Changed or ended under you, and changed your mind"];
 const PARTS = ["First", "Features", "Choices", "Jobs", "Steps", "Sections", "Actions"];
+// One page needs three short tables. The others are for a whole app (scan.mjs --app): a record too long for the job gets left empty.
+const PAGE = ["First", "Choices", "Steps"], WHOLE = "For a whole app.";
 const BEFORE = /^(First|Features|Choices):/; // what is read after the fixes changes nothing
 const cell = (s) => String(s).replace(/\s+/g, " ").replace(/\|/g, "/").trim().slice(0, 48);
 const table = (head, rows) => [`| ${head.join(" | ")} |`, `|${"---|".repeat(head.length)}`, ...rows.map((r) => `| ${head.map((_, i) => r[i] ?? "").join(" | ")} |`)].join("\n");
 
-export function makeRecord({ url = "", sections = [], actions = [], stands = [], main = "" } = {}) {
+export function makeRecord({ url = "", sections = [], actions = [], stands = [], main = "", app = false } = {}) {
   const once = main && `None: the whole app's are in the record of ${main}`;
+  const only = (t) => (app ? t : "");
   return `# Pass record: ${url}
-
+${only(`\n${WHOLE}\n`)}
 Fill each box with what the step produced, in a few words. "not run: why" is an answer; "done" and "ok" are not. Keep the tables as they
 are and add notes below them: scan.mjs and delta.mjs read them, and say what is still empty.
 
 ## First
 
-Before any fix. The next scan of this page waits for this table and the two after it.
+Before any fix. The next scan of this page waits for this table and ${app ? "the two after it" : "the next one"}.
 
 ${table(["Look", "What you saw"], FIRST.map(([a, b]) => [`${a} (${b})`]))}
 
-## Features
+${only(`## Features
 
 The whole app's, in order of what matters most to the person using it, not of what stands out now. The first rows are what stands out on this
 page: put them where they belong, and add what is used often and sits in a menu, in Settings or on another page. Ask the owner to correct the order.
 
 ${once || table(["Feature", "How often, how much it matters, and how you know (usage data, the owner, a guess)", "How it stands now: presses to reach it, and how much it stands out", "Raise, lower or keep, and why"], [...stands.slice(0, 3).map((s) => [cell(s.name), "", s.how]), ["(used often, not on the first screen)"], ["(rarely used, and stands out)"]])}
 
-## Choices
+`)}## Choices
 
 What the page chose for its reader: a recommendation, a default, an order, a statement of fact. The costliest first, three at least.
 
 ${table(["Choice", "Compared with (two, opened)", "Best for this person? Keep or change, and why"], [[], [], []])}
 
-## Jobs
+${only(`## Jobs
 
 Three to five whole jobs, from arriving to finished, across every page they touch. A fresh agent that has not read the code says where it would look
 first, then does it with a browser and nothing else.
 
 ${once || table(["The job, in the user's words", "Where it looked first, and whether that was right", "Presses, wrong turns, stops, and what fixes them"], [[], [], []])}
 
-## Steps
+`)}## Steps
 
 ${table(["Step", "What it produced"], STEPS.map(([a, b]) => [`${a} (${b})`]))}
 
-## Sections
+${only(`## Sections
 
 ${table(["Section", "One line, after looking at its picture"], sections.slice(0, 10).map((s) => [cell(s)]))}
 
@@ -78,7 +81,7 @@ What can go wrong with each. Write what happened when you tried it, "not tried",
 the ones that change, send or lose something in their place. If there are none, write "None:" and how you know.
 
 ${table(["Action", ...TRIES], actions.slice(0, 8).map((s) => [cell(s)]))}
-`;
+`)}`;
 }
 
 const WEAK = /^(done|ok|okay|yes|fine|good|checked|pass(ed)?|all good|n\/?a|✓|✔|x|-|–|\.\.\.|…|not run)\.?$/i;
@@ -86,7 +89,7 @@ export function checkRecord(text) {
   const out = { boxes: 0, empty: [], weak: [], notTried: 0, notRun: 0 };
   const there = text.split(/^## /m).slice(1);
   // A record rewritten without its tables has nothing empty in it, and says nothing about what was skipped.
-  for (const p of PARTS) if (!there.some((t) => t.split("\n")[0].trim() === p)) { out.gone = [...(out.gone || []), p]; out.boxes++; out.count = (out.count || 0) + 1; }
+  for (const p of new RegExp(`^${WHOLE}`, "m").test(text) ? PARTS : PAGE) if (!there.some((t) => t.split("\n")[0].trim() === p)) { out.gone = [...(out.gone || []), p]; out.boxes++; out.count = (out.count || 0) + 1; }
   for (const part of there) {
     const name = part.split("\n")[0].trim(), rows = part.split("\n").filter((l) => /^\s*\|/.test(l)).slice(2), gaps = [];
     if (!PARTS.includes(name)) continue;

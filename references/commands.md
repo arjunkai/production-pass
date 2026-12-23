@@ -13,12 +13,12 @@ than about five pages, start with the ones people use most and list the rest.
 
 1. Run `node scripts/scan.mjs <url> --no-record`; on a website, add `--site`, and site-scan.mjs over its main pages.
 2. Look at the first screen of each page at those sizes.
-3. Report the five things most worth fixing. Say plainly that this was not a full pass.
+3. Report the five things most worth fixing, and a score from rubric.md with the evidence for it. Say plainly that this was not a full pass.
 
 ## look
 
 SKILL.md sections 0, 1, 3 and 9 and ai-tells.md, with scan.mjs. Section by section, one written line each, every size, both
-themes. End with the three changes that would improve the look most, each modelled on a named page
+themes. Look for crowding as hard as for gaps: what could go, or have more room? End with the three changes that would improve the look most, each modelled on a named page
 opened for this.
 
 ## grade
@@ -50,6 +50,21 @@ hardening.md, with `scan.mjs --press --save`: it presses every kind of button, t
 too. Without test data, neither. Before a release, 13h. Give every outside
 service each kind of bad answer (13d). Fill the actions table of the record. Try each state for real, with test data only. On a site that
 is not the owner's, look, and do not press or submit.
+
+## new-user
+
+Can someone who has never seen the app work it out with no guide, no tour and no hints? A guide in the repository does not count: most people never open it.
+
+1. Start from a new, empty account or a fresh browser, at the page people really arrive at.
+2. Give it to a fresh agent with a browser and one line: "You have just opened this. Find out what it is for and get something useful out of it." Tell it
+   nothing else, and not the app's purpose.
+3. It writes, before each press: what it thinks this is, what it would press and why, what it expects. Stop it after twenty presses.
+4. Report: what it said the app was for after the first screen, and whether that is right; its first press; how many presses to the first useful result, or where it
+   gave up; every word it had to guess at.
+5. Fix the screen where it stopped before writing a hint for it: a plainer name, one clear thing to do, an example already filled in. Then a hint beside the control. A tour comes last. Link the full
+   guide from Help.
+
+One agent is one guess at a newcomer. Watching two or three real people is worth more; say so.
 
 ## play
 

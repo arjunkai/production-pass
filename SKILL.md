@@ -1,10 +1,11 @@
 ---
 name: production-pass
-description: Takes a working web app's or website's interface to the standard of a shipped production one, page by page. Checks every surface against a baseline of standard app names, placement, behaviour, states and numbers; looks at every page to its end in light and dark themes at real window sizes; lists anything uneven, cramped, misaligned, hollow or AI-looking with its fix, and makes the fixes the user approves; checks each control is where users look for it; matches controls and wording to production apps; makes figures credible; tries every interaction; measures contrast and alignment; and keeps a written record. Use when the user asks for a production pass or a finishing pass over an app or a website, wants an app to look and read like a real product, says pages look off, amateur, cheap, AI-made or confusing, asks what a label or figure means, or asks to check light and dark mode, wording, placement, spacing, figures or contrast across an app. Not for building a new feature or reviewing one component's code.
+description: Makes a working web app or website look and feel finished, page by page, without redesigning it. Checks every surface against a baseline of standard app names, placement, behaviour, states and numbers; looks at every page to its end in light and dark themes at real window sizes; lists anything uneven, cramped, misaligned, hollow or AI-looking with its fix, and makes the fixes the user approves; checks each control is where users look for it; matches controls and wording to production apps; makes figures credible; tries every interaction; measures contrast and alignment; and keeps a written record. Use when the user asks for a production pass or a finishing pass over an app or a website, wants an app to look and read like a real product, says pages look off, amateur, cheap, AI-made or confusing, asks what a label or figure means, or asks to check light and dark mode, wording, placement, spacing, figures or contrast across an app. Not for building a new feature or reviewing one component's code.
 license: MIT
+argument-hint: "[quick | look | words | facts | accessibility | stress | new-user | fix 1 3] [page]"
 compatibility: Needs a browser the agent can drive (Playwright, Chrome DevTools or similar) and the app's source. Written for Claude Code; works with any agent that reads Agent Skills.
 metadata:
-  version: "1.8.0"
+  version: "1.9.0"
 ---
 
 # Production pass
@@ -24,24 +25,20 @@ The words after the skill's name choose the job: `/production-pass look the pric
 
 | Say | What it does | Changes anything? |
 |---|---|---|
-| nothing, or just a page or site | The full pass: every page, every section, findings, then the approved fixes and a new grade | after approval |
-| `quick` | The scans and the first screens only, for a fast read | no |
-| `look` | Every section by itself: alignment, spacing, sizes, colour, anything cheap | no |
-| `grade` | Scores with evidence, and how many problems sit behind each | no |
-| `facts` | Prices, dates, sizes, claims and links, checked against full sources | no |
+| nothing, or just a page or site | The full pass: every page, findings, then the approved fixes | after approval |
+| `quick` | The five things most worth fixing, and a score | no |
+| `look` | Spacing, alignment, sizes, colour, anything cheap or crowded | no |
 | `words` | Every string a reader sees | no |
+| `facts` | Prices, dates, sizes, claims and links, checked against full sources | no |
 | `accessibility` | Keyboard, contrast, screen reader names, zoom, forced colours, motion | no |
 | `stress` | Empty, slow, broken, odd and doubled input; forms; actions that lose work | no |
-| `play` | Four people with only a browser use it, on bad services: only when asked for, each costs about a full pass | no |
-| `compare` | The page beside its real alternatives: what they cover, what is different here | no |
-| `readme` | The repository's front page | no |
-| `fix` | Makes the findings named by number, then rechecks | yes |
-| `recheck` | Every earlier finding, every scan, and a new grade from a fresh reader | no |
-| `learn` | Turns something the owner had to point out into a proposed check with a test | proposes |
-| `help` | This table | no |
+| `new-user` | Someone new, with no guide and no hints: do they get it, and where do they stop? | no |
+| `fix 1 3 5` | Makes those findings, then tests each again | yes |
+
+These also work, and are left off the list people see: `grade`, `recheck`, `compare`, `play`, `readme`, `learn`, `help`.
 
 With no command word, treat the request as the full pass, and match plain words to the nearest job
-("is this any good?" is `grade`, "it looks cheap" is `look`). A narrow job reads only the references it
+("is this any good?" is `quick`, "it looks cheap" is `look`). A narrow job reads only the references it
 needs. If a report-only job finds something serious outside its scope, name it in one line.
 
 ## What to load
@@ -49,7 +46,7 @@ needs. If a report-only job finds something serious outside its scope, name it i
 | Page | Load at the start | Load when a finding needs it |
 |---|---|---|
 | Any | [ai-tells.md](references/ai-tells.md), [signifiers.md](references/signifiers.md) | [assets.md](references/assets.md) before adding an icon, font, picture or library; [sources.md](references/sources.md) to look a pattern up; [rubric.md](references/rubric.md) to score |
-| App, dashboard, tool | [app-standards.md](references/app-standards.md), the baseline: names, places, behaviour, states, numbers; [hardening.md](references/hardening.md) | [data-display.md](references/data-display.md) for figures; [wording.md](references/wording.md); [lessons.md](references/lessons.md) |
+| App, dashboard, tool | [app-standards.md](references/app-standards.md), the baseline: names, places, behaviour, states, numbers | [hardening.md](references/hardening.md) for a form, or an action that loses or sends something; [data-display.md](references/data-display.md) for figures; [wording.md](references/wording.md); [lessons.md](references/lessons.md) |
 | Website, guide, course, docs, shop | [websites.md](references/websites.md), [wording.md](references/wording.md) | [data-display.md](references/data-display.md) for prices and figures; [hardening.md](references/hardening.md) for a form or checkout |
 | A map, a 3D view, a drawing with parts to press | the row above that fits, and [scenes.md](references/scenes.md) | |
 | A repository's front page | [repo.md](references/repo.md) | |
@@ -61,27 +58,17 @@ a reason, or it gets fixed.
 short list. For more pages of the same site, or lessons and tabs with their own address, add `--also "#lesson-2,/about"`:
 it scans them too and pictures them side by side, so there is no need to write capture code. With test data, add `--press`, and `--save`, which saves
 forms. `--site` is for a public website, and `--beside <address>` pictures a well-made page of the same kind next to yours. No need
-to read the scripts: these are the options, with `--sizes 1920x1000,390x844` and `--themes light`. The scans it runs also work by themselves:
+to read the scripts: these are the options, with `--sizes 1920x1000,390x844` and `--themes light`. For a pass over a whole app, add `--app` once, on
+its first page. These are run by hand:
 
-| Script | Finds |
+| Script | For |
 |---|---|
-| [layout-scan.js](scripts/layout-scan.js) | misaligned, cramped, uneven, blurry, cut off, sideways, long lines, numbers torn from units, drawings with parts to press; lists every section |
-| [contrast-scan.js](scripts/contrast-scan.js), [contrast-pixels.mjs](scripts/contrast-pixels.mjs) | text and edges too faint; the second measures text over pictures |
-| [state-scan.mjs](scripts/state-scan.mjs) | controls that flash, shift, jump, do nothing or are covered |
-| [smooth-scan.mjs](scripts/smooth-scan.mjs) | focus rings and highlights cut off or covered, hover that flickers, bars that jump, content that moves while loading |
-| [touch-scan.mjs](scripts/touch-scan.mjs) | what only a phone user meets |
-| [press-scan.mjs](scripts/press-scan.mjs) | with `--press`: a press that shows nothing, a choice that cannot be told from pointing, lost focus, double presses (in dialogs too), Escape too soon, Back with a dialog open, a list that moves under the pointer |
-| [field-scan.mjs](scripts/field-scan.mjs) | with `--press`: a field that changes what was typed and says nothing (3.5 became 35) |
-| [save-scan.mjs](scripts/save-scan.mjs) | with `--save`: what two windows and a long line lose, and a Save that fails in silence |
-| [weigh-scan.js](scripts/weigh-scan.js) | which controls stand out most, and what is behind a press |
-| [view-scan.mjs](scripts/view-scan.mjs), [icon-scan.mjs](scripts/icon-scan.mjs) | the page's own breakpoints; a new view that opens half way down; tab icon, share image |
-| [axe-scan.mjs](scripts/axe-scan.mjs) | axe-core, when it is installed |
-| [frame-scan.mjs](scripts/frame-scan.mjs) | one animation, stopped at six moments |
+| [delta.mjs](scripts/delta.mjs) | before against after: what the pass made worse, and whether the page got fuller |
 | [record.mjs](scripts/record.mjs) | which boxes of the record are empty |
-| [table-scan.js](scripts/table-scan.js) | blank columns, unaligned numbers, headings that scroll away |
 | [site-scan.mjs](scripts/site-scan.mjs) | several pages of one site: hollow pages, dead or hijacked links, dates gone by |
-| [delta.mjs](scripts/delta.mjs) | before against after: what the pass made worse, and whether the page really changed |
-| [wiring-snapshot.js](scripts/wiring-snapshot.js) | what a fix removed |
+| [frame-scan.mjs](scripts/frame-scan.mjs) | one animation, stopped at six moments |
+
+The README says what each of the others finds.
 
 ## Ground rules
 
@@ -101,9 +88,14 @@ to read the scripts: these are the options, with `--sizes 1920x1000,390x844` and
    even if a rule here disagrees. Ask before touching it.
 5. **Match production apps, and name them.** For each control, name the apps or design systems
    whose pattern it follows. If you cannot, research it before changing it.
-6. **Don't add bulk.** No explanatory text, helper buttons or badges a user does not need, and no label over a control that
-   already says it ("Sort by" over "Longest wait"): give it to screen readers only. A pass usually removes more than it adds.
-7. **Recommend; ask only about taste.** Every proposed change comes with your recommendation and
+6. **Keep the page's calm.** A pass finishes the page that is there; it does not redesign it. Its layout, spacing, row heights, text sizes and
+   character stay unless one of them is the fault. **Never pack more in:** no shorter rows, no tighter gaps, no smaller text, no figure, label,
+   badge or box without a job to do, no label over a control that already says it. More room is welcome: a wider column, a larger picture. In a blind
+   test the owner put the calmer page first on all three, over versions of this skill that had fixed more faults. (Not a law: a fuller support inbox once
+   won, because what it added was needed to work through the queue.)
+7. **The smallest fix that works.** Try them in this order: take something out; use what the browser gives; reuse what the project has; correct a
+   value; and only then add. **What is broken is always fixed. Changes to the look: ten at most on a page,** the ones that matter most; list the rest.
+8. **Recommend; ask only about taste.** Every proposed change comes with your recommendation and
    its reason, so the user can approve a list rather than answer questions. Brand colour, density,
    a choice between two patterns that production apps both use, removing something the owner
    made: put these as questions with the options and your pick. When the choice has no precedent
@@ -166,7 +158,7 @@ to read the scripts: these are the options, with `--sizes 1920x1000,390x844` and
 
 ## The loop, for each page
 
-**Fill the record as you go: `pass-record.md`, beside the scan's pictures.** The first scan writes it. **"First", "Features" and "Choices" come
+**Fill the record as you go: `pass-record.md`, beside the scan's pictures.** The first scan writes it. **"First" and "Choices" come
 before any fix** (sections 0 and 12): the next scan waits for them. `--anyway "reason"` goes past, and the reason is reported. A
 few words in each box, on what the step produced. "not run: why" is an answer; an empty box is a step you skipped. Keep its
 tables, and add notes below.
@@ -174,41 +166,34 @@ tables, and add notes below.
 Every scan, and `delta.mjs`, ends by printing the empty boxes. **The last thing before the report: run `record.mjs`, fill what you
 can, and copy its lines into the report.** Nothing with an empty or untried box is called checked.
 
-**The actions table asks what can go wrong with each action.** A screen can look right and its action still fail. Add what the
+**For a whole app (`--app`) the record also has its features, jobs, sections and actions.** The actions table asks what can go wrong with each. A screen can look right and its action still fail. Add what the
 code has and the first screen does not show (its routes, its server actions). For each: what it needs (a key, a service, money,
 another record), with that broken or missing; pressed twice, and in two windows; Back in the middle, and undone; the list changed or the thing ended while you were in it, and your mind changed.
 
-**Spend on looking, not on reading twice.** Make the fixes in one or two batches, not one at a time. Between batches scan
-only the owner's size and the phone (`--sizes`), and look only at the pictures that changed. Run everything once more at the end.
+**Spend on looking, not on reading twice.** Three scans are enough for a page: one before, one after the fixes at the owner's size and the phone
+(`--sizes`), looking only at the pictures that changed, and one at the end. Make the fixes in one or two batches, not one at a time.
 
 ### 0. The whole page first
 
-Do this before looking for faults. A page can have every small fault fixed and be no better.
+Do this before looking for faults.
 
-1. Open the page at the owner's window size and look at the first screen for a few seconds. Write down
-   what the page is for, and what its user comes back for most often. Is that on the first screen?
-2. **Name the three changes that would make the biggest difference seen from across the room.** Look at:
-   - **Width:** a narrow column with empty margins while something people need sits below the first
-     screen. Dashboards, lists, shops and tools use the width; reading text keeps its column.
+1. Open the page at the owner's window size and look at the first screen for a few seconds. Write down what the page is for, what its user comes back
+   for most often, and **what is already good and must stay.**
+2. **What holds the page back most, seen from across the room? It may be nothing.** Look at:
    - **Order:** what is used most comes first; what depends on a choice sits beside the choice.
-   - **Density:** rows and cards that take far more height than their content; on a phone, facts about
-     one thing kept together on one or two lines.
    - **Weight:** one thing leads; the rest is quieter.
-3. **Open one well-made page of the same kind at the same size** (`--beside`). Write three things its first screen does better,
-   and test your three changes against them. The rest of the pass compares the page with its own past, which
-   cannot show what it never had.
-4. **Is what matters most the easiest to reach?** Once for the whole app: rank its features by use and importance, set that against what
-   stands out and how many presses each takes, and fill "Features" (app-standards.md, section 3). Each mismatch is a finding.
-5. Plan these first, because they move everything else. **Then do section 12,** and after it 1 to 11.
-   Section 12 comes early because it finds the costliest faults: on its first real use it found a $19,500 PC labelled
-   "Best for most" on a page whose own source recommended a $5,499 one.
+   - **Room:** text cut off or squeezed while the margins are empty; pictures smaller than they deserve. Widen or enlarge. Never answer
+     "it does not all fit" by shrinking rows, gaps or text.
+   - **Too much:** what could go, and nobody would miss?
+3. **Open one well-made page of the same kind at the same size** (`--beside`). Write three things its first screen does better.
+4. For a whole app: **is what matters most the easiest to reach?** Rank its features by use and importance, set that against what stands out and
+   how many presses each takes (app-standards.md, section 3). Each mismatch is a finding.
+5. **Then do section 12,** and after it 1 to 11. Section 12 comes early because it finds the costliest faults: on its first real use it found a $19,500
+   PC labelled "Best for most" on a page whose own source recommended a $5,499 one.
 
-Width needs a reason, not a habit: widen when a title wraps beside one-line neighbours, or something needed sits
-below the first screen. Otherwise a centred column is fine, and the best pages often keep one.
-
-They are findings like any other: propose them with a picture or a sketch. **If the user has said to go
-ahead, make them.** Do not hand back as a question a change you would recommend yourself; ask only when it
-changes the brand, removes content or cannot be undone.
+A change to the frame is a finding like any other: propose it with a picture or a sketch. **If the user has said to go ahead, make it when something is
+cut off, hidden, squeezed, too small to enjoy or in the wrong order,** and leave the frame alone when it is only a matter of liking. Ask when it changes the brand, removes content
+or cannot be undone.
 
 ### 1. Capture
 
@@ -407,7 +392,7 @@ Walk the page's main task once as each, and write what stopped them:
 - **Someone with odd data or doing odd things**: the long names and empty lists of hardening.md,
   a double press, Back in the middle of a flow.
 
-**Then whole jobs,** three to five, across every page they touch: a fresh agent says where it would look first, then does each one. Fill
+**For a whole app, then whole jobs,** three to five, across every page they touch: a fresh agent says where it would look first, then does each one. Fill
 "Jobs" (app-standards.md, section 3).
 
 At each decision on the way, count the options the person must weigh at once (not a list they
@@ -476,14 +461,13 @@ If every row is something a rule in this skill already names, you have not done 
 - **Drop nothing between runs.** When there is more than one list of findings (an earlier pass, a second
   reader), merge them and close every number: fixed, declined or no longer true. Never work from
   only the newest list.
-- **Compare by measurement.** Run `node scripts/delta.mjs <before> <after>`. Put back or explain every line. If it says the frame hardly moved,
-  make one of section 0's three changes, or write why the frame was already right.
+- **Compare by measurement.** Run `node scripts/delta.mjs <before> <after>`. Put back or explain every line. **"Fuller" is a question:** for each
+  thing added, what does this person now do faster? Without a good answer, take it out and give the room back.
 - **Then a fresh reader, before the user looks.** Give a new agent the captures, the page and rubric.md, never your
   findings, and ask for faults as well as scores. Fix what it finds and run delta.mjs again. No other single step
   has found more.
 - **Side by side, at a glance.** Put the first capture and the last one next to each other at the owner's
-  size. If a stranger could not say at once which is better, the pass fixed faults but did not improve the
-  page: go back to section 0.
+  size. Is the later one as calm as the first, or calmer? If it is busier, take things out until it is not.
 - **Three tries at one fix, then ask the owner.**
 
 ## The ledger

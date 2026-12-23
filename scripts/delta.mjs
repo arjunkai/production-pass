@@ -3,9 +3,9 @@
 //   node delta.mjs <before: url or file> <after: url or file> [--sizes 2560x1300,1366x700,390x844,320x640]
 //
 // Measures both versions the same way and prints only what is new in the second: faults that were not there,
-// main buttons that lost their fill, and how far the page's frame moved (the width of its content and its height).
-// A frame that hardly moved means the pass changed details only: do SKILL.md section 0 again, or write why the
-// frame was already right. Every line is put back or explained in the report.
+// main buttons that lost their fill, a first screen that got fuller (more words, shorter rows, smaller text), and how
+// far the page's frame moved (the width of its content and its height). Every line is put back or explained in the report.
+// Fuller is measured because a pass drifts that way by itself: each addition is reasonable, and the page loses its calm.
 //
 // Limits, said plainly: it sees the page as it loads, so a fault that needs a press is missed. PLAYWRIGHT_CORE can
 // point at a copy of playwright-core, CHROME at a browser.
@@ -36,7 +36,12 @@ const measure = () => {
   let n;
   while ((n = w.nextNode())) { if (!n.data.trim() || !n.parentElement?.checkVisibility?.()) continue; const g = document.createRange(); g.selectNodeContents(n); for (const r of g.getClientRects()) if (r.width > 1) xs.push([r.left, r.right]); }
   const L = xs.map((x) => x[0]).sort((a, b) => a - b), R = xs.map((x) => x[1]).sort((a, b) => a - b);
-  return { buttons, width: xs.length ? Math.round(R[Math.floor((R.length - 1) * 0.98)] - L[Math.floor(L.length * 0.02)]) : 0, height: document.documentElement.scrollHeight };
+  // How full the first screen is: its words, the height of the rows that repeat, and the size most of its text has.
+  const mid = (v) => v.sort((a, b) => a - b)[v.length >> 1] || 0, sizes = []; let words = 0;
+  const t = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while ((n = t.nextNode())) { const e = n.parentElement, s = n.data.trim(); if (!s || !e?.checkVisibility?.({ opacityProperty: true, visibilityProperty: true })) continue; const g = document.createRange(); g.selectNodeContents(n); const r = g.getBoundingClientRect(); if (r.width < 2 || r.bottom < 0 || r.top > innerHeight) continue; const k = s.split(/\s+/).length; words += k; for (let i = 0; i < k; i++) sizes.push(parseFloat(getComputedStyle(e).fontSize)); }
+  const sets = [...document.querySelectorAll("tbody,ul,ol,[role=list],[role=rowgroup]")].filter((l) => l.children.length > 3 && !l.closest("nav")).map((l) => [...l.children].map((c) => c.getBoundingClientRect()).filter((r) => r.height > 8 && r.width > 200).map((r) => r.height)).filter((h) => h.length > 3).sort((a, b) => b.length - a.length);
+  return { words, row: Math.round(mid(sets[0] || [])), type: mid(sizes), buttons, width: xs.length ? Math.round(R[Math.floor((R.length - 1) * 0.98)] - L[Math.floor(L.length * 0.02)]) : 0, height: document.documentElement.scrollHeight };
 };
 
 export async function delta(browser, before, after, sizes = [[2560, 1300], [1366, 700], [390, 844], [320, 640]]) {
@@ -50,16 +55,23 @@ export async function delta(browser, before, after, sizes = [[2560, 1300], [1366
     return { ...more, faults: [...KINDS.flatMap((k) => (layout[k] || []).map((x) => `${k}: ${x}`)), ...contrast.text.filter((t) => t.ratio < t.needs).map((t) => `contrast: ${t.element} "${t.text}" ${t.ratio}:1, needs ${t.needs}`)] };
   };
   const worse = new Map(), add = (x, where) => worse.set(x, [...(worse.get(x) || []), where]);
-  let frame = null;
+  let frame = null, calm = null;
   await Promise.all(sizes.map(async (size, i) => {
     const [a, b] = await Promise.all([read(before, size), read(after, size)]), had = new Set(a.faults.map(same)), where = size.join("x");
     for (const f of new Set(b.faults)) if (!had.has(same(f))) add(f, where);
     for (const [t, x] of Object.entries(b.buttons)) { const was = a.buttons[t]; if (was?.filled && !x.filled) add(`lost its fill: "${t}" (${was.filled} of ${was.n} stood out before, 0 of ${x.n} now)`, where); }
-    if (!i) { const p = (x, y) => (x ? Math.round(((y - x) / x) * 100) : 0); frame = { size: where, width: [a.width, b.width, p(a.width, b.width)], height: [a.height, b.height, p(a.height, b.height)] }; }
+    if (!i) {
+      const up = Math.round(((b.words - a.words) / Math.max(a.words, 1)) * 100), row = a.row && b.row ? Math.round(((b.row - a.row) / a.row) * 100) : 0;
+      calm = { words: [a.words, b.words, up], row: [a.row, b.row, row], type: [a.type, b.type] };
+      if (up > 10 && b.words - a.words > 12) add(`fuller: ${b.words} words on the first screen, ${a.words} before (+${up}%). For each thing added: what does the person now do faster? If nothing, take it out`, where);
+      if (row < -8) add(`fuller: rows ${b.row}px tall, ${a.row}px before (${row}%). Give the room back, unless the owner asked for more rows`, where);
+      if (b.type < a.type - 0.4) add(`fuller: most text on the first screen is ${b.type}px, ${a.type}px before`, where);
+      const p = (x, y) => (x ? Math.round(((y - x) / x) * 100) : 0); frame = { size: where, width: [a.width, b.width, p(a.width, b.width)], height: [a.height, b.height, p(a.height, b.height)] };
+    }
   }));
   const [a, b] = await Promise.all([before, after].map((u) => touchScan(browser, u)));
   for (const k of ["cutOff", "split", "bigText", "sideways", "bars", "small"]) { const had = new Set((a[k] || []).map(same)); for (const x of b[k] || []) if (!had.has(same(x))) add(`${k}: ${x}`, "phone"); }
-  return { worse: [...worse].map(([x, w]) => `${x} [${w.join(", ")}]`), frame, still: Math.abs(frame.width[2]) <= 5 && Math.abs(frame.height[2]) <= 5 };
+  return { worse: [...worse].map(([x, w]) => `${x} [${w.join(", ")}]`), frame, calm, still: Math.abs(frame.width[2]) <= 5 && Math.abs(frame.height[2]) <= 5 };
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
@@ -70,7 +82,8 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
     const d = await delta(browser, before, after, ...(i > 0 ? [process.argv[i + 1].split(",").map((s) => s.split("x").map(Number))] : []));
     console.log(d.worse.length ? `New in the second version, ${d.worse.length}:\n${d.worse.map((x) => `  - ${x}`).join("\n")}` : "Nothing new to put back.");
     const say = (n, [x, y, p]) => `${n} ${x} to ${y}px (${p > 0 ? "+" : ""}${p}%)`;
-    console.log(`Frame at ${d.frame.size}: ${say("content width", d.frame.width)}, ${say("page height", d.frame.height)}.${d.still ? " It hardly moved: do section 0 again, or write why the frame was already right." : ""}`);
+    console.log(`Frame at ${d.frame.size}: ${say("content width", d.frame.width)}, ${say("page height", d.frame.height)}.${d.still ? " It hardly moved, which is right unless section 0 named a change to it." : ""}`);
+    console.log(`First screen: ${d.calm.words[0]} to ${d.calm.words[1]} words${d.calm.row[0] ? `, rows ${d.calm.row[0]} to ${d.calm.row[1]}px` : ""}.`);
     const rec = findRecord(resolve(process.argv[2])) || findRecord(resolve("x")); console.log(rec ? sayRecord(rec) : "record: none found. scan.mjs writes one; without it nobody can tell what was skipped.");
   } finally { await browser.close(); }
 }

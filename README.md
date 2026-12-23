@@ -1,9 +1,14 @@
 # production-pass
 
-An [Agent Skill](https://agentskills.io/) that takes a working web app's or website's interface to the
-standard of a shipped production app, page by page.
+**Makes a working web app or website look and feel finished,** page by page, without redesigning it. An
+[Agent Skill](https://agentskills.io/) for Claude Code and other agents.
 
-It is a method, not a style. The agent runs your app in a browser and goes through every page to
+![A recipe page before and after a pass. After: a star rating beside the author, cooking time and servings added to the facts, and the step number lined up with the column.](evals/pictures/recipe-before-after.png)
+
+*One page from the [blind tests](evals/README.md), made by version 1.6.0. The owner, not knowing which was which, liked it best of four. They did not always
+choose the skill's version: see [Does it help?](#does-it-help)*
+
+It is a method, not a style, and it is about the interface, not servers or deployment. The agent runs your app in a browser and goes through every page to
 its end, in light and dark themes, at the window sizes people use. On each page it:
 
 - checks names, placement, behaviour, states and numbers against a baseline of standard app
@@ -41,7 +46,7 @@ asking and it fixes as it goes and reports after.
 
 ## Does it help?
 
-**This version, 1.8.0, has not been blind-tested, and the newest evidence is against the skill.** In the latest blind test, 1.7.0 and 1.6.0 were compared
+**This version, 1.9.0, has not been blind-tested, and the newest evidence is against the skill.** In the latest blind test, 1.7.0 and 1.6.0 were compared
 with the same model asked plainly to do the job, on three new pages:
 
 - **The owner,** picking without knowing which was which, put the plain version first on all three. A round earlier they had put 1.6.0 above plain
@@ -49,6 +54,9 @@ with the same model asked plainly to do the job, on three new pages:
 - **AI judges** put 1.6.0 above plain in 5 of 6 judgements, 1.7.0 above plain in 4 of 6, and 1.7.0 above 1.6.0 in only 1 of 6.
 - **It costs more:** 1.7.0 used 2.5 times the tokens of the plain request.
 - **What it did do:** it fixed faults the others left, such as "3,5" hours being billed as 35.
+
+1.9.0 is the answer to that, and unproven. It does less: it keeps a page's layout and spacing, tries the smallest fix first, asks for a shorter record, and measures whether
+a pass has packed the page.
 
 For only finding faults, earlier versions did no better than a plain request. The tests are small:
 [evals/](evals/README.md) has every page, verdict, prompt and limit.
@@ -78,7 +86,7 @@ production-pass/
 ├── tests/                       tests of the scripts, on pages with planted faults
 └── scripts/
     ├── scan.mjs                 one command: every scan below, every size and theme, and the pictures
-    ├── delta.mjs                before against after: what a pass made worse, and whether the page changed
+    ├── delta.mjs                before against after: what a pass made worse, and whether it packed the page
     ├── layout-scan.js           misaligned, cramped, uneven, blurry, cut off, long lines; lists every section
     ├── contrast-scan.js         WCAG AA contrast; also works alone, pasted into the browser console
     ├── contrast-pixels.mjs      contrast of text over pictures and gradients
@@ -124,21 +132,15 @@ One command, with a word after it for the job:
 
 | Command | What you get |
 |---|---|
-| `/production-pass` | The full pass: every page and section, findings, then the fixes you approve |
-| `/production-pass quick` | The five things most worth fixing, fast |
-| `/production-pass look` | Every section on its own: alignment, spacing, anything cheap |
-| `/production-pass grade` | Scores, with the evidence and the problems behind each |
-| `/production-pass facts` | Prices, dates and claims checked against full sources |
+| `/production-pass` | The full pass: every page, findings, then the fixes you approve |
+| `/production-pass quick` | The five things most worth fixing, and a score |
+| `/production-pass look` | Spacing, alignment, anything cheap or crowded |
 | `/production-pass words` | Every string, now and proposed |
+| `/production-pass facts` | Prices, dates and claims checked against full sources |
 | `/production-pass accessibility` | Keyboard, contrast, zoom, screen reader names |
 | `/production-pass stress` | Empty, slow, broken and odd cases; forms |
-| `/production-pass compare` | Your page beside its real alternatives |
-| `/production-pass readme` | The repository's front page |
-| `/production-pass play` | Four people-like players use it, on bad services. Each costs about as much as a full pass |
-| `/production-pass fix 1 3 5` | Makes those findings, then rechecks |
-| `/production-pass recheck` | Every earlier finding tested again, and a new grade |
-| `/production-pass learn` | Turns something it missed into a proposed check with a test |
-| `/production-pass help` | This list |
+| `/production-pass new-user` | Someone new, with no guide: do they get it, and where do they stop? |
+| `/production-pass fix 1 3 5` | Makes those findings, then tests each again |
 
 Add what to look at: `/production-pass look the pricing page`. Or ask for it in plain words: "do a production pass on the dashboard", "make the settings pages
 look like a real app", "check every page in light and dark mode".
@@ -185,7 +187,9 @@ copied from them; credit for the ideas is theirs.
   [taste-skill](https://github.com/Leonxlnx/taste-skill),
   [Humanizer](https://github.com/blader/humanizer),
   [ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill),
-  [gstack](https://github.com/garrytan/gstack),
+  [gstack](https://github.com/garrytan/gstack) (the smallest fix),
+  [Jakub Krehel's skills](https://github.com/jakubkrehel/skills) (the order in which to try fixes, a limit on findings),
+  [ui-final-polish](https://github.com/JohnWayneeee/ai-agent-skills) (a small budget of changes),
   [Addy Osmani's agent-skills](https://github.com/addyosmani/agent-skills),
   [Ponytail](https://github.com/DietrichGebert/ponytail),
   [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills),

@@ -206,8 +206,10 @@ less than 1.6.0, which was the hope: 15% more tokens.
 - **Tests before these two rounds** informed the skill but are not counted: some of their agents had been passed
   the owner's remarks.
 
-**Version 1.8.0 has not been tested this way,** and it was written before the results of round 4 were known. It adds to 1.7.0, and nothing in it answers what the owner preferred. `--anyway` now needs a reason, which every later scan repeats. Its record is longer, with the app's features and
-whole jobs: whether that gets filled in, and what it costs, is the first thing to test.
+**Versions 1.8.0 and 1.9.0 have not been tested this way.** 1.8.0 was written before the results of round 4 were known and added more checks. 1.9.0 answers them: it keeps a
+page's layout, row heights and spacing, limits changes to the look, and asks for a much shorter record. `delta.mjs` now says when a pass left the first screen fuller. **That
+measure was made after seeing round 4's picks,** so its agreement with them proves nothing. Tried afterwards on round 3's pages, it agreed with the owner's first choice on two
+(the ferry and the recipe page: fewest words on the first screen) and was wrong on the third: 1.5.0 and 1.6.0 made the inbox 26% and 30% fuller, and the owner put both above plain. So it asks, and does not decide. The next round has to show whether the owner prefers 1.9.0 to the plain request.
 
 ## Rules for later rounds
 

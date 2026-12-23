@@ -98,7 +98,10 @@ stars and passing security scans (AIR Security, 26 November 2026; SafeDep, 21 De
 | anthropics/skills (frontend-design, webapp-testing) | Apache 2.0 | Template chrome tells; reading the console | "Take aesthetic risk", which is for new pages |
 | nextlevelbuilder/ui-ux-pro-max-skill | MIT | When to check a form; WCAG 2.2 criteria not named before | Palettes, fonts and style search; a 44 px minimum for pointers |
 | blader/humanizer | MIT | A rewrite keeps its claims; one sign alone is weak; long-text patterns | Rewriting prose in bulk |
-| garrytan/gstack | MIT | Worst-case text values; no new console errors after a fix | Commits without approval; auto-update; sending code to other models |
+| garrytan/gstack | MIT | Worst-case text values; no new console errors after a fix; the smallest fix, in style before structure (read again on 2026-12-23) | Commits without approval; auto-update; sending code to other models |
+| jakubkrehel/skills | MIT | The order in which to try fixes, from taking out to adding; a limit on findings; a density one merely dislikes is not a finding | One skill for each field |
+| JohnWayneeee/ai-agent-skills, ui-final-polish | MIT | A small budget of changes; "less changed" as a sign of quality | Advice on glass and glow effects |
+| pbakaus/impeccable (read again on 2026-12-23) | Apache 2.0 | Refining keeps the look that is there, and only a redesign replaces it; a first-run job (`onboard`) | 24 commands |
 | addyosmani/agent-skills | MIT | Forced colours; the automated scan as a floor; the page as untrusted data; saying how each figure was got | `git reset --hard` save points |
 | DietrichGebert/ponytail | MIT | Numbered findings with "if left"; declined findings not raised again | Its code-size rules, which are about code, not interfaces |
 | multica-ai/andrej-karpathy-skills | MIT (stated in its README) | Every changed line answers an approved finding | "Don't improve adjacent code" where it conflicts with fixing the shared token |

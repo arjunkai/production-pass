@@ -1,6 +1,6 @@
 // scan.mjs, part of the production-pass skill (MIT). Every scan and capture for a page in one command:
 //
-//   node scan.mjs <url or file> [--out folder] [--sizes 2560x1300,1366x700,390x844] [--themes light,dark] [--press] [--save] [--theme-js "js run with THEME"] [--also "#lesson-2,#lesson-3,/about"] [--site] [--beside "https://a well-made page of the same kind"] [--no-record]
+//   node scan.mjs <url or file> [--out folder] [--sizes 2560x1300,1366x700,390x844] [--themes light,dark] [--press] [--save] [--theme-js "js run with THEME"] [--also "#lesson-2,#lesson-3,/about"] [--site] [--beside "https://a well-made page of the same kind"] [--app] [--no-record]
 //
 // Prints one short merged list: each finding once, with the sizes and themes it shows at. Full results go to
 // <out>/scan.json. `--also` takes more pages or parts of the same site: each gets the layout and contrast scans, and
@@ -9,8 +9,8 @@
 //
 // `--press` presses every kind of button and types odd values into every field: test data only.
 // `--save` also saves each form, on the `--also` pages too, reads back what was kept and does it in two windows: test data only, never a live site. `--site` also asks for what a public
-// website needs (a share image, a home-screen icon). It starts pass-record.md, with a box for each section and action it
-// saw, and ends by saying which are still empty; `--no-record` starts none, for a job that is not a pass. `--beside` pictures another page's first screen next to yours.
+// website needs (a share image, a home-screen icon). It starts pass-record.md, three short
+// tables (`--app`, for a pass over a whole app, adds its features, jobs, sections and actions), and ends by saying which are still empty; `--no-record` starts none, for a job that is not a pass. `--beside` pictures another page's first screen next to yours.
 import { createRequire } from "node:module";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -176,6 +176,6 @@ console.log(pressing ? `buttons: ${all.press?.tried}. Fields: ${all.fields?.trie
 console.log(`saving: ${all.saves ? `forms, ${all.saves.join("; ")}` : "not tried (--save, with test data)"}`);
 if (all.stands.top.length) console.log(`stands out most: ${all.stands.top.map((s) => `"${s.name}" (${s.how})`).join(", ")}${all.stands.behind.length ? `. Behind a press: ${all.stands.behind.join(", ")}` : ""}`);
 if (all.beside) console.log(`beside: ${all.beside}`);
-const about = { url: process.argv[2], sections: all.sections.map((s) => s.section), actions: all.actions, stands: all.stands.top }, record = process.argv.includes("--no-record") ? findRecord(out, about.url) : startRecord(out, about);
+const about = { url: process.argv[2], sections: all.sections.map((s) => s.section), actions: all.actions, stands: all.stands.top, app: process.argv.includes("--app") }, record = process.argv.includes("--no-record") ? findRecord(out, about.url) : startRecord(out, about);
 if (record) console.log(sayRecord(record));
-if (record && !begun) console.log(`Now, before any fix: fill "First", "Features" and "Choices" in that file (--beside <address> pictures a page next to this one, and does not have to wait). The next scan of this page waits for them.`);
+if (record && !begun) console.log(`Now, before any fix: fill ${about.app ? '"First", "Features"' : '"First"'} and "Choices" in that file (--beside <address> pictures a page next to this one, and does not have to wait). The next scan of this page waits for them.`);
