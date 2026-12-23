@@ -74,8 +74,9 @@ export async function stateScan(page, { press = false, max = 60, settle = 400, e
       const find = () => {
         r = e.getBoundingClientRect();
         // A point that really belongs to the thing: something may be drawn over its middle.
-        for (const [fx, fy] of [[0.5, 0.5], [0.5, 0.1], [0.1, 0.5], [0.9, 0.5], [0.5, 0.9], [0.04, 0.04], [0.96, 0.96]]) {
-          const x = r.left + r.width * fx, y = r.top + r.height * fy;
+        const line = e.getClientRects()[0] || r; // a link over two lines: its middle can lie between them
+        for (const b of [r, line]) for (const [fx, fy] of [[0.5, 0.5], [0.5, 0.1], [0.1, 0.5], [0.9, 0.5], [0.5, 0.9], [0.04, 0.04], [0.96, 0.96]]) {
+          const x = b.left + b.width * fx, y = b.top + b.height * fy;
           let hit = document.elementFromPoint(x, y);
           while (hit?.shadowRoot && hit !== e) { const deep = hit.shadowRoot.elementFromPoint(x, y); if (!deep || deep === hit) break; hit = deep; }
           if (hit && (hit === e || e.contains(hit))) return { x, y, name, current: !!e.closest("[aria-current],[aria-selected=true],[aria-pressed=true]"), button: e.matches("button:not([type=submit]),summary,[role=button],[role=tab]") || (e.matches("button") && !e.form) };

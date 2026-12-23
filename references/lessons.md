@@ -27,12 +27,12 @@ reference covers the rule in depth, it is named.
 - States of a control: 69
 - Websites and rechecking: 70, 71, 72, 73, 74, 75
 - Drawings, hover and linked parts: 76, 77, 78, 79, 80
-- Choices, sources and proof: 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91
+- Choices, sources and proof: 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93
 
 ## The checks
 
 **Which lessons apply.** The ones about maps, 3D scenes and drawings (28, 30, 37, 38, 40, 42, 46 to 48, 50, 51, 54, 55)
-are in scenes.md. On a website start with 56, 57 and 70 to 91. The rest apply to any interface. Do SKILL.md section 12
+are in scenes.md. On a website start with 56, 57 and 70 to 93. The rest apply to any interface. Do SKILL.md section 12
 first: reading a list of old faults first makes you look for those.
 
 1. **Controls of different kinds get their own rows, next to what they are about.**
@@ -503,3 +503,11 @@ first: reading a list of old faults first makes you look for those.
     Case: a reviewer kept a video with 4,300 views because its words were accurate. It had read the transcript and never
     seen the video. The owner's first look was enough to doubt it.
     Fix: say what was not seen, look at the thing as the reader will, and widen the search before keeping it.
+
+92. **A sponsor is named wherever it matters.**
+    Case: a course disclosed the sponsor of one video and not of five others.
+    Fix: check every recommended video, article and tool, and say it beside the link in the same words.
+
+93. **An error message goes where it can go away.**
+    Case: "Couldn't load the video" was written over the channel name, and stayed above the video once it played.
+    Fix: its own line, removed when the thing works. Break it, mend it, and look again.

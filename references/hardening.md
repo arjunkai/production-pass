@@ -8,7 +8,8 @@ reference goes deeper it is named.
 Sources: NN/g, "Confirmation Dialogs Can Prevent User Errors (If Not Overused)" and "Error-Message
 Guidelines"; Apple HIG, Alerts; GitHub Primer, ConfirmationDialog; Atlassian Design System, modal
 dialog (danger); Material 3, dialogs; OWASP, CSRF prevention cheat sheet; the Impeccable family's
-`harden` skill (overflow, i18n, error states, edge cases, first run, validation, resilience).
+`harden` skill (overflow, i18n, error states, edge cases, first run, validation, resilience; read again on 2026-12-22
+for 13b, 13c, 16a and 16b).
 On forms: Baymard Institute, "Inline form validation"; Wroblewski, "Inline Validation in Web
 Forms" (A List Apart, 2009); GOV.UK Design System, the validation pattern and the error summary;
 WCAG 2.2, 1.3.5, 3.3.1, 3.3.3, 3.3.7 and 3.3.8; the forms rules of ui-ux-pro-max. On odd text:
@@ -33,6 +34,12 @@ the worst-case values in gstack's QA skill; MDN, `Intl`; W3C Internationalizatio
    dialog says what is kept ("what it measured so far is kept").
 5. **Unsaved work is asked about on leaving**: "Save your changes?" with Save, Discard changes and
    Keep editing (focused), and the browser's own prompt on closing the window.
+
+**5b. Cancelling is a decision, so its buttons say which way is which.** "Cancel" beside "OK" on "Cancel your booking?" can be
+read both ways. Name both: "Cancel the booking" and "Keep it". The dialog says what is lost, what is kept, any charge or
+refund, and when it takes effect. Afterwards the page shows the new state where the old one was, not only in a message that
+fades. The bigger and more permanent the loss, the more it asks: undo for one item, a dialog for a set, typing the name
+for a whole project or account (GitHub's pattern).
 
 **5a. A selection the user cannot see is not acted on in silence.** Select rows, then change page, sort and filter. Either
 the selection clears, or the bar says how many are out of view and can show them. The confirmation names the items
@@ -88,6 +95,13 @@ selected on page 1 could be deleted from page 2, where nothing was ticked and th
 **13a. A failed refresh is not an empty result.** Load the page, then break the next refresh. The last good figures stay,
 with their age and "Couldn't update". A failure never reads as "No data", and missing data never takes a warning colour.
 
+**13b. The answers a server gives besides yes.** Not signed in any more: the work stays, and after signing in the person is back where
+they were. Not allowed: the page says so and who can change it, instead of a control that fails when pressed. Too many
+requests: when to try again. Gone: what happened to it, and a way on. Force each one.
+
+**13c. A thousand of them.** Fill the longest list with 1,000 rows and the longest menu with 50 options: it still scrolls smoothly,
+can be searched or filtered, and says how many there are.
+
 14. **Long and odd text**: a 120-character name; an email or address with no break points;
     emoji, including joined ones (a family, a flag) and letters with their accent typed as a
     second character; right-to-left text (Arabic, Hebrew) mixed with numbers; CJK; numbers in
@@ -103,6 +117,12 @@ with their age and "Couldn't update". A failure never reads as "No data", and mi
     comes back, a placed order still shows, and nothing invites the person to do it twice.
 16. **A failure of one part never blanks the page**: a boundary round each independent part, and
     the rest keeps working.
+
+**16a. Room for other languages.** In an app that is or will be translated, add a third to every label (German often needs it):
+no fixed-width buttons, nothing cut. Skip this on a site in one language.
+
+**16b. A drag that is interrupted lets go.** Mid-drag: put a second finger down, scroll across it, release outside it, switch windows. The
+next press works without a reload.
 
 ## 5. Forms
 

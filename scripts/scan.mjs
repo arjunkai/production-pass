@@ -1,9 +1,10 @@
 // scan.mjs, part of the production-pass skill (MIT). Every scan and capture for a page in one command:
 //
-//   node scan.mjs <url or file> [--out folder] [--sizes 2560x1300,1366x700,390x844] [--themes light,dark] [--press] [--theme-js "js run with THEME"]
+//   node scan.mjs <url or file> [--out folder] [--sizes 2560x1300,1366x700,390x844] [--themes light,dark] [--press] [--theme-js "js run with THEME"] [--also "#lesson-2,#lesson-3,/about"]
 //
 // Prints one short merged list: each finding once, with the sizes and themes it shows at. Full results go to
-// <out>/scan.json. Pictures: the first screen at each size and theme, the page to its
+// <out>/scan.json. `--also` takes more pages or parts of the same site: each gets the layout and contrast scans, and
+// they are pictured side by side, three to a sheet, wide and on a phone. Nothing but the browser is needed for that. Pictures: the first screen at each size and theme, the page to its
 // end at every size and theme (cut where sections start; the phone four screens side by side, at full scale). PLAYWRIGHT_CORE can point at a copy.
 import { createRequire } from "node:module";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -28,7 +29,7 @@ try {
   for (const theme of themes) for (const size of sizes) {
     const [width, height] = size.split("x").map(Number), where = `${size} ${theme}`, first = theme === themes[0];
     const page = await browser.newPage({ viewport: { width, height }, colorScheme: theme });
-    page.on("console", (m) => ["error", "warning"].includes(m.type()) && add("console", m.text().slice(0, 160), where));
+    page.on("console", (m) => { const from = m.location()?.url || ""; if (["error", "warning"].includes(m.type()) && (!/^https?:/.test(from) || new URL(from).host === new URL(url).host)) add("console", m.text().slice(0, 160), where); }); // not what an embedded player says to itself
     page.on("pageerror", (e) => add("console", String(e).slice(0, 160), where));
     page.on("requestfailed", (r) => add("request", `failed: ${r.url().slice(0, 120)}`, where));
     page.on("response", (r) => r.status() >= 400 && add("request", `${r.status()}: ${r.url().slice(0, 120)}`, where));
@@ -55,6 +56,7 @@ try {
       if (size === sizes[0] || (width < 600 && process.argv.includes("--press"))) { const s = (res.state = await stateScan(page, { press: process.argv.includes("--press") }));
         for (const k of ["flashes", "shifts", "silent", "jumps", "covered"]) for (const x of s[k]) add(k, x, where); }
       for (const t of (res.tables = await page.evaluate(js("table-scan.js")))) for (const x of t.found) add("table", `${t.table}: ${x}`, where);
+      if (process.argv.includes("--press")) { await page.goto(url, { waitUntil: "load" }); await page.evaluate(() => { try { localStorage.clear(); } catch {} }); await page.reload(); await settle(page); } // pressing changed the page: picture it as a visitor finds it
     }
     if (width >= 600) { // the page to its end, cut where sections start, up to a screen and a half (two on a short window) a picture
       const { tall, tops } = await page.evaluate(async (step) => { // scroll through once, so what loads late is there
@@ -72,6 +74,30 @@ try {
         await sheet.setContent(`<body style="margin:0;display:flex;gap:4px;background:#f0f">${four.map((b) => `<img src="data:image/png;base64,${b}">`).join("")}`); await shot(sheet, `phone-${theme}-${i / 4 + 1}`); await sheet.close(); }
     }
     await page.close();
+  }
+  // More pages of the same site, side by side.
+  const also = arg("also", "").split(",").map((s) => s.trim()).filter(Boolean);
+  for (const size of also.length ? [sizes[0], ...sizes.filter((s) => parseInt(s) < 600).slice(0, 1)] : []) {
+    const [width, height] = size.split("x").map(Number), cells = [];
+    for (let i = 0; i < also.length; i += 4) cells.push(...(await Promise.all(also.slice(i, i + 4).map(async (part) => {
+      const page = await browser.newPage({ viewport: { width, height }, colorScheme: themes[0] }), where = `${part} ${size}`;
+      page.on("pageerror", (e) => add("console", String(e).slice(0, 160), where));
+      const r = await page.goto(new URL(part, url).href, { waitUntil: "load" }).catch((e) => add("request", `${part}: ${String(e).slice(0, 120)}`, where));
+      if (r && r.status() >= 400) add("request", `${r.status()}: ${part}`, where);
+      await settle(page);
+      const l = await page.evaluate(js("layout-scan.js")), c = await page.evaluate(js("contrast-scan.js"));
+      for (const k of ["misaligned", "cramped", "uneven", "blurry", "broken", "empty", "cut", "sideways", "longLines", "parted", "fields"]) for (const x of l[k]) add(k, x, where, x.replace(/[-+]?\d+(\.\d+)?/g, "#"));
+      for (const x of c.text) if (x.ratio < x.needs) add("contrast", `${x.ratio}:1 needs ${x.needs}, ${x.element} "${x.text}"`, where, x.element + x.fg + x.bg);
+      // Leave out empty side margins, so a wide page is still readable in the sheet.
+      const x = await page.evaluate(() => { const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), L = [], R = []; let n; while ((n = w.nextNode())) { if (!n.data.trim() || !n.parentElement.checkVisibility()) continue; const g = document.createRange(); g.selectNodeContents(n); for (const r of g.getClientRects()) if (r.width > 1 && r.right > 0 && r.left < innerWidth) { L.push(r.left); R.push(r.right); } } return { l: Math.max(0, Math.min(...L) - 40), r: Math.min(innerWidth, Math.max(...R) + 40), h: document.documentElement.scrollHeight }; });
+      const cell = { part, pic: (await page.screenshot({ fullPage: true, clip: { x: x.l, y: 0, width: Math.max(200, x.r - x.l), height: x.h } })).toString("base64") };
+      await page.close();
+      return cell;
+    }))));
+    const each = width < 600 ? 5 : 3, w = width < 600 ? width : 840;
+    for (let i = 0; i < cells.length; i += each) { const some = cells.slice(i, i + each), sheet = await browser.newPage({ viewport: { width: some.length * (w + 8), height: 60 } });
+      await sheet.setContent(`<body style="margin:0;display:flex;gap:8px;align-items:start;background:#f0f">${some.map((c) => `<figure style="margin:0;width:${w}px"><figcaption style="font:16px Arial;background:#000;color:#fff;padding:4px">${c.part.replace(/[<&]/g, "")}</figcaption><img style="width:100%;display:block" src="data:image/png;base64,${c.pic}"></figure>`).join("")}`);
+      await shot(sheet, `also-${width}-${i / each + 1}`, { fullPage: true }); await sheet.close(); }
   }
   // How it feels in use: focus rings, highlights, what moves while loading and scrolling. Then the same page on a phone.
   const [w, h] = sizes[0].split("x").map(Number), press = process.argv.includes("--press"), feel = await (await browser.newContext({ viewport: { width: w, height: h } })).newPage();

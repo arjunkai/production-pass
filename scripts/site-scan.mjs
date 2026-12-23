@@ -2,6 +2,7 @@
 //
 // Opens several pages of one website and compares them. It only looks: no press, no form. Needs a Playwright context:
 //
+//   node site-scan.mjs https://example.org/ https://example.org/menu        or, from a script:
 //   import { siteScan } from "./site-scan.mjs";
 //   const found = await siteScan(context, ["https://example.org/", "https://example.org/menu"]);
 //
@@ -17,6 +18,10 @@
 //
 // Limits, said plainly: outside links are fetched without a browser, so a site that blocks scripts can look dead.
 // Only month-day-year dates are read. A finding is a candidate: look before changing anything.
+import { createRequire } from "node:module";
+import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
 const MONTHS = "jan feb mar apr may jun jul aug sep oct nov dec".split(" ");
 const SOCIAL = /facebook|instagram|twitter|x\.com|linkedin|youtube|tiktok|pinterest/;
 const AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/140 Safari/537.36";
@@ -117,7 +122,7 @@ export async function siteScan(context, urls, { settle = 7000, links = true, tod
       blocked: p.blocked,
       frames: p.frames,
       garbled: [...new Set(p.texts.map((x) => x[0]).filter((t) => /\uFFFD|\u00C3[\u0080-\u00BF]|\u00E2\u20AC|\u00C2[\u00A0-\u00BF]|[A-Za-z]\u00AB[ -]/.test(t)))].slice(0, 5),
-      allPast: dates.length > 1 && dates[0] < today ? `${dates.length} dates, the latest ${dates[0].toDateString()}` : "",
+      allPast: dates.length > 1 && dates[0] < new Date(today.getFullYear(), today.getMonth(), today.getDate()) ? `${dates.length} dates, the latest ${dates[0].toDateString()}` : "",
     };
   });
   const out = { report, moved: [], dead: [], linksChecked: 0 };
@@ -127,4 +132,15 @@ export async function siteScan(context, urls, { settle = 7000, links = true, tod
     for (let i = 0; i < list.length; i += 8) await Promise.all(list.slice(i, i + 8).map((u) => checkLink(u, out)));
   }
   return out;
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
+  const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_CORE || "playwright-core");
+  const browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : { channel: "chrome" });
+  try {
+    const d = await siteScan(await browser.newContext(), process.argv.slice(2));
+    for (const p of d.report) { const said = Object.entries(p).filter(([k, v]) => !["url", "ownChars"].includes(k) && (Array.isArray(v) ? v.length : v)); console.log(p.url); for (const [k, v] of said) console.log(`  ${k}: ${Array.isArray(v) ? v.join("; ") : v}`); }
+    console.log(`Outside links: ${d.linksChecked} opened, ${d.moved.length} now at another domain, ${d.dead.length} dead.`);
+    for (const x of [...d.moved, ...d.dead]) console.log(`  - ${x}`);
+  } finally { await browser.close(); }
 }

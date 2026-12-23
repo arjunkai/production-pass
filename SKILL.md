@@ -57,7 +57,8 @@ needs. If a report-only job finds something serious outside its scope, name it i
 a reason, or it gets fixed.
 
 **One command runs every scan and takes the pictures:** `node scripts/scan.mjs <url> --out <folder>`. It prints one
-short list. The scans it runs also work by themselves:
+short list. For more pages of the same site, or lessons and tabs with their own address, add `--also "#lesson-2,/about"`:
+it scans them too and pictures them side by side, so there is no need to write capture code. The scans it runs also work by themselves:
 
 | Script | Finds |
 |---|---|
@@ -162,6 +163,7 @@ missed were rules it had and did not follow, and nobody could tell.
 |---|---|
 | Scans | how many lines `scan.mjs` gave, and each one: fixed, or why it is fine |
 | 0. Whole page | what the page is for; the well-made page opened beside it; the three biggest changes |
+| 12. Choices, done second | the table of choices, best alternatives and verdicts |
 | 3. Sections | one line for every section on the scan's list, after looking at its picture |
 | 2, 4, 5. Baseline | names, places, states and behaviour that differ, with the app or guide each follows |
 | 6. Words | each string changed, now and proposed; nothing said twice |
@@ -169,7 +171,6 @@ missed were rules it had and did not follow, and nobody could tell.
 | 8, 9. In use | what you pressed, dragged and typed, by pointer, by keyboard and by touch, and what happened |
 | 10. Four people | where each one stopped |
 | 11. Colour | the contrast lists for each theme |
-| 12. Choices | the table of choices, best alternatives and verdicts |
 | Hardening | each action that loses something, and what protects it |
 | After the fixes | every finding closed by number; what `delta.mjs` printed; what the fresh reader found |
 
@@ -189,7 +190,9 @@ Do this before looking for faults. A page can have every small fault fixed and b
 3. **Open one well-made page of the same kind at the same size.** Write three things its first screen does better,
    and test your three changes against them. The rest of the pass compares the page with its own past, which
    cannot show what it never had.
-4. Plan these first, because they move everything else. Then do sections 1 to 12.
+4. Plan these first, because they move everything else. **Then do section 12,** and after it 1 to 11.
+   Section 12 comes early because it finds the costliest faults: on its first real use it found a $19,500 PC labelled
+   "Best for most" on a page whose own source recommended a $5,499 one.
 
 Width needs a reason, not a habit: widen when a title wraps beside one-line neighbours, or something needed sits
 below the first screen. Otherwise a centred column is fine, and the best pages often keep one.
@@ -455,6 +458,10 @@ statement of fact. Start with the ones where a poor choice costs them most. For 
   light on advertising. Popularity never excuses an error. If a small maker wins, say so.
 - **A statement of fact** has a source the reader can see. Text written by an AI from memory is unproven until each
   claim is checked: supported, needs rewording, wrong, or advice.
+- **A label that ranks** ("Best for most", "Recommended", the option already picked) is tested against the page's own
+  sources. Best for whom, and is there a cheaper way to the same end?
+- **Read in order of cost.** Start with what most people will use. A transcript is enough to judge what a video says, not
+  how it looks. Say which you did not read.
 - **"Nothing better exists" needs a search behind it.** Say what you looked for.
 
 If every row is something a rule in this skill already names, you have not done this step.
@@ -501,7 +508,8 @@ If every row is something a rule in this skill already names, you have not done 
 
 ## The ledger
 
-Keep the coverage ledger in the repository and update it as you go, not at the end. Templates
+Keep the coverage ledger in the repository and update it as you go, not at the end (in the report, when the pass may
+change nothing). Templates
 are in [references/ledger.md](references/ledger.md):
 surfaces with dates and scores, features with what backs them, what the owner called good (never changed
 by a pass), and a record of each pass.
