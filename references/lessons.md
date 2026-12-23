@@ -27,12 +27,12 @@ reference covers the rule in depth, it is named.
 - States of a control: 69
 - Websites and rechecking: 70, 71, 72, 73, 74, 75
 - Drawings, hover and linked parts: 76, 77, 78, 79, 80
-- Choices, sources and proof: 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93
+- Choices, sources and proof: 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95
 
 ## The checks
 
 **Which lessons apply.** The ones about maps, 3D scenes and drawings (28, 30, 37, 38, 40, 42, 46 to 48, 50, 51, 54, 55)
-are in scenes.md. On a website start with 56, 57 and 70 to 93. The rest apply to any interface. Do SKILL.md section 12
+are in scenes.md. On a website start with 56, 57 and 70 to 95. The rest apply to any interface. Do SKILL.md section 12
 first: reading a list of old faults first makes you look for those.
 
 1. **Controls of different kinds get their own rows, next to what they are about.**
@@ -511,3 +511,13 @@ first: reading a list of old faults first makes you look for those.
 93. **An error message goes where it can go away.**
     Case: "Couldn't load the video" was written over the channel name, and stayed above the video once it played.
     Fix: its own line, removed when the thing works. Break it, mend it, and look again.
+
+94. **A link is checked against its words, not only that it opens.**
+    Case: four source links were looked up by their place in a list. A fix added one item to the list, and each of the four
+    then opened another product's page. Every link still answered "200", so the check passed.
+    Fix: open each link and compare its page with its label, after every edit that adds, removes or sorts anything. In
+    code, look things up by name, never by position.
+
+95. **A verdict means the same thing everywhere.**
+    Case: a calculator said "Tight fit" when something fitted and "Too tight" when it did not. A fix had added the second.
+    Fix: read every possible answer of a tool side by side, and beside the same words elsewhere.
