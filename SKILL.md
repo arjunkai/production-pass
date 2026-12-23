@@ -5,7 +5,7 @@ license: MIT
 argument-hint: "[quick | look | words | facts | accessibility | stress | new-user | fix 1 3] [page]"
 compatibility: Needs a browser the agent can drive (Playwright, Chrome DevTools or similar) and the app's source. Written for Claude Code; works with any agent that reads Agent Skills.
 metadata:
-  version: "1.9.0"
+  version: "1.10.0"
 ---
 
 # Production pass
@@ -67,6 +67,7 @@ its first page. These are run by hand:
 | [record.mjs](scripts/record.mjs) | which boxes of the record are empty |
 | [site-scan.mjs](scripts/site-scan.mjs) | several pages of one site: hollow pages, dead or hijacked links, dates gone by |
 | [frame-scan.mjs](scripts/frame-scan.mjs) | one animation, stopped at six moments |
+| [scene-scan.mjs](scripts/scene-scan.mjs) | a map or a 3D scene: every kind of thing in every state, how it moves, what a frame costs. It needs a hook in the page, so ask at the start |
 
 The README says what each of the others finds.
 

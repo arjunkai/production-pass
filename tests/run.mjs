@@ -1,6 +1,6 @@
 // Runs the bundled scripts on pages with planted faults and checks they find them, and nothing else.
 // Needs playwright-core and Chrome:  npm i --no-save playwright-core axe-core && node tests/run.mjs
-// One part by itself: look, press, save or feel. They can run at the same time, two or three at once; if a hover check then fails,
+// One part by itself: look, press, save, scene or feel. They can run at the same time, two or three at once; if a hover check then fails,
 // run look alone before believing it: those are timed, and a busy computer upsets them.
 // axe-core is optional: without it one check is left out, and the run says so.
 // PLAYWRIGHT_CORE can point at an existing copy; CHROME at a browser other than the installed one.
@@ -20,7 +20,8 @@ import { breakScan, changeScan } from "../scripts/view-scan.mjs";
 import { iconScan } from "../scripts/icon-scan.mjs";
 import { frameScan } from "../scripts/frame-scan.mjs";
 import { saveScan } from "../scripts/save-scan.mjs";
-import { checkRecord, goAnyway, makeRecord, sayRecord, startRecord } from "../scripts/record.mjs";
+import { compareCost, costScan, motionScan, NO_HOOK, quick, sceneScan } from "../scripts/scene-scan.mjs";
+import { checkRecord, goAnyway, makeRecord, PICTURED, sayRecord, sceneRecord, startRecord } from "../scripts/record.mjs";
 import { execFile } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -135,6 +136,17 @@ if (part("save")) await Promise.all([
     check("save: the good form is quiet, and was tried; one that sends is left alone", quiet(c) && c.tried === "1 of 2 keep what is saved", c); })(),
   (async () => { const o = await run("weigh.html", "weigh-scan.js"); check("weight: the loudest first, what is far down after it, and what is behind a menu", o.top[0].name === "Take the tour" && o.top[0].how.includes("filled") && o.top.some((t) => t.name === "Delete account" && t.how.includes("below")) && o.behind.join() === "More", o); })(),
 ]);
+// 1.10.0: the things in a map or a 3D scene, in every state; how they move; what a frame costs.
+if (part("scene")) { const dir = mkdtempSync(join(tmpdir(), "pp-scene-")), f = { scale: 1 };
+  const [o, c, none, m, n] = await Promise.all([sceneScan(browser, file("scene.html"), { ...f, save: dir }), sceneScan(browser, file("scene-clean.html"), f), sceneScan(browser, file("clean.html"), f), motionScan(browser, file("scene.html"), { seconds: 3 }), motionScan(browser, file("scene-clean.html"), { seconds: 3 })]);
+  check("scene: black at night, no snow in winter, and one nobody can see", only(o.flat, 1, "Board, night") && only(o.same, 1, "Tree", "winter") && only(o.hidden, 1, "Ghost"), o); check("scene: a sheet for each kind, and the home view in each state", existsSync(join(dir, "scene-crane.png")) && existsSync(join(dir, "scene-home-night.png")), o);
+  check("scene: the one with nothing wrong is quiet, and was measured", quiet({ a: c.hidden, b: c.flat, c: c.same, d: c.errors }) && c.canHide && c.kinds.length === 4 && c.columns.length === 4, c); check("scene: without a hook it says so", none.hook === false && NO_HOOK.includes("cannot be checked"), none);
+  check("motion: a drop in one frame, a turn on the spot; a bend and a slope are quiet", only(m.jumps, 2, "changes height", "turns 90") && !n.jumps.length && n.tried.startsWith("2 moving"), [m, n]);
+  const rec = startRecord(dir, { url: "scene" }); sceneRecord(rec, o); const first = checkRecord(readFileSync(rec, "utf8")); writeFileSync(rec, readFileSync(rec, "utf8").replace(`| House | ${PICTURED} |`, "| House | roof and windows clear |")); sceneRecord(rec, { ...o, kinds: ["House", "Tree"] }); const again = readFileSync(rec, "utf8"), second = checkRecord(again);
+  check("scene record: a picture is not a look; what was written stays, and so do the other kinds", first.empty.some((e) => e.startsWith("Scene")) && second.count === first.count - 1 && again.includes("roof and windows clear") && again.includes("| Crane |") && again.split("## Scene").length === 2, [first, second]);
+  check("scene record: one with the table taken out is not full", checkRecord(again.replace(/^## Scene$/m, "## Notes")).gone?.includes("Scene"), again.slice(0, 200)); rmSync(dir, { recursive: true, force: true });
+  const fast = await chromium.launch({ ...(process.env.CHROME ? { executablePath: process.env.CHROME } : { channel: "chrome" }), args: quick }), a = await costScan(fast, file("scene-clean.html")), b = await costScan(fast, `${file("scene-clean.html")}?slow=6`); await fast.close();
+  check("cost: a slower frame is seen, and noise is not", compareCost(a, b).startsWith("slower") && compareCost(a, { ms: a.ms + 0.05, low: a.high + 0.01, high: a.high + 0.1 }).startsWith("no change"), [a, b]); }
 if (part("press")) { const page = checkRecord(makeRecord({ sections: ["Top"], actions: ["Save"] })), blank = makeRecord({ sections: ["Top"], actions: ["Save"], app: true }), fill = (w) => blank.replace(/\|  (?=\|)/g, `| ${w} `), n = checkRecord(blank), f = checkRecord(fill("opened it, three things")), k = checkRecord(fill("done")), t = checkRecord(fill("not tried"));
   check("record: one page asks for three short tables, a whole app for seven", page.boxes < 20 && page.empty.length === 3 && n.empty.length === 7 && checkRecord(blank.replace(/^## Actions/m, "## Other")).gone?.[0] === "Actions", [page, n]);
   check("record: every empty box is counted, and a filled one is not", n.count === n.boxes && n.count > 14 && !f.count && !f.weak.length, [n, f]); check('record: "done" says nothing, "not tried" is counted', k.weak.length > 0 && t.notTried > 14, [k, t]);

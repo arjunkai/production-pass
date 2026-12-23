@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Scene fixture</title>
+<!-- Planted: "Board" goes black at night; "Tree" gets no snow; "Ghost" is in the list and cannot be shown; "cart" drops off a ramp and turns on the spot. "Crane" is rare: the hook stands one up. -->
+<style>body{margin:0}canvas{display:block}</style><body><canvas id="c" width="1200" height="700"></canvas>
+<script>const x=c.getContext('2d'),S={time:'day',season:'summer'},at={House:[120,300],Board:[360,300],Tree:[600,300],Crane:[840,300]};let gone='',zoom=null,t0=performance.now(),crane=false;const slow=+(new URLSearchParams(location.search).get('slow')||0);
+const box=(a,b,w,h,f)=>{x.fillStyle=f;x.fillRect(a,b,w,h)},night=()=>S.time==='night',snow=()=>S.season==='winter';
+const D={House(X,Y){box(X,Y,120,120,night()?'#5a4a3c':'#b98a5e');for(const i of[0,1])box(X+18+i*54,Y+40,30,34,night()?'#ffd977':'#dfeaf2');if(snow())box(X+8,Y,104,22,'#fff')},
+Board(X,Y){box(X,Y,120,90,night()?'#050505':'#8a5a2b');box(X+12,Y+12,40,30,night()?'#070707':'#fff7c2');box(X+64,Y+30,40,40,night()?'#060606':'#f3b6b6');if(snow())box(X,Y,120,8,'#fff')},
+Tree(X,Y){box(X+50,Y+70,20,50,'#6b4a2b');box(X+20,Y,80,80,night()?'#1f3d24':'#3f8f4a');},
+Crane(X,Y){box(X+50,Y,14,120,night()?'#a08020':'#f0b400');box(X,Y+8,110,12,night()?'#a08020':'#f0b400');if(snow())box(X,Y+2,110,7,'#fff')}};
+const draw=()=>{if(slow){const e=performance.now()+slow;while(performance.now()<e);}x.setTransform(1,0,0,1,0,0);box(0,0,1200,700,night()?'#141a2c':'#a9cbe6');box(0,420,1200,280,night()?'#20301f':snow()?'#eef2f5':'#7fae6a');if(zoom){const[a,b]=at[zoom.k],z=zoom.z;x.setTransform(z,0,0,z,600-(a+60)*z,350-(b+60)*z)}for(const k in at)if(k!==gone&&(k!=='Crane'||crane))D[k](...at[k])};
+const loop=()=>{draw();requestAnimationFrame(loop)};loop();
+window.sceneCheck={kinds:()=>['House','Board','Tree','Crane','Ghost'],states:{time:['day','night'],season:['summer','winter']},set:(a,v)=>{S[a]=v;draw()},home:()=>{zoom=null;draw()},hide:(k,h)=>{gone=h?k:'';draw()},
+look:(k,v)=>{if(!at[k])return false;if(k==='Crane')crane=true;const z=v==='near'?3:1;zoom={k,z};draw();return{x:600-60*z,y:350-60*z,width:120*z,height:120*z}},
+positions:()=>{const s=(performance.now()-t0)/1000;return[{id:'car',x:s*40,y:0,height:Math.sin(s/3),heading:90},{id:'cart',x:s*30,y:5,height:s>1?0:6,heading:s>1.4?180:90}]}}</script></body></html>

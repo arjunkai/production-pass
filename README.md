@@ -46,7 +46,7 @@ asking and it fixes as it goes and reports after.
 
 ## Does it help?
 
-**This version, 1.9.0, has not been blind-tested, and the newest evidence is against the skill.** In the latest blind test, 1.7.0 and 1.6.0 were compared
+**This version, 1.10.0, has not been blind-tested, and the newest evidence is against the skill.** In the latest blind test, 1.7.0 and 1.6.0 were compared
 with the same model asked plainly to do the job, on three new pages:
 
 - **The owner,** picking without knowing which was which, put the plain version first on all three. A round earlier they had put 1.6.0 above plain
@@ -55,7 +55,7 @@ with the same model asked plainly to do the job, on three new pages:
 - **It costs more:** 1.7.0 used 2.5 times the tokens of the plain request.
 - **What it did do:** it fixed faults the others left, such as "3,5" hours being billed as 35.
 
-1.9.0 is the answer to that, and unproven. It does less: it keeps a page's layout and spacing, tries the smallest fix first, asks for a shorter record, and measures whether
+1.9.0 was the answer to that, and is unproven; 1.10.0 adds only a check for maps and 3D scenes. It does less: it keeps a page's layout and spacing, tries the smallest fix first, asks for a shorter record, and measures whether
 a pass has packed the page.
 
 For only finding faults, earlier versions did no better than a plain request. The tests are small:
@@ -98,6 +98,7 @@ production-pass/
     ├── view-scan.mjs            the page's own breakpoints, and what a new view forgets
     ├── icon-scan.mjs            tab icon, home-screen icon, share image
     ├── axe-scan.mjs             runs axe-core if you have it
+    ├── scene-scan.mjs          a map or 3D scene: each kind of thing in each state, side by side; motion; frame cost
     ├── frame-scan.mjs           one animation, stopped at six moments
     ├── record.mjs               the record of a pass, and which of its boxes are empty
     ├── smooth-scan.mjs          focus rings and highlights cut off, flickering hover, content that moves

@@ -28,7 +28,7 @@ const STEPS = [
 const TRIES = ["What it needs, and that broken or missing", "Pressed twice, and in two windows", "Back in the middle, and undone", "Changed or ended under you, and changed your mind"];
 const PARTS = ["First", "Features", "Choices", "Jobs", "Steps", "Sections", "Actions"];
 // One page needs three short tables. The others are for a whole app (scan.mjs --app): a record too long for the job gets left empty.
-const PAGE = ["First", "Choices", "Steps"], WHOLE = "For a whole app.";
+const PAGE = ["First", "Choices", "Steps"], WHOLE = "For a whole app.", SCENE = "It has a scene.";
 const BEFORE = /^(First|Features|Choices):/; // what is read after the fixes changes nothing
 const cell = (s) => String(s).replace(/\s+/g, " ").replace(/\|/g, "/").trim().slice(0, 48);
 const table = (head, rows) => [`| ${head.join(" | ")} |`, `|${"---|".repeat(head.length)}`, ...rows.map((r) => `| ${head.map((_, i) => r[i] ?? "").join(" | ")} |`)].join("\n");
@@ -89,14 +89,14 @@ export function checkRecord(text) {
   const out = { boxes: 0, empty: [], weak: [], notTried: 0, notRun: 0 };
   const there = text.split(/^## /m).slice(1);
   // A record rewritten without its tables has nothing empty in it, and says nothing about what was skipped.
-  for (const p of new RegExp(`^${WHOLE}`, "m").test(text) ? PARTS : PAGE) if (!there.some((t) => t.split("\n")[0].trim() === p)) { out.gone = [...(out.gone || []), p]; out.boxes++; out.count = (out.count || 0) + 1; }
+  for (const p of [...(new RegExp(`^${WHOLE}`, "m").test(text) ? PARTS : PAGE), ...(new RegExp(`^${SCENE}`, "m").test(text) ? ["Scene"] : [])]) if (!there.some((t) => t.split("\n")[0].trim() === p)) { out.gone = [...(out.gone || []), p]; out.boxes++; out.count = (out.count || 0) + 1; }
   for (const part of there) {
     const name = part.split("\n")[0].trim(), rows = part.split("\n").filter((l) => /^\s*\|/.test(l)).slice(2), gaps = [];
-    if (!PARTS.includes(name)) continue;
+    if (!PARTS.includes(name) && name !== "Scene") continue;
     if (!rows.length && name !== "Sections" && !/^None: *\w/m.test(part)) { out.boxes++; out.count = (out.count || 0) + 1; gaps.push("no rows"); }
     rows.forEach((l, n) => {
-      const c = l.trim().replace(/^\||\|$/g, "").split("|").map((s) => s.trim()), who = c[0].replace(/ \(.*/, "") || `row ${n + 1}`, boxes = ["Choices", "Jobs"].includes(name) ? c : c.slice(1), none = boxes.filter((b) => !b).length;
-      out.boxes += boxes.length; out.notTried += boxes.filter((b) => /^not tried/i.test(b)).length; out.notRun += boxes.filter((b) => /^not run\W+\w/i.test(b)).length;
+      const c = l.trim().replace(/^\||\|$/g, "").split("|").map((s) => s.trim()), who = c[0].replace(/ \(.*/, "") || `row ${n + 1}`, boxes = ["Choices", "Jobs"].includes(name) ? c : c.slice(1), none = boxes.filter((b) => !b || (name === "Scene" && b === PICTURED)).length;
+      out.boxes += boxes.length; out.notTried += boxes.filter((b) => /^(not tried|not looked at|could not be shown)/i.test(b)).length; out.notRun += boxes.filter((b) => /^not run\W+\w/i.test(b)).length;
       if (none) gaps.push(none === boxes.length ? who : `${who} (${none})`);
       const weak = boxes.filter((b) => WEAK.test(b)); if (weak.length) out.weak.push(`${name}, ${who}: "${weak[0]}"`);
       out.count = (out.count || 0) + none;
@@ -105,6 +105,19 @@ export function checkRecord(text) {
   }
   out.count ||= 0;
   return out;
+}
+
+// One row for each kind of thing in a map or a 3D scene, one column for each state. A list like this once stood for two days with four kinds
+// never looked at, honest and unfinished: here an unlooked-at cell is an empty box. What somebody wrote is kept when the scan runs again.
+export const PICTURED = "pictured, not looked at";
+export function sceneRecord(file, { kinds, columns, shown = {} }) {
+  const text = readFileSync(file, "utf8"), old = text.split(/^## Scene$/m)[1]?.split(/^## /m)[0] || "", rows = old.split("\n").filter((l) => /^\s*\|/.test(l)).map((l) => l.trim().replace(/^\||\|$/g, "").split("|").map((s) => s.trim())), head = rows[0] || [];
+  const had = (k, c) => { const r = rows.slice(2).find((r) => r[0] === cell(k)), v = r?.[head.indexOf(cell(c))]; return v && v !== PICTURED && !v.startsWith("could not be shown") ? v : ""; };
+  const kept = rows.slice(2).map((r) => r[0]).filter((k) => k && !kinds.some((x) => cell(x) === k)); // looked at one kind only, or a kind that has gone
+  const body = [...kinds.map((k) => [cell(k), ...columns.map((c, i) => had(k, c) || (shown[k]?.[i] === false ? "could not be shown" : PICTURED))]), ...kept.map((k) => rows.find((r) => r[0] === k))];
+  const part = `## Scene\n\nEvery kind of thing the drawing code can draw, in every state. Look at its sheet (scene-<kind>.png) and write what you saw, "nothing wrong" with\nwhat you checked, or "not looked at: why". The pass is not finished while a cell says "${PICTURED}".\n\n${table(["Kind", ...columns.map(cell)], body)}\n`;
+  const marked = new RegExp(`^${SCENE}`, "m").test(text) ? text : text.replace(/^(# Pass record: .*\n)/, `$1\n${SCENE}\n`);
+  writeFileSync(file, old ? marked.replace(/^## Scene$[\s\S]*?(?=^## |(?![\s\S]))/m, () => `${part}\n`) : `${marked.trimEnd()}\n\n${part}`);
 }
 
 // What has to be there before anything is changed: read afterwards, it changes nothing.

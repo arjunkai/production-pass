@@ -86,6 +86,7 @@ try {
         all.actions = await page.evaluate(() => { // one of each kind of button: a list of forty rows is one action
           const kinds = new Map(); for (const e of document.querySelectorAll("button,[role=button],input[type=submit]")) { const t = (e.getAttribute("aria-label") || e.innerText || e.value || "").trim().replace(/\s+/g, " "); if (!t || !e.checkVisibility()) continue; const k = `${e.className}|${e.parentElement?.className}|${e.parentElement?.tagName}`; kinds.set(k, [...(kinds.get(k) || []), t]); }
           return [...new Set([...kinds.values()].flatMap((v) => (v.length > 4 ? [`${v[0].slice(0, 30)} (and ${v.length - 1} like it)`] : v)))]; });
+        all.scene = await page.evaluate(() => { const big = [...document.querySelectorAll("canvas")].some((c) => { const r = c.getBoundingClientRect(); return r.width * r.height > innerWidth * innerHeight * 0.3; }); return big ? `most of this page is one canvas, which these scans cannot see into. If it is a map or a 3D scene, run scene-scan.mjs (scenes.md)${window.sceneCheck ? "" : "; it has no window.sceneCheck yet, so ask for one now"}` : ""; });
         all.stands = await page.evaluate(js("weigh-scan.js"));
         await page.evaluate(js("wiring-snapshot.js")).catch(() => {}); all.wiring = await page.evaluate(() => window.wiringSnapshot?.items);
       }
@@ -172,6 +173,7 @@ for (const [k, rows] of Object.entries(by)) { console.log(`${SAY[k] || k}: ${row
 const st = all[`${sizes[0]} ${themes[0]}`].state; console.log(`sections: ${all.sections.map((s) => `${s.section} (${s.height}px)`).join("; ").slice(0, 900)}`);
 console.log(`hover: ${st.checked} tried of ${st.checked + st.left}, ${st.kinds} kinds. ${pictures} pictures in ${out}. ${((Date.now() - t0) / 1000).toFixed(0)} s`);
 if (!axe) console.log("axe: not run (axe-core is not installed)");
+if (all.scene) console.log(`scene: ${all.scene}`);
 console.log(pressing ? `buttons: ${all.press?.tried}. Fields: ${all.fields?.tried}` : "buttons and fields: not tried (--press, with test data)");
 console.log(`saving: ${all.saves ? `forms, ${all.saves.join("; ")}` : "not tried (--save, with test data)"}`);
 if (all.stands.top.length) console.log(`stands out most: ${all.stands.top.map((s) => `"${s.name}" (${s.how})`).join(", ")}${all.stands.behind.length ? `. Behind a press: ${all.stands.behind.join(", ")}` : ""}`);

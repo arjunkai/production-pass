@@ -4,6 +4,25 @@ Load this only when the page has one. These checks came from a real pass and kee
 The two that matter most are in SKILL.md, section 9: say what can be pressed before anyone points at it, and draw
 highlights that follow the thing they mark.
 
+## Finish the list: seven steps, in order
+
+A list of what was looked at is worth little if nothing makes anyone finish it. (Case: an honest one stood for two days with 4 of 22 kinds never looked
+at and 7 half looked at. Finishing it found ten faults in things people see every day.)
+
+1. **Take the list from the drawing code, not from memory.** Every kind it can draw, with the ones that only appear at a high level, or while work is running.
+2. **Ask for the hook at the start.** `scene-scan.mjs` needs `window.sceneCheck` (kinds, states, a way to aim the camera; described at the top of the script), in a
+   development build only. Without one the scene cannot be checked: say so in the first message, not in the report.
+3. **Make the rare things appear.** The hook stands one of every kind up on a copy of the data, and holds a job half way, so that what only shows during work can be seen.
+4. **Run it at the screen density people have:** `node scripts/scene-scan.mjs <url> --out <folder> --size 1920x1000 --scale 2`. One sheet for each kind, close and far, every
+   state side by side; the home view in each state. Most faults show side by side and in no single picture: snow on some roofs and not on others, boards black in lit
+   rooms, a building with lit windows and dark rooms.
+5. **Look at every sheet, and write in the record's "Scene" table what you saw.** A cell that says "pictured, not looked at" is empty. **The pass is not finished while one is,**
+   unless it says why. At the closest zoom look also at what is beside the thing: a corner past its kerb, a paler patch of road, a trophy that reads as a golf tee.
+6. **Judge motion by its numbers, with no picture taken meanwhile:** `--motion 8`. A screenshot can hold the page up for half a second, and the stall reads as a fault in the motion.
+7. **Measure a frame before and after:** `--cost`, the same view, a few minutes apart, nothing else running. A difference inside the spread is not a change.
+
+## The lessons
+
 28. **A moving token follows the same path engine as its other view, or none.**
     Case: on a flat map view, moving markers looped at odd speeds and cut straight through blocks
     to their destination, while the 3D view of the same place had a tested movement engine.
@@ -82,7 +101,7 @@ highlights that follow the thing they mark.
     for "a list of the models you've checked and the models you haven't" to know what was left.
     Fix: for a scene, a canvas or a component library, list every kind of object once, with the
     date it was last looked at closely, the states it was seen in (day, night, each season,
-    selected) and what is open; say "not looked at" in plain words where that is the truth.
+    selected) and what is open; say "not looked at" in plain words where that is the truth. For a scene, scene-scan.mjs writes that list.
 
 55. **A shadow with no clear source reads as dirt; thin things cast none.**
     Case: on a building site a scaffold's thin rail threw a dark band with torn edges across the
