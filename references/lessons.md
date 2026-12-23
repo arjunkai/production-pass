@@ -22,6 +22,11 @@ reference covers the rule in depth, it is named.
 - Highlights and scene states: 48, 50
 - Measuring and records: 53, 54, 56, 57, 59
 - Things that wait on someone else: 58
+- Density, lists and records: 60, 61, 62, 63, 64, 65, 66
+- Sources and method: 67, 68
+- States of a control: 69
+- Websites and rechecking: 70, 71, 72, 73, 74, 75
+- Drawings, hover and linked parts: 76, 77, 78, 79, 80
 
 ## The checks
 
@@ -472,3 +477,64 @@ maps, canvases and 3D scenes: skip them on an app without one. The rest apply to
     4.2:1 on hover, where the tint deepens, and below 4.5 at rest on a darker surface.
     Fix: work out the contrast of a tinted control (a `color-mix` over whatever is below it) at
     rest, hover and pressed, on each surface it sits on, and report the worst.
+
+70. **A bar lines up with the content under it at every width.**
+    Case: a section menu had its own side padding while the content sat in a centred column. They
+    matched at 1366 px and were 532 px apart on the owner's 2560 px screen.
+    Fix: put the bar's contents in the same centred container as the page. Run layout-scan.js at the
+    widest size first.
+
+71. **A finding from an earlier run is not lost in a later one.**
+    Case: one run reported the menu in lesson 70. A later run, at smaller sizes, did not. The fixes
+    were made from the later list, so the owner found it.
+    Fix: merge the lists and close every number before calling the work done.
+
+72. **What a fix adds is reviewed like the rest.**
+    Case: a "Recommended" tag was squeezed into a card as a fourth line, underlined in the accent.
+    It passed every scan and looked cheap.
+    Fix: give each option one short descriptor in the same place ("Lowest cost", "Best for most",
+    "Most memory"), with 16 px of padding, and keep the last lines level.
+
+73. **A page the reader will need is reachable from the first screen.**
+    Case: a course's link to its price guide was the last line of a menu that scrolled by itself.
+    Fix: put it in the top bar, on every page.
+
+74. **A headline price carries its date, its range and a way to its sources.**
+    Case: "About $42,500" stood alone in large type. The date was a screen lower, and the total
+    included old prices and estimates.
+    Fix: say the range, what is estimated and when it was checked, right under the figure, with a link.
+
+75. **A cited source is opened, not trusted.**
+    Case: a guide's own source gave a card's price as $2,831 while the guide said $2,000, and a model
+    listed as 62 GB was a 74.9 GB file.
+    Fix: open each source behind a price, size or date, and record which were read in full.
+
+76. **A drawing of a real thing is drawn as that thing looks from there.**
+    Case: a computer was flat blocks with a bright orange card and round fans facing a way nobody would
+    see from the side. The owner called it "really cheap".
+    Fix: work from photographs of the real object seen from the same side: true proportions, a few
+    material tones, small real details (slots, screws, connectors), and the accent kept for what is
+    selected. If that is not worth the work, use a licensed photo or no picture.
+
+77. **A container does not light up when the pointer crosses it.**
+    Case: moving over a drawing brightened the whole circuit board each time the pointer passed between
+    two parts, so it flashed.
+    Fix: mark with an outline, not a filter over a large area, and wait about 70 ms before marking, so a
+    pointer passing through sets nothing off. state-scan.mjs, `flashes`.
+
+78. **A picture and its list light up together.**
+    Case: pointing at a part of a drawing outlined it there, while its row in the list beside it changed
+    so faintly that the two did not seem connected.
+    Fix: the same outline on both sides, whichever one is pointed at.
+
+79. **Labels and details stay attached to their thing.**
+    Case: a drawing had floating labels, pointer lines that crossed other parts, and a box underneath with
+    the details of whatever was pressed. The owner said it looked "disattached".
+    Fix: one list beside the picture, a row for each part with its name, model, job and price. No lines,
+    no box somewhere else.
+
+80. **Choosing something does not move it.**
+    Case: opening one row closed the row above, so the row being pressed slid away; in another list the
+    chosen title turned bold, wrapped, and pushed everything down 21 px.
+    Fix: show the short detail in every row, keep one text weight, and mark the choice with a fill or an
+    outline. state-scan.mjs, `jumps`.

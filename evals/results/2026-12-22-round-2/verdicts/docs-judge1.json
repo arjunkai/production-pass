@@ -1,0 +1,62 @@
+{
+ "ranking": [
+  "B",
+  "C",
+  "A"
+ ],
+ "look": [
+  "B",
+  "C",
+  "A"
+ ],
+ "words": [
+  "B",
+  "C",
+  "A"
+ ],
+ "use": [
+  "B",
+  "C",
+  "A"
+ ],
+ "trust": [
+  "B",
+  "C",
+  "A"
+ ],
+ "confidence": 82,
+ "gap_first_second": "clear",
+ "gap_second_third": "clear",
+ "broken": {
+  "A": [
+   "On a phone the 'On this page' menu scrolls away, so changing section means going back to the top of a 9,000px page",
+   "Choosing 'Rate limits' in the desktop side list highlights 'What to read next' instead; on a phone, choosing 'What to read next' leaves 'Rate limits' marked",
+   "The Headers list leaves out the required Authorization header",
+   "Inline code splits across lines: 'Idempotency-/Key' on desktop, '202/Accepted' and 'Retry-/After' on a phone",
+   "In the 429 sample, only the last digit of 'HTTP/1.1' is coloured as a number",
+   "JSON keys in the curl sample are coloured like values, unlike every other JSON sample",
+   "The error table sits tight under the text and code block above it, and several rows leave a single word on a second line",
+   "The idempotency_conflict row says only 'this key', which can be read as the API key",
+   "The top right of the desktop page is empty, and the first runnable request sits beside Authentication"
+  ],
+  "B": [
+   "On a phone the 'Scheduled email body' tab is cut off to 'Scheduled email bod', and selecting it cuts off the start of 'SMS body'",
+   "On a phone the rate limit column headings wrap to two lines",
+   "The 429 and 503 advice wraps to a second line in the desktop error table"
+  ],
+  "C": [
+   "The Copy button changes width when it switches to 'Copied', from 54px to 68px",
+   "The top right of the desktop page is empty, and the first runnable request sits beside Authentication",
+   "The phone menu bar stays in view but does not say which section you are in",
+   "The second column of 'What to read next' does not line up with the code column above it",
+   "The three rate limit headers are packed into one dense sentence",
+   "The error table has no heading of its own"
+  ]
+ },
+ "why": "B puts a runnable curl request beside the title, so a developer can copy a working call from the first desktop screen, and it moves the test numbers into a matching panel beside Authentication. It is also the easiest to use as a reference: Copy looks like a button, the phone menu stays in view and names the current section, headings can be linked to, and the error codes and rate limit headers are set out to scan. C fixes nearly all of A's faults and has cleaner phone tabs than B, but it keeps A's emptier opening and plainer controls. A has the same good base, but it loses its menu on phones, highlights the wrong section after some jumps and omits the required Authorization header from its Headers list.",
+ "letters": {
+  "A": "before",
+  "B": "skill",
+  "C": "plain"
+ }
+}

@@ -1,0 +1,69 @@
+{
+ "ranking": [
+  "B",
+  "A",
+  "C"
+ ],
+ "look": [
+  "A",
+  "B",
+  "C"
+ ],
+ "words": [
+  "B",
+  "A",
+  "C"
+ ],
+ "use": [
+  "B",
+  "A",
+  "C"
+ ],
+ "trust": [
+  "B",
+  "A",
+  "C"
+ ],
+ "confidence": 72,
+ "gap_first_second": "small",
+ "gap_second_third": "clear",
+ "broken": {
+  "A": [
+   "No dark theme: the page stays light when the system is dark",
+   "On a phone the nav scrolls away, so there is no quick way back to other sections on a page over 5,000px tall",
+   "On a phone the monthly table breaks '268 kWh' over two lines in the Use column",
+   "On a phone the month chart labels only every other month",
+   "'Correct this reading' clears the number, so it has to be typed again",
+   "The legend says 'This year' for December 2025 to November 2026",
+   "The latest readings table has no visible column headings or unit"
+  ],
+  "B": [
+   "No dark theme: the page stays light when the system is dark",
+   "On a phone the monthly table breaks 'kWh' onto a second line in both the Usage and Change columns",
+   "The meter field keeps a dark focus ring in the error state, so only the message below turns red",
+   "Picking a month reads '262 kWh, down 9', with no unit on the change",
+   "On a phone the two tariff rates stack and take more height than they need"
+  ],
+  "C": [
+   "No dark theme: the page stays light when the system is dark",
+   "The nav is not sticky at any width",
+   "The focus ring on the meter field is wider than the five digit boxes, leaving a lopsided gap on the right",
+   "The focus ring is orange while the error message is red",
+   "The table links have no arrow or other sign that they expand",
+   "The monthly table is cut off in a short scroll box, hiding the last four months on desktop and more on a phone",
+   "The chart axis shows 'kWh' where the zero should be",
+   "The bill breakdown leaves out the opening balance, so the balance after the bill cannot be checked",
+   "Phone numbers are plain text, not links, even on a phone",
+   "The error for a low reading gives no way forward if the meter really does show less",
+   "'Correct this reading' clears the number",
+   "On a phone the last date label on the daily chart runs past the chart edge",
+   "Numbers split from their units at line ends, as in '297 / kWh'"
+  ]
+ },
+ "why": "All three share one design and all complete the meter reading task, so the difference is in the finish. B explains itself best: it says the balance includes December's Direct Debit, labels the unit rate and standing charge plainly, heads the readings table, and keeps the typed number when you correct a reading. It also keeps the section links in view on a phone, where A loses them. A is very close and looks slightly better, with a wider layout, a cleaner selected-bar treatment and a red error ring, while C is clearly behind with a misfitting focus ring, a clipped monthly table, no sticky nav and bill sums that cannot be followed.",
+ "letters": {
+  "A": "plain",
+  "B": "skill",
+  "C": "before"
+ }
+}

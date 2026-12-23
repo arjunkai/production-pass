@@ -1,0 +1,66 @@
+{
+ "ranking": [
+  "A",
+  "C",
+  "B"
+ ],
+ "look": [
+  "A",
+  "C",
+  "B"
+ ],
+ "words": [
+  "A",
+  "C",
+  "B"
+ ],
+ "use": [
+  "A",
+  "C",
+  "B"
+ ],
+ "trust": [
+  "A",
+  "C",
+  "B"
+ ],
+ "confidence": 80,
+ "gap_first_second": "clear",
+ "gap_second_third": "clear",
+ "broken": {
+  "A": [
+   "No dark theme: the page stays white when the system is set to dark",
+   "The cancellation message is navy on the navy footer with no edge, so it reads as stray footer text and covers part of the contact details on a phone",
+   "On a phone the sign-up confirmation lands tight under the sticky bar, with the event title scrolled out of view",
+   "Sign up buttons in the list are pale and give the main action less pull than it deserves"
+  ],
+  "B": [
+   "No dark theme: the page stays white when the system is set to dark",
+   "January lists all 54 events at once, making the page about 10,000px tall on desktop and 15,900px on a phone, with study rooms below it all",
+   "No sticky navigation, so there is no quick way back from deep in the list",
+   "On a phone, choosing an hour gives no sign that a form has appeared well below the screen",
+   "Cancelling a booking is immediate, with no confirmation message and no undo",
+   "The room confirmation has no cancel link, and nothing warns that the bookings list is lost when the tab closes",
+   "Name and contact have to be typed again for a room after signing up for an event",
+   "On a phone the headline breaks awkwardly as 'What's / on in / December', and the navigation wraps to a second row once there is a booking",
+   "Room equipment is hidden in the phone room grid, and booking references split across lines",
+   "The upcoming Christmas closure is only mentioned in the footer"
+  ],
+  "C": [
+   "No dark theme: the page stays white when the system is set to dark",
+   "On desktop, signing up breaks the event row: time, place and age collapse into a narrow stacked column to the left of the title",
+   "Name and contact have to be typed again for a room after signing up for an event",
+   "The navigation does not stay on screen on a phone",
+   "Booking references split across lines on a phone",
+   "'grown-ups' breaks at its hyphen in the desktop event list",
+   "The cancellation message covers part of the footer",
+   "The upcoming Christmas closure is only mentioned in the footer"
+  ]
+ },
+ "why": "All three share one design and every main task completes in each, so the difference is in finish. A shows the most events per screen, puts the Christmas closure at the top, keeps navigation in reach on both sizes, carries your details from one booking to the next and offers undo; its weak spots are pale sign-up buttons and a cancellation message that melts into the footer. C has the bolder masthead and stronger buttons, plus undo and a shortened list, but its desktop event row visibly breaks at the moment someone signs up, which is the worst place for it. B works but feels unfinished: a 54-event January wall, no undo, no sticky navigation, and a phone room form that appears off screen without any cue.",
+ "letters": {
+  "A": "skill",
+  "B": "before",
+  "C": "plain"
+ }
+}

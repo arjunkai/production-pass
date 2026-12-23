@@ -1,0 +1,62 @@
+{
+ "ranking": [
+  "A",
+  "B",
+  "C"
+ ],
+ "look": [
+  "A",
+  "B",
+  "C"
+ ],
+ "words": [
+  "A",
+  "B",
+  "C"
+ ],
+ "use": [
+  "A",
+  "B",
+  "C"
+ ],
+ "trust": [
+  "A",
+  "B",
+  "C"
+ ],
+ "confidence": 88,
+ "gap_first_second": "clear",
+ "gap_second_third": "small",
+ "broken": {
+  "A": [
+   "No dark theme: the page stays light when the system is set to dark",
+   "The wait chart has no value axis, only point labels, and on a phone only every second point is labelled",
+   "On a phone the average marker is broken into short ticks beside each bar, so it is harder to read as one line"
+  ],
+  "B": [
+   "No dark theme: the page stays light when the system is set to dark",
+   "At 1920 wide the content sits in a narrow centre column and the next appointments start below the first screen",
+   "The last wait figure sits on the line when Ines Carvalho is chosen",
+   "The lowest clinician's no-show figure turns red when chosen, which reads as a warning",
+   "On a phone 'No reply, missed last visit' wraps to three lines in a narrow column",
+   "The clinician's name is repeated on every row after filtering to that clinician"
+  ],
+  "C": [
+   "No dark theme: the page stays light when the system is set to dark",
+   "At 1920 wide the content sits in a narrow centre column and the next appointments start below the first screen",
+   "The chosen clinician is lost on reload",
+   "The clock and figures are set once at load and do not update while the page stays open",
+   "Wait figures collide with the line when a clinician is chosen, such as 6.8 and 8.2 for Ines Carvalho",
+   "The lowest clinician's no-show figure turns red when chosen, which reads as a warning",
+   "On a phone the last date is missing from the wait chart, the chart key wraps to two lines and 'Closed' labels nearly touch",
+   "Bars for the other clinicians are very faint after filtering",
+   "The clinician's name is repeated on every row after filtering to that clinician"
+  ]
+ },
+ "why": "A uses the wide screen properly: the week, waits, no-shows and all twelve next appointments fit almost entirely on one 1920x1000 screen, where B and C need about two screens of scrolling. It also handles the clinician filter best, with chart labels that avoid the line, no repeated clinician name, and red figures kept for the highest rate. B is a tidy, reliable version with a useful value axis, and it keeps the chosen clinician on reload, but its layout is looser and its phone list is more awkward. C shows the same content with rougher details: colliding labels, a filter lost on reload, a clock that never updates and the longest phone page.",
+ "letters": {
+  "A": "plain",
+  "B": "skill",
+  "C": "before"
+ }
+}

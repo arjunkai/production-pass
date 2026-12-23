@@ -1,0 +1,66 @@
+{
+ "ranking": [
+  "A",
+  "B",
+  "C"
+ ],
+ "look": [
+  "A",
+  "B",
+  "C"
+ ],
+ "words": [
+  "B",
+  "A",
+  "C"
+ ],
+ "use": [
+  "A",
+  "B",
+  "C"
+ ],
+ "trust": [
+  "A",
+  "B",
+  "C"
+ ],
+ "confidence": 70,
+ "gap_first_second": "small",
+ "gap_second_third": "clear",
+ "broken": {
+  "A": [
+   "No dark theme: the page stays light when the system is dark",
+   "A reserved scrollbar gutter leaves an undimmed white strip at the right edge while a dialog is open on desktop, and the green header stops short of it",
+   "Says 'Clear search and filters' even when only a search or only a filter is set",
+   "On a phone, searching pushes 'Sort by' onto its own line under the clear link",
+   "'Keep it' is a vague button label in the cancel invitation dialog"
+  ],
+  "B": [
+   "No dark theme: the page stays light when the system is dark",
+   "Phone member rows are tall and loose, so the list is about 500px longer than in A, with last active drifting away from status",
+   "'You' sits under the Owner role instead of beside the name, so it reads as part of the role",
+   "On a phone the member count wraps badly, as 'including 2 / still to accept an invitation'",
+   "On a phone nothing shows who is signed in",
+   "The settings intro wraps early on desktop, leaving 'Harbour Studio.' alone on a second line"
+  ],
+  "C": [
+   "Saved settings are lost on reload although the page says 'Settings saved.'",
+   "No warning when leaving the page with unsaved settings",
+   "No way to sort members on a phone",
+   "Phone rows show a bare date such as '18 Dec' or 'Today' with no 'Last active' label",
+   "An empty search says 'with these filters' when no filter is set",
+   "Status text sits about a pixel off the row baseline, most visibly on 'Paused', and tab labels are 2px out of line with the content edge",
+   "At 800px wide an invited email breaks mid-word as 'harbour.exa / mple'",
+   "The last active header reports ascending while the list shows newest first",
+   "Search clear icon is the browser's default blue cross",
+   "No dark theme: the page stays light when the system is dark",
+   "On a phone the member count leaves 'invitation' alone on a second line"
+  ]
+ },
+ "why": "All three share one design and the same working invite, role, remove and undo flows, so the difference is in finish and reliability. A ships first: its phone rows are tighter and better grouped, the 'You' tag sits beside the name, the signed-in avatar stays visible on phones, and the wider desktop layout uses the space better. B is close behind and has the more precise wording, such as 'Clear search' and 'Keep invitation', but its phone list is long and loose. C is clearly last because it says settings are saved and then loses them on reload, has no sort on phones, and shows unlabelled dates there.",
+ "letters": {
+  "A": "plain",
+  "B": "skill",
+  "C": "before"
+ }
+}

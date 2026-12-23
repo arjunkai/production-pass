@@ -1,0 +1,170 @@
+[
+  {
+    "id": "F1",
+    "kind": "look and spacing",
+    "place": "Average wait panel, line chart value labels",
+    "fault": "The value labels sit on top of the line and its dots, so the numbers are struck through and hard to read.",
+    "how_to_see": "Any width, on load. Look at the numbers along the line, most clearly the bold last one."
+  },
+  {
+    "id": "F2",
+    "kind": "look and spacing",
+    "place": "Header, \"Show figures for\" select",
+    "fault": "The dropdown arrow is jammed against the right border of the box, while the text on the left has a normal 14px inset.",
+    "how_to_see": "Any width, on load. Look at the right end of the select."
+  },
+  {
+    "id": "F3",
+    "kind": "look and spacing",
+    "place": "Next 12 appointments table, last column",
+    "fault": "The \"Reminder reply\" heading is right-aligned while its cells are left-aligned, so the heading does not sit over its column.",
+    "how_to_see": "1280px wide, on load (any width above 680px, where the table headings are shown). The heading starts about 180px to the right of the replies."
+  },
+  {
+    "id": "F4",
+    "kind": "look and spacing",
+    "place": "Gap above the No-show rate panel",
+    "fault": "The gap between the top panels and the No-show panel is only 6px, while every other gap between panels is 18px.",
+    "how_to_see": "1280px wide, on load. Compare the gap above the No-show panel with the gap below it."
+  },
+  {
+    "id": "F5",
+    "kind": "look and spacing",
+    "place": "Average wait panel, heading",
+    "fault": "The \"Average wait for a first appointment\" heading is smaller and lighter (15px, weight 600) than the other three panel headings (18px, weight 700), although it is at the same level.",
+    "how_to_see": "1280px wide, on load. Compare it with \"Appointments this week\" beside it."
+  },
+  {
+    "id": "F6",
+    "kind": "look and spacing",
+    "place": "Next 12 appointments panel, side padding",
+    "fault": "This panel has 12px side padding while the others have 26px, so its heading and table do not line up with the content of the panels above.",
+    "how_to_see": "1280px wide, on load. Follow the left edge of the text from the No-show panel down to the appointments panel."
+  },
+  {
+    "id": "F7",
+    "kind": "wording",
+    "place": "Average wait panel, note under the chart",
+    "fault": "Spelling mistake: \"appoinments\" instead of \"appointments\".",
+    "how_to_see": "Any width, on load. Read the end of the note, \"Counts ... first appoinments.\""
+  },
+  {
+    "id": "F8",
+    "kind": "wording",
+    "place": "Next 12 appointments table, fourth column heading",
+    "fault": "The column is headed \"Provider\" while the same people are called clinicians in the No-show panel (\"By clinician\"), so one thing has two names.",
+    "how_to_see": "1280px wide, on load (any width above 680px). Compare the column heading with \"By clinician\"."
+  },
+  {
+    "id": "F9",
+    "kind": "wording",
+    "place": "Next 12 appointments table, reply status",
+    "fault": "Patients who have not replied are shown with the raw code value \"NO_REPLY\" instead of plain words such as \"No reply\".",
+    "how_to_see": "Any width, on load. Look at the rows with an open circle."
+  },
+  {
+    "id": "F10",
+    "kind": "wording",
+    "place": "No-show rate panel, heading",
+    "fault": "The heading says \"last 12 months\" but the figures cover 12 weeks, as the date range in the line below it shows.",
+    "how_to_see": "Any width, on load. Compare the heading with the dates at the end of the sentence under it (28 Sept to 19 Dec when viewed on 22 December 2026)."
+  },
+  {
+    "id": "F11",
+    "kind": "figures and charts",
+    "place": "No-show rate panel, By weekday bars",
+    "fault": "The weekday bars do not start from zero, so their lengths greatly exaggerate the differences between days.",
+    "how_to_see": "1280px wide, Everyone selected. Compare bar lengths with the percentages: on 22 December 2026 Monday (11.6%) is drawn about 8 times as long as Tuesday (4.2%), when it should be under 3 times. The average line also sits at a different point from the one in By clinician."
+  },
+  {
+    "id": "F12",
+    "kind": "figures and charts",
+    "place": "No-show rate panel, headline percentage",
+    "fault": "The large percentage is worked out wrongly (missed divided by attended, not by all appointments), so it disagrees with the counts beside it and with the clinic average below.",
+    "how_to_see": "Any width, Everyone selected. Divide the two counts beside the headline: on 22 December 2026 it says 8.6%, but 196 of 2,479 is 7.9%, which is also the clinic average given at the foot of the panel."
+  },
+  {
+    "id": "F13",
+    "kind": "figures and charts",
+    "place": "Average wait panel, summary sentence",
+    "fault": "The sentence states the trend backwards: it says \"Getting longer\" when its own numbers and the chart show the wait getting shorter.",
+    "how_to_see": "Any width, on load. Compare \"Getting longer\" with the two figures after it (11.5 then 9.1 days on 22 December 2026) and with the falling line."
+  },
+  {
+    "id": "F14",
+    "kind": "figures and charts",
+    "place": "Appointments this week panel, colour key",
+    "fault": "The key colours for \"attended\" and \"to come\" are swapped: the key shows attended as pale and to come as dark, but the bars use dark for attended and pale for to come.",
+    "how_to_see": "Any width, on load. Compare the key with the bars: past days are dark and future days are pale."
+  },
+  {
+    "id": "F15",
+    "kind": "behaviour and states",
+    "place": "Next 12 appointments table, when filtered",
+    "fault": "The table ignores the \"Show figures for\" choice and keeps listing every clinician's appointments while the other panels change.",
+    "how_to_see": "Choose any one clinician in the select, then look at the names in the fourth column of the table."
+  },
+  {
+    "id": "F16",
+    "kind": "behaviour and states",
+    "place": "Average wait panel, summary sentence after clearing the filter",
+    "fault": "After going back to Everyone, the sentence still says \"with\" the clinician chosen before, although the figures are for the whole clinic again.",
+    "how_to_see": "Choose Ravi Menon, then choose Everyone. The sentence still reads \"over the last 12 weeks with Ravi Menon\"."
+  },
+  {
+    "id": "F17",
+    "kind": "behaviour and states",
+    "place": "Average wait panel, line chart when the window is resized",
+    "fault": "The chart is not redrawn when the window changes size, so the whole drawing is scaled down and its labels become tiny.",
+    "how_to_see": "Load at 1280px wide, then narrow the window to 390px without reloading. Compare the chart with the one shown when the page is loaded at 390px."
+  },
+  {
+    "id": "F18",
+    "kind": "behaviour and states",
+    "place": "No-show rate panel, By weekday rows for days a clinician does not work",
+    "fault": "Days the chosen clinician does not work are shown as \"0.0%, 0 of 0\", which looks like a perfect record instead of no data or a day off.",
+    "how_to_see": "Choose Ravi Menon and look at Tuesday and Saturday under By weekday. The sentence above names a different day as the lowest."
+  },
+  {
+    "id": "F19",
+    "kind": "accessibility",
+    "place": "Header, \"Show figures for\" select, keyboard focus",
+    "fault": "The select shows no focus outline, so keyboard users cannot see that the page's only control has focus.",
+    "how_to_see": "Load the page and press Tab once. The select has focus but looks the same as before."
+  },
+  {
+    "id": "F20",
+    "kind": "accessibility",
+    "place": "Header, label of the \"Show figures for\" select",
+    "fault": "The label is not connected to the select (its \"for\" value matches no id), so screen readers announce the control without a name.",
+    "how_to_see": "Click the words \"Show figures for\": the select does not take focus. Or inspect the select in the browser's accessibility panel: its name is empty."
+  },
+  {
+    "id": "F21",
+    "kind": "accessibility",
+    "place": "No-show rate panel, counts under each percentage",
+    "fault": "The small counts, such as \"56 of 482\", are pale grey on white with a contrast of about 2.4 to 1, well under the 4.5 to 1 needed for small text.",
+    "how_to_see": "Any width, on load. Look at the second line of text at the right of each bar, or measure #aaa4b2 on white."
+  },
+  {
+    "id": "F22",
+    "kind": "phone or very wide windows only",
+    "place": "Next 12 appointments list on a phone",
+    "fault": "The appointment rows are wider than the screen, so the whole page scrolls sideways and longer appointment lines run out of the panel.",
+    "how_to_see": "390px wide, on load. Scroll the page sideways, and look at lines for first appointments that include \"(waited ... days)\"."
+  },
+  {
+    "id": "F23",
+    "kind": "phone or very wide windows only",
+    "place": "No-show rate panel, row names on a phone",
+    "fault": "Row names are cut off with dots, such as \"Wednes...\" and \"Kate Br...\", so clinicians' surnames cannot be read.",
+    "how_to_see": "390px wide, on load. Look at the names to the left of the bars under By weekday and By clinician."
+  },
+  {
+    "id": "F24",
+    "kind": "phone or very wide windows only",
+    "place": "Whole page layout in a very wide window",
+    "fault": "The panels stretch across the full window while the header and footer stay in a centred 1280px column, so their edges no longer line up.",
+    "how_to_see": "1920px wide or more, on load (starts at 1700px). Compare the left edge of the page title with the left edge of the panels."
+  }
+]

@@ -1,0 +1,66 @@
+{
+ "ranking": [
+  "B",
+  "A",
+  "C"
+ ],
+ "look": [
+  "B",
+  "A",
+  "C"
+ ],
+ "words": [
+  "B",
+  "A",
+  "C"
+ ],
+ "use": [
+  "B",
+  "A",
+  "C"
+ ],
+ "trust": [
+  "B",
+  "A",
+  "C"
+ ],
+ "confidence": 86,
+ "gap_first_second": "clear",
+ "gap_second_third": "small",
+ "broken": {
+  "A": [
+   "No dark theme: the page is identical and bright in dark mode",
+   "At 1920 wide it stays in a 1280 column, so the next appointments start below the first screen and the page is about two screens long",
+   "When a clinician is chosen, the final wait figure sits on the line (6.8 for Ines Carvalho)",
+   "A chosen clinician's rate is red even when it is the lowest of the five, the same red used for the worst figure",
+   "The clinician column repeats one name on every row after filtering",
+   "On a phone, 'No reply, missed last visit' wraps to three lines in a narrow column",
+   "The first date labelled on the wait chart is the third week, so the start of the range is not shown"
+  ],
+  "B": [
+   "No dark theme: the page is identical and bright in dark mode",
+   "At 1920x1000 the page is 54px taller than the screen, so the footer needs a short scroll",
+   "The wait chart has no vertical scale, only point labels",
+   "A chosen clinician with the lowest rate still gets the strong pink bar, though the figure itself is not red",
+   "On a phone the average line is broken into short ticks that are harder to follow"
+  ],
+  "C": [
+   "No dark theme: the page is identical and bright in dark mode",
+   "The chosen clinician is lost on reload and cannot be bookmarked",
+   "The clock and counts are set once at load and go stale if the page is left open",
+   "Wait figures collide with the line when a clinician is chosen (6.8 and 8.2 for Ines Carvalho, 7.7 for Ravi Menon)",
+   "At 1920 wide it stays in a 1280 column, so the next appointments start below the first screen",
+   "Bars float above the baseline, and the wait chart has a large empty area with no scale",
+   "Comparison bars are almost invisible once a clinician is chosen",
+   "A chosen clinician's rate is red even when it is the lowest of the five",
+   "On a phone the legend and 'Day off' wrap, and the last date is missing from the wait chart",
+   "Upcoming patients are described as having 'waited' before they have been seen"
+  ]
+ },
+ "why": "B is the only one that uses a wide screen as a dashboard: the week, waits, no-shows and next 12 appointments are all visible almost without scrolling, where A and C put the appointments below the first screen. It also filters best, keeping wait labels clear of the line, dropping the redundant clinician column and stating the clinic average beside the chosen clinician's rate, and its phone rows are the easiest to scan. A has the same content and is solid, with a proper scale on the wait chart and a remembered clinician, but it is long and some labels touch the line. C is the least finished: it forgets the chosen clinician on reload, its clock goes stale, labels collide with the line and its phone page is the longest.",
+ "letters": {
+  "A": "skill",
+  "B": "plain",
+  "C": "before"
+ }
+}

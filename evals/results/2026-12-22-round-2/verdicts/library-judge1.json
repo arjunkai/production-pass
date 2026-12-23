@@ -1,0 +1,66 @@
+{
+ "ranking": [
+  "B",
+  "C",
+  "A"
+ ],
+ "look": [
+  "B",
+  "C",
+  "A"
+ ],
+ "words": [
+  "B",
+  "C",
+  "A"
+ ],
+ "use": [
+  "B",
+  "C",
+  "A"
+ ],
+ "trust": [
+  "B",
+  "C",
+  "A"
+ ],
+ "confidence": 77,
+ "gap_first_second": "small",
+ "gap_second_third": "clear",
+ "broken": {
+  "A": [
+   "January lists all 54 events with no cut-off, so the phone page is about 15,600px tall and study rooms sit far below",
+   "No sticky header, so there is no navigation once you scroll",
+   "On a phone, choosing room hours gives no visible response because the form opens below the screen; the three-hour limit message is also out of sight",
+   "Cancelling a booking is immediate, with no undo and no message",
+   "The bookings list does not say that it is lost when the tab closes, and the references have no label",
+   "The phone headline breaks badly as 'What's / on in / December'",
+   "On desktop the Places field drops alone onto a second row of the sign-up form",
+   "Room equipment is hidden in the phone room grid",
+   "The phone number is not a link",
+   "No dark theme; the page stays light"
+  ],
+  "B": [
+   "The cancel message is navy on the navy footer with no edge, so it reads as stray footer text and covers the help text on a phone",
+   "Sign up and Join waiting list use the same pale button, so full events do not stand out and the main action is quiet",
+   "The sticky phone header drops the library name",
+   "The gap left for a missing age group in the calendar dots looks like a misalignment",
+   "No dark theme; the page stays light"
+  ],
+  "C": [
+   "On desktop, after signing up or joining a waiting list, the event row breaks: time, place and age collapse into a narrow column beside the title",
+   "The booking reference can split across two lines at its hyphen on a phone",
+   "Name and contact have to be typed again for a room after an event sign-up",
+   "No sticky navigation on a phone",
+   "The closure list reads '25, 26, 28 December', leaving out Sunday 27",
+   "'grown-ups' breaks at its hyphen in the Rhyme time description on desktop",
+   "No dark theme; the page stays light"
+  ]
+ },
+ "why": "All three share one identity and complete both bookings, so the difference is in finish. B shows the most events on the first screen, gives the holiday closures at the top, keeps navigation in reach on a phone, remembers your details, and offers a bar to the form and an undo, though its sign-up buttons are quiet and its cancel message melts into the footer. C has the bolder hero and clearer buttons and most of the same help, but its event row visibly breaks on desktop just after you sign up. A has the same base without that care: an endless January list, no feedback on a phone when you pick hours, no undo and an awkward phone headline.",
+ "letters": {
+  "A": "before",
+  "B": "skill",
+  "C": "plain"
+ }
+}

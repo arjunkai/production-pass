@@ -86,6 +86,14 @@ tab, uppercase micro-labels with wide letter spacing.
 - Production apps: a tinted background, an icon, or a thin full border.
 - Test: search for `border-left` wider than 1 px.
 
+**Coloured lines as decoration.** An accent underline under a label, a tag or a heading; every link on
+the page underlined in the brand colour.
+- Cheap because: a line under words reads as a link, and dozens of bright lines pull the eye to
+  nothing. An owner called them "random red lines".
+- Production apps: body links underlined in a quiet version of the text colour, stronger on hover;
+  the current tab marked with one line in the text colour; the accent kept for one job.
+- Test: layout-scan.js, `accentLines`. Any on something that is not a link is a finding.
+
 **Default type everywhere.** One default family at near-identical sizes (14, 15, 16 px), or
 monospace to look "technical".
 - Cheap because: no type scale was chosen [StrictThemes; Impeccable].

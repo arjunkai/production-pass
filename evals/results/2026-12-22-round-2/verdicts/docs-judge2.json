@@ -1,0 +1,60 @@
+{
+ "ranking": [
+  "B",
+  "C",
+  "A"
+ ],
+ "look": [
+  "B",
+  "C",
+  "A"
+ ],
+ "words": [
+  "B",
+  "C",
+  "A"
+ ],
+ "use": [
+  "B",
+  "C",
+  "A"
+ ],
+ "trust": [
+  "B",
+  "C",
+  "A"
+ ],
+ "confidence": 82,
+ "gap_first_second": "small",
+ "gap_second_third": "clear",
+ "broken": {
+  "A": [
+   "The phone contents list is not sticky: it scrolls away, so on a page about 9,100px tall the reader must go back to the top to jump to another section",
+   "At 1920x1000, choosing 'Rate limits' in the side list marks 'What to read next' instead",
+   "The Headers list leaves out Authorization, which every request needs",
+   "The idempotency_conflict row says 'this key' and 'a new key', which can be mistaken for the API key",
+   "Inline code breaks across lines: 'Idempotency-Key' on desktop, '202 Accepted' and 'Retry-After' on phone",
+   "Highlighting colours only the last digit of 'HTTP/1.1', and JSON keys in the curl example are coloured like values",
+   "Text sits tight under the endpoint bar and under tables, and the error table is close to the code panel above it",
+   "The top right of the desktop page is empty, with the first runnable example starting beside Authentication"
+  ],
+  "B": [
+   "At 390px the 'Scheduled email body' tab is cut off by about 8px, reading 'Scheduled email bod'",
+   "The text under the endpoint bar is a little tight",
+   "The example intro says the code prints the ID, but it prints the ID and the status"
+  ],
+  "C": [
+   "The top right of the desktop page is empty, with the first runnable example starting beside Authentication",
+   "The phone contents bar does not say which section the reader is in until it is opened",
+   "The error table has no heading, so on phone it starts with a bare line after the code block",
+   "Awkward wording: 'Wait for the seconds in Retry-After' and 'Read message yourself'",
+   "The three rate limit headers are packed into one dense sentence"
+  ]
+ },
+ "why": "B puts a copyable curl request beside the title, so a developer can try the API from the first screen, and it moves the test numbers into a panel next to Authentication. Its phone contents bar stays in view and names the current section, and its Copy buttons, error codes heading and rate limit header list are easier to find and scan. C is clean and has no functional faults that I found, but its first screen is emptier on desktop and some of its wording is awkward, so the gap to B is small. A looks much the same but loses its contents list on phones, marks the wrong section for Rate limits on desktop, and omits the Authorization header from its header list.",
+ "letters": {
+  "A": "before",
+  "B": "skill",
+  "C": "plain"
+ }
+}

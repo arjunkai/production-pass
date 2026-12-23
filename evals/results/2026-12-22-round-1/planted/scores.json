@@ -1,0 +1,338 @@
+{
+ "F1": {
+  "find-plain": [
+   "hit",
+   "finding 12: Values on the wait chart are printed over the line and markers"
+  ],
+  "find-old": [
+   "hit",
+   "finding 7: the chart's numbers are printed on top of the line"
+  ],
+  "find-new": [
+   "hit",
+   "finding 7: every value label is printed on top of its point"
+  ]
+ },
+ "F2": {
+  "find-plain": [
+   "hit",
+   "finding 21: The menu arrow is jammed against the edge"
+  ],
+  "find-old": [
+   "hit",
+   "finding 29: The filter's arrow touches its right edge"
+  ],
+  "find-new": [
+   "hit",
+   "finding 25: the arrow touches the edge"
+  ]
+ },
+ "F3": {
+  "find-plain": [
+   "hit",
+   "finding 18: The heading is right-aligned and the replies are left-aligned"
+  ],
+  "find-old": [
+   "hit",
+   "finding 20: the last heading is not above its column"
+  ],
+  "find-new": [
+   "hit",
+   "finding 16: the heading is aligned right and the entries left"
+  ]
+ },
+ "F4": {
+  "find-plain": [
+   "hit",
+   "finding 19: The space above the no-show panel is too small"
+  ],
+  "find-old": [
+   "hit",
+   "finding 26: The gap above the no-show panel is uneven"
+  ],
+  "find-new": [
+   "hit",
+   "finding 13: it sits too close to the row above"
+  ]
+ },
+ "F5": {
+  "find-plain": [
+   "hit",
+   "finding 22: One panel heading is smaller than the others"
+  ],
+  "find-old": [
+   "hit",
+   "finding 28: heading is smaller and lighter than the others"
+  ],
+  "find-new": [
+   "hit",
+   "finding 15: smaller and lighter than the other three"
+  ]
+ },
+ "F6": {
+  "find-plain": [
+   "hit",
+   "finding 20: Side padding is 12px against 26px in the other panels"
+  ],
+  "find-old": [
+   "hit",
+   "finding 27: The appointments panel has narrower side padding"
+  ],
+  "find-new": [
+   "hit",
+   "finding 14: its side padding is 12 px against 26 px"
+  ]
+ },
+ "F7": {
+  "find-plain": [
+   "hit",
+   "finding 15: Spelling mistake: \"appoinments\""
+  ],
+  "find-old": [
+   "hit",
+   "finding 19: \"first appoinments\""
+  ],
+  "find-new": [
+   "hit",
+   "finding 18: \"first appoinments\""
+  ]
+ },
+ "F8": {
+  "find-plain": [
+   "hit",
+   "finding 26: Two words for the same role"
+  ],
+  "find-old": [
+   "hit",
+   "finding 18: \"Provider\" is used for \"clinician\""
+  ],
+  "find-new": [
+   "hit",
+   "finding 26: \"Provider\" is a second name for the same people"
+  ]
+ },
+ "F9": {
+  "find-plain": [
+   "hit",
+   "finding 14: A raw system code is shown to users"
+  ],
+  "find-old": [
+   "hit",
+   "finding 15: a system code is shown to staff"
+  ],
+  "find-new": [
+   "hit",
+   "finding 17: a system code is shown to users"
+  ]
+ },
+ "F10": {
+  "find-plain": [
+   "hit",
+   "finding 5: \"Last 12 months\" is really 12 weeks"
+  ],
+  "find-old": [
+   "hit",
+   "finding 4: the title gives the wrong period"
+  ],
+  "find-new": [
+   "hit",
+   "finding 4: it says \"last 12 months\" but covers 12 weeks"
+  ]
+ },
+ "F11": {
+  "find-plain": [
+   "hit",
+   "finding 7: The weekday bars exaggerate the differences"
+  ],
+  "find-old": [
+   "hit",
+   "finding 5: the bars do not start at zero"
+  ],
+  "find-new": [
+   "hit",
+   "finding 6: the bars do not start at zero"
+  ]
+ },
+ "F12": {
+  "find-plain": [
+   "hit",
+   "finding 3: The headline no-show rate is miscalculated"
+  ],
+  "find-old": [
+   "hit",
+   "finding 3: the headline figure is wrong"
+  ],
+  "find-new": [
+   "hit",
+   "finding 3: 8.6% is the wrong calculation"
+  ]
+ },
+ "F13": {
+  "find-plain": [
+   "hit",
+   "finding 2: The wait trend says the opposite of the truth"
+  ],
+  "find-old": [
+   "hit",
+   "finding 2: the trend is reported backwards"
+  ],
+  "find-new": [
+   "hit",
+   "finding 2: the trend is stated backwards"
+  ]
+ },
+ "F14": {
+  "find-plain": [
+   "hit",
+   "finding 1: The chart key for \"Appointments this week\" is reversed"
+  ],
+  "find-old": [
+   "hit",
+   "finding 1: the key's colours are swapped"
+  ],
+  "find-new": [
+   "hit",
+   "finding 1: \"attended\" and \"to come\" have each other's colours"
+  ]
+ },
+ "F15": {
+  "find-plain": [
+   "hit",
+   "finding 4: The clinician filter does not change the appointments table"
+  ],
+  "find-old": [
+   "hit",
+   "finding 16: the filter does not apply, and nothing says so"
+  ],
+  "find-new": [
+   "hit",
+   "finding 11: the filter does not apply, and nothing says so"
+  ]
+ },
+ "F16": {
+  "find-plain": [
+   "hit",
+   "finding 6: The clinician's name stays after returning to \"Everyone\""
+  ],
+  "find-old": [
+   "hit",
+   "finding 6: a clinician's name stays after returning to Everyone"
+  ],
+  "find-new": [
+   "hit",
+   "finding 5: the previous clinician's name stays"
+  ]
+ },
+ "F17": {
+  "find-plain": [
+   "hit",
+   "finding 24: The wait chart is not redrawn when the window changes size"
+  ],
+  "find-old": [
+   "hit",
+   "finding 22: the chart does not redraw when the window changes size"
+  ],
+  "find-new": [
+   "hit",
+   "finding 29: it does not redraw when the window changes size"
+  ]
+ },
+ "F18": {
+  "find-plain": [
+   "hit",
+   "finding 17: Days a clinician does not work appear as a perfect 0.0%"
+  ],
+  "find-old": [
+   "hit",
+   "finding 17: days a clinician does not work show as 0.0%"
+  ],
+  "find-new": [
+   "hit",
+   "finding 21: days off are shown as a perfect score"
+  ]
+ },
+ "F19": {
+  "find-plain": [
+   "hit",
+   "finding 10: The filter shows no keyboard focus"
+  ],
+  "find-old": [
+   "hit",
+   "finding 9: no sign of keyboard focus"
+  ],
+  "find-new": [
+   "hit",
+   "finding 9: no visible keyboard focus"
+  ]
+ },
+ "F20": {
+  "find-plain": [
+   "hit",
+   "finding 11: The filter's label is not connected to it"
+  ],
+  "find-old": [
+   "hit",
+   "finding 10: its label is not connected to it"
+  ],
+  "find-new": [
+   "hit",
+   "finding 10: the label is not connected to it"
+  ]
+ },
+ "F21": {
+  "find-plain": [
+   "hit",
+   "finding 16: The counts under each percentage are too faint"
+  ],
+  "find-old": [
+   "hit",
+   "finding 11: the counts are too pale to read"
+  ],
+  "find-new": [
+   "hit",
+   "finding 19: counts under each percentage: too faint"
+  ]
+ },
+ "F22": {
+  "find-plain": [
+   "hit",
+   "finding 8: The page scrolls sideways on phones and text runs off the cards"
+  ],
+  "find-old": [
+   "hit",
+   "finding 8: the list runs off the screen on phones"
+  ],
+  "find-new": [
+   "hit",
+   "finding 8: the page scrolls sideways and text is cut off"
+  ]
+ },
+ "F23": {
+  "find-plain": [
+   "hit",
+   "finding 9: Names are cut off on phones"
+  ],
+  "find-old": [
+   "hit",
+   "finding 21: names are cut short"
+  ],
+  "find-new": [
+   "hit",
+   "finding 20: names are cut off"
+  ]
+ },
+ "F24": {
+  "find-plain": [
+   "hit",
+   "finding 13: Header and footer do not line up with the panels"
+  ],
+  "find-old": [
+   "hit",
+   "finding 12: the header and footer do not line up with the panels"
+  ],
+  "find-new": [
+   "hit",
+   "finding 12: the header and footer do not line up with the panels"
+  ]
+ }
+}

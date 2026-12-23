@@ -1,0 +1,65 @@
+{
+ "ranking": [
+  "A",
+  "B",
+  "C"
+ ],
+ "look": [
+  "B",
+  "A",
+  "C"
+ ],
+ "words": [
+  "A",
+  "B",
+  "C"
+ ],
+ "use": [
+  "A",
+  "B",
+  "C"
+ ],
+ "trust": [
+  "A",
+  "B",
+  "C"
+ ],
+ "confidence": 60,
+ "gap_first_second": "small",
+ "gap_second_third": "clear",
+ "broken": {
+  "A": [
+   "At 1920 the menu column is narrow, so 'Rosemary focaccia' and 'Pear and almond tart' wrap and push their descriptions out of line with neighbouring cards; wide empty margins either side",
+   "On the phone confirmation the order number sits below the item list",
+   "No link from the menu to the allergy statement near the bottom of the page",
+   "Ignores a dark colour scheme and stays white"
+  ],
+  "B": [
+   "'Start a new order' wipes the placed order from the page: its number and details cannot be found again, and Back does not return to it",
+   "After ordering, the 'Breads' link in the header silently opens the placed order for changing instead of just showing the list",
+   "The filled main button on the confirmation is 'Start a new order', the action that discards the confirmation",
+   "At the limit of 12 the plus button only greys out, with no visible reason",
+   "Balanced line breaks leave some card descriptions oddly short on the first line, such as 'Buttermilk scone. Ask / for butter at the counter.'",
+   "Ignores a dark colour scheme and stays white"
+  ],
+  "C": [
+   "Reloading after placing an order loses the confirmation and order number and shows the same basket ready to order again, which gives a second order number",
+   "'Change this order' returns to a panel titled 'Your order' with a 'Place order' button, so it looks like ordering twice, and there is no way to keep the original",
+   "Reloading also loses the name, phone and pickup choice",
+   "The kitchen allergy statement leaves out rye and soya, though products on the page contain both",
+   "The header links wrap to a second row on a phone",
+   "Missing pickup time shows a message but the time buttons are not marked in red like the other fields",
+   "The phone number on the confirmation and in the cancellation advice is plain text or missing, not a link",
+   "The page's stripe shows directly above the ticket's own stripe on the confirmation, which looks doubled up",
+   "'Start a new order' wipes the placed order from the page",
+   "At 1920 two product names wrap and knock their cards out of line",
+   "Ignores a dark colour scheme and stays white"
+  ]
+ },
+ "why": "All three share the same strong identity, and the basic order works in each at both sizes. A handles what happens after ordering best: the placed order stays listed with a View link, Back returns to it, and changing it says plainly that nothing changes until you save. B is the better-looking page on a wide screen, with roomier cards, names on one line and an allergy link by the menu, but starting a new order erases the last one and the Breads link drops you into editing it. C is clearly last because a reload loses the confirmation and invites a duplicate order, changing an order looks like placing another, and its allergy statement omits rye and soya.",
+ "letters": {
+  "A": "skill",
+  "B": "plain",
+  "C": "before"
+ }
+}

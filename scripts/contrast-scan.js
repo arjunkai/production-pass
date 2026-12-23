@@ -13,6 +13,10 @@
 // sticky bars and positioned panels count); text off screen is measured
 // against its ancestors only, so scroll and run again if a result looks odd.
 //
+// It also measures text inside SVG drawings, against the shape under it, and lists text that
+// draws smaller than 12px once the drawing's scale is counted. SVG text off screen is scrolled
+// into view to be measured, and the page is scrolled back.
+//
 // Limits, said plainly: background images and gradients are flagged for a
 // look by eye, not measured; text shadows, filters, blend modes, shadow DOM
 // and iframes are not read; colours outside sRGB are clipped to sRGB;
@@ -93,6 +97,19 @@
     let note = "";
     for (let i = skipFirst ? 1 : 0; i < stack.length; i++) {
       const s = getComputedStyle(stack[i]);
+      if (stack[i] instanceof SVGElement && stack[i].tagName !== "svg") {
+        // A drawn shape paints with its fill, not a background.
+        if (stack[i].closest("text") || s.fill === "none" || stack[i].tagName === "g") continue;
+        if (s.fill.startsWith("url(")) {
+          note ||= "gradient or pattern behind: check by eye";
+          continue;
+        }
+        const f = rgba(s.fill);
+        const fa = f[3] * Number(s.fillOpacity) * Number(s.opacity);
+        if (fa > 0) layers.push([f[0], f[1], f[2], fa]);
+        if (fa >= 0.999) break;
+        continue;
+      }
       // A form control's own background image is its chevron or check mark, not a picture behind text.
       const control = stack[i].matches("select, input, textarea, button");
       if (s.backgroundImage !== "none" && !control && !note) note = "image or gradient behind: check by eye";
@@ -125,23 +142,31 @@
 
   const textFails = [];
   const controlFails = [];
+  const small = [];
   let textChecked = 0;
   let skipped = 0;
 
   // 1. Text: every element with its own text, plus field values and placeholders.
   for (const el of document.body.querySelectorAll("*")) {
-    if (["SCRIPT", "STYLE", "NOSCRIPT", "TEMPLATE"].includes(el.tagName) || el.closest("svg")) continue;
+    if (["SCRIPT", "STYLE", "NOSCRIPT", "TEMPLATE"].includes(el.tagName) ) continue;
+    const inSvg = el instanceof SVGElement;
+    if (inSvg && !el.closest("text")) continue; // titles and styles are not drawn
     const isField = el.matches("input:not([type=hidden]):not([type=checkbox]):not([type=radio]), textarea, select");
     const textNode = [...el.childNodes].find((n) => n.nodeType === 3 && n.textContent.trim());
     if (!textNode && !isField) continue;
 
+    const [sx, sy] = [scrollX, scrollY];
+    if (inSvg) el.scrollIntoView({ block: "center", inline: "nearest", behavior: "instant" });
     let rect;
     if (textNode) {
       const range = document.createRange();
       range.selectNodeContents(textNode);
       rect = range.getBoundingClientRect();
     } else rect = el.getBoundingClientRect();
-    if (rect.width <= 1 || rect.height <= 1) continue;
+    if (rect.width <= 1 || rect.height <= 1) {
+      if (inSvg) scrollTo({ left: sx, top: sy, behavior: "instant" });
+      continue;
+    }
 
     const s = getComputedStyle(el);
     if (s.visibility !== "visible") continue;
@@ -152,7 +177,7 @@
       continue;
     }
 
-    let colour = s.color;
+    let colour = inSvg ? s.fill : s.color;
     let sample = textNode ? textNode.textContent.trim() : el.value;
     if (isField && !el.value && el.placeholder) {
       colour = getComputedStyle(el, "::placeholder").color;
@@ -161,9 +186,12 @@
     if (!sample) continue;
 
     const { bg, note } = backgroundOf(stackUnder(el, rect.left + rect.width / 2, rect.top + rect.height / 2), false);
+    if (inSvg) scrollTo({ left: sx, top: sy, behavior: "instant" });
     const c = rgba(colour);
     const fg = over([c[0], c[1], c[2], c[3] * opacity], bg);
-    const px = parseFloat(s.fontSize);
+    // Text in a drawing shrinks with the drawing: judge the size it is drawn at.
+    const px = parseFloat(s.fontSize) * (inSvg ? Math.abs(el.closest("text").getScreenCTM().d) : 1);
+    if (px < 11.95) small.push({ size: `${px.toFixed(1)}px`, text: sample.slice(0, 40), element: label(el) });
     const large = px >= 24 || (px >= 18.66 && Number.parseInt(s.fontWeight, 10) >= 700);
     const need = large ? 3 : 4.5;
     const r = ratio(fg, bg);
@@ -176,7 +204,7 @@
         element: label(el),
         fg: hex(fg),
         bg: hex(bg),
-        size: `${px}px ${s.fontWeight}`,
+        size: `${Number(px.toFixed(1))}px ${s.fontWeight}`,
         note,
         node: el,
       });
@@ -228,11 +256,12 @@
   const strip = (rows) => rows.map(({ node, ...rest }) => rest);
   console.log(
     `contrast-scan: ${textChecked} texts checked, ${textFails.filter((f) => f.ratio < f.needs).length} below AA, ` +
-      `${textFails.filter((f) => f.note).length} to check by eye, ` +
+      `${textFails.filter((f) => f.note).length} to check by eye, ${small.length} drawn under 12px, ` +
       `${controlFails.filter((f) => f.needs.includes("required")).length} control edges below 3:1 (${controlFails.filter((f) => f.needs.includes("advisory")).length} more advisory), ` +
       `${skipped} disabled skipped (system theme: ${scheme}; the app's own theme switch may differ)`,
   );
   if (textFails.length) console.table(strip(textFails));
   if (controlFails.length) console.table(strip(controlFails));
-  return { text: strip(textFails), controls: strip(controlFails) };
+  if (small.length) console.table(small);
+  return { text: strip(textFails), controls: strip(controlFails), small };
 })();

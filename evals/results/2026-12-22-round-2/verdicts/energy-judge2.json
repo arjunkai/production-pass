@@ -1,0 +1,66 @@
+{
+ "ranking": [
+  "C",
+  "A",
+  "B"
+ ],
+ "look": [
+  "A",
+  "C",
+  "B"
+ ],
+ "words": [
+  "C",
+  "A",
+  "B"
+ ],
+ "use": [
+  "C",
+  "A",
+  "B"
+ ],
+ "trust": [
+  "C",
+  "A",
+  "B"
+ ],
+ "confidence": 60,
+ "gap_first_second": "small",
+ "gap_second_third": "clear",
+ "broken": {
+  "A": [
+   "No dark theme: the page stays light when the device is set to dark",
+   "On a phone the section links scroll away, leaving no navigation on a page about six screens long",
+   "'Correct this reading' clears the number, so all five digits must be typed again",
+   "In the monthly table on a phone, kWh wraps under the number in the Use column",
+   "The monthly chart on a phone labels only every other month",
+   "The latest readings table shows no column headings"
+  ],
+  "B": [
+   "No dark theme: the page stays light when the device is set to dark",
+   "The focus ring on the meter field extends past the fifth digit, leaving an empty gap on the right",
+   "The right-hand corners of the meter field are square while the left-hand corners are rounded",
+   "The charts print 'kWh' where the zero should be on the axis",
+   "The last date label on the 30-day phone chart runs past the chart edge",
+   "No sticky navigation at any width, so the section links are lost after the first screen",
+   "Phone numbers are plain text and cannot be tapped to call",
+   "The bill breakdown leaves out the opening balance, so the balance after the bill cannot be checked",
+   "'Correct this reading' clears the number",
+   "The table links have no sign that they expand, and the monthly table is cut off in a short scrolling box on a phone",
+   "The yearly comparison sits low beside its chart, leaving a hole above it on desktop",
+   "Numbers and units split across lines, such as '297 / kWh' and '33 / kWh'"
+  ],
+  "C": [
+   "No dark theme: the page stays light when the device is set to dark",
+   "In the monthly table on a phone, kWh wraps under the number in both the Usage and Change columns",
+   "The meter field keeps its normal dark ring when there is an error, so only the message below shows the problem",
+   "The selected chart bar uses the same orange as the Direct Debit part of the balance bar"
+  ]
+ },
+ "why": "All three share one strong design and the same correct figures, so the choice comes down to finish and ease of use. C is the easiest to use and understand: its section links stay on screen on a phone, a sent reading can be corrected without retyping it, the rates and readings are properly labelled, and it says the balance already includes December's Direct Debit. A looks slightly better, with a wider layout, a calmer chart highlight and a red ring on a wrong reading, but it loses its navigation on a phone and clears the reading when you correct it. B is clearly the least finished, with a misshapen meter field, 'kWh' in place of zero on the charts, no sticky navigation and a bill breakdown that cannot be checked.",
+ "letters": {
+  "A": "plain",
+  "B": "before",
+  "C": "skill"
+ }
+}

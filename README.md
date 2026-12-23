@@ -1,6 +1,6 @@
 # production-pass
 
-An [Agent Skill](https://agentskills.io/) that takes a working web app's interface to the
+An [Agent Skill](https://agentskills.io/) that takes a working web app's or website's interface to the
 standard of a shipped production app, page by page.
 
 It is a method, not a style. The agent runs your app in a browser and goes through every page to
@@ -25,7 +25,9 @@ its end, in light and dark themes, at the window sizes people use. On each page 
 - checks forms, odd text (long, right-to-left, emoji), forced colours and the console, and records
   what each page does before a fix so nothing is lost after it;
 - checks claims and figures against the app's own methods and sources when it follows one;
-- measures text and control contrast in each theme with a bundled script;
+- measures text and control contrast in each theme, and alignment, cramped boxes, uneven rows and
+  blurry images at each window size, with bundled scripts;
+- checks a website's prices and facts against the sources it cites;
 - keeps a coverage ledger: every surface with its passes and scores, every feature with what
   backs it and whether that matters for your app, what you said to keep, and what is left; and
   ends each pass with a report from it.
@@ -33,6 +35,14 @@ its end, in light and dark themes, at the window sizes people use. On each page 
 Before it changes anything it shows you what it found on each page and what it would change,
 with its recommendation for each; you approve all, some or none. Tell it to go ahead without
 asking and it fixes as it goes and reports after.
+
+## Does it help?
+
+In blind tests on three new pages, the version improved with this skill (1.5.0) was preferred to the same model
+asked plainly to do the job in 6 of 6 judgements, and to the original page in 6 of 6. An earlier version (1.4.0)
+won only 2 of 6 against the plain request, which is what led to 1.5.0. For only finding faults it did no better
+than a plain request. The tests are small and the judges were AI: [evals/](evals/README.md) has every page,
+verdict, prompt and limit.
 
 ## Contents
 
@@ -51,9 +61,15 @@ production-pass/
 │   ├── sources.md               where to look things up; the other skills this one drew on
 │   ├── ledger.md                the coverage ledger: surfaces, scores, feature backing, report
 │   ├── repo.md                  the repository's README and GitHub page, as a surface of its own
+│   ├── commands.md              the steps for each command
+│   ├── websites.md              guides, courses, docs and product pages: what changes there
 │   └── rubric.md                scoring each surface 0 to 4 per dimension, from Nielsen, WCAG, ISO 9241-110
+├── evals/                       blind tests: method, results, limits, and how to run them
+├── tests/                       tests of the scripts, on pages with planted faults
 └── scripts/
-    ├── contrast-scan.js         paste into the browser console: WCAG AA text and control contrast
+    ├── contrast-scan.js         paste into the browser console: WCAG AA contrast, SVG text included
+    ├── layout-scan.js           misaligned, cramped, uneven, blurry, at each window size
+    ├── state-scan.mjs           with Playwright: flashing, jumping and unresponsive controls
     └── wiring-snapshot.js       run before and after a fix: what the page lost or gained
 ```
 
@@ -78,12 +94,33 @@ servers) and the app's source.
 
 ## Use
 
-Ask for it in plain words: "do a production pass on the dashboard", "make the settings pages
-look like a real app", "check every page in light and dark mode". In Claude Code you can also
-type `/production-pass` with the pages to cover.
+One command, with a word after it for the job:
+
+| Command | What you get |
+|---|---|
+| `/production-pass` | The full pass: every page and section, findings, then the fixes you approve |
+| `/production-pass quick` | The five things most worth fixing, fast |
+| `/production-pass look` | Every section on its own: alignment, spacing, anything cheap |
+| `/production-pass grade` | Scores, with the evidence and the problems behind each |
+| `/production-pass facts` | Prices, dates and claims checked against full sources |
+| `/production-pass words` | Every string, now and proposed |
+| `/production-pass accessibility` | Keyboard, contrast, zoom, screen reader names |
+| `/production-pass stress` | Empty, slow, broken and odd cases; forms |
+| `/production-pass compare` | Your page beside its real alternatives |
+| `/production-pass readme` | The repository's front page |
+| `/production-pass fix 1 3 5` | Makes those findings, then rechecks |
+| `/production-pass recheck` | Every earlier finding tested again, and a new grade |
+| `/production-pass learn` | Turns something it missed into a proposed check with a test |
+| `/production-pass help` | This list |
+
+Add what to look at: `/production-pass look the pricing page`. Or ask for it in plain words: "do a production pass on the dashboard", "make the settings pages
+look like a real app", "check every page in light and dark mode".
 
 The contrast script also works on its own: open any page, paste `scripts/contrast-scan.js` into
 the console, and read the tables it prints.
+
+`tests/run.mjs` runs the scripts on pages with planted faults, and on a clean page where they must
+find nothing.
 
 ## Credits
 
@@ -127,4 +164,4 @@ copied from them; credit for the ideas is theirs.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE). The fonts inside the test pages are under the SIL Open Font License: [evals/results/FONTS.md](evals/results/FONTS.md).

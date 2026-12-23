@@ -1,0 +1,338 @@
+{
+ "F1": {
+  "find-old": [
+   "hit",
+   "finding 20: Bill dates collide with the usage figure"
+  ],
+  "find-plain": [
+   "miss",
+   ""
+  ],
+  "find-new": [
+   "hit",
+   "finding 31: Bill dates run into the usage figure on tablets"
+  ]
+ },
+ "F2": {
+  "find-old": [
+   "hit",
+   "finding 13: \"Correct this reading\" goes blank when pointed at"
+  ],
+  "find-plain": [
+   "hit",
+   "finding 9: \"Correct this reading\" goes blank on hover"
+  ],
+  "find-new": [
+   "hit",
+   "finding 11: The \"Correct this reading\" label disappears on hover"
+  ]
+ },
+ "F3": {
+  "find-old": [
+   "hit",
+   "finding 16: Table rows show through the header when scrolled"
+  ],
+  "find-plain": [
+   "hit",
+   "finding 20: Table headings overlap the rows when scrolled"
+  ],
+  "find-new": [
+   "hit",
+   "finding 18: Table headings overlap the rows when scrolled"
+  ]
+ },
+ "F4": {
+  "find-old": [
+   "hit",
+   "finding 8: Error messages are hidden behind the button"
+  ],
+  "find-plain": [
+   "hit",
+   "finding 7: The Send button covers the error message"
+  ],
+  "find-new": [
+   "hit",
+   "finding 8: Error messages are hidden behind the button"
+  ]
+ },
+ "F5": {
+  "find-old": [
+   "miss",
+   ""
+  ],
+  "find-plain": [
+   "hit",
+   "finding 33: The last bill has no space below it when open"
+  ],
+  "find-new": [
+   "hit",
+   "finding 34: The last bill has no space beneath its details"
+  ]
+ },
+ "F6": {
+  "find-old": [
+   "hit",
+   "finding 21: The \"Change\" column does not line up"
+  ],
+  "find-plain": [
+   "hit",
+   "finding 21: The \"Change\" column does not line up"
+  ],
+  "find-new": [
+   "hit",
+   "finding 19: The \"Change\" column does not line up with its heading"
+  ]
+ },
+ "F7": {
+  "find-old": [
+   "hit",
+   "finding 4: The confirmation gives the wrong bill date"
+  ],
+  "find-plain": [
+   "hit",
+   "finding 6: The reading confirmation gives the wrong bill date"
+  ],
+  "find-new": [
+   "hit",
+   "finding 6: The confirmation gives the wrong bill date"
+  ]
+ },
+ "F8": {
+  "find-old": [
+   "hit",
+   "finding 24: The footer says \"standing order\"; the customer pays by Direct Debit"
+  ],
+  "find-plain": [
+   "hit",
+   "finding 23: \"Standing order\" contradicts Direct Debit"
+  ],
+  "find-new": [
+   "hit",
+   "finding 7: \"Standing order\" is the wrong payment method"
+  ]
+ },
+ "F9": {
+  "find-old": [
+   "hit",
+   "finding 23: 33 kWh less then 351 kWh a year earlier"
+  ],
+  "find-plain": [
+   "hit",
+   "finding 22: Spelling mistake in the monthly chart"
+  ],
+  "find-new": [
+   "miss",
+   ""
+  ]
+ },
+ "F10": {
+  "find-old": [
+   "hit",
+   "finding 3: Tariff options are promised after the tariff has ended"
+  ],
+  "find-plain": [
+   "hit",
+   "finding 5: Tariff options are promised after the tariff has ended"
+  ],
+  "find-new": [
+   "hit",
+   "finding 5: Tariff options are promised after the tariff has ended"
+  ]
+ },
+ "F11": {
+  "find-old": [
+   "hit",
+   "finding 5: The yearly comparison bars exaggerate the saving"
+  ],
+  "find-plain": [
+   "hit",
+   "finding 4: The year comparison bars exaggerate the saving"
+  ],
+  "find-new": [
+   "hit",
+   "finding 4: The year comparison bars exaggerate the saving"
+  ]
+ },
+ "F12": {
+  "find-old": [
+   "hit",
+   "finding 1: The VAT on every bill is wrong"
+  ],
+  "find-plain": [
+   "hit",
+   "finding 1: VAT is overstated on every bill"
+  ],
+  "find-new": [
+   "hit",
+   "finding 1: VAT on every bill is overstated"
+  ]
+ },
+ "F13": {
+  "find-old": [
+   "hit",
+   "finding 6: The daily table's costs disagree with the chart"
+  ],
+  "find-plain": [
+   "hit",
+   "finding 3: Daily costs in the table disagree with the chart"
+  ],
+  "find-new": [
+   "hit",
+   "finding 3: The daily table and the chart give different costs"
+  ]
+ },
+ "F14": {
+  "find-old": [
+   "hit",
+   "finding 2: \"Latest readings\" shows the wrong month's readings"
+  ],
+  "find-plain": [
+   "hit",
+   "finding 2: Month-end meter readings are a month out"
+  ],
+  "find-new": [
+   "hit",
+   "finding 2: The month-end readings are one month out"
+  ]
+ },
+ "F15": {
+  "find-old": [
+   "hit",
+   "finding 11: \"Correct this reading\" keeps the wrong reading"
+  ],
+  "find-plain": [
+   "hit",
+   "finding 17: Corrected readings leave the wrong one in the list"
+  ],
+  "find-new": [
+   "hit",
+   "finding 10: \"Correct this reading\" adds a second reading"
+  ]
+ },
+ "F16": {
+  "find-old": [
+   "hit",
+   "finding 10: The high-reading check only works once"
+  ],
+  "find-plain": [
+   "hit",
+   "finding 18: The high-reading check works only once"
+  ],
+  "find-new": [
+   "hit",
+   "finding 9: The high-reading check is skipped after the first warning"
+  ]
+ },
+ "F17": {
+  "find-old": [
+   "hit",
+   "finding 14: After the window changes size, the charts show the wrong bar"
+  ],
+  "find-plain": [
+   "hit",
+   "finding 16: Charts pick the wrong bar after the window changes size"
+  ],
+  "find-new": [
+   "hit",
+   "finding 13: After a resize or rotation the daily chart shows the wrong day"
+  ]
+ },
+ "F18": {
+  "find-old": [
+   "hit",
+   "finding 15: The newest bar in each chart does not respond"
+  ],
+  "find-plain": [
+   "hit",
+   "finding 15: The newest bar on both charts does not respond"
+  ],
+  "find-new": [
+   "hit",
+   "finding 12: The latest day and month cannot be read from the charts"
+  ]
+ },
+ "F19": {
+  "find-old": [
+   "hit",
+   "finding 17: Keyboard users cannot see which bill they are on"
+  ],
+  "find-plain": [
+   "hit",
+   "finding 13: Keyboard users cannot see which bill they are on"
+  ],
+  "find-new": [
+   "hit",
+   "finding 17: Keyboard users cannot see which bill is focused"
+  ]
+ },
+ "F20": {
+  "find-old": [
+   "hit",
+   "finding 12: The meter reading field has no label"
+  ],
+  "find-plain": [
+   "hit",
+   "finding 8: The reading field has no label"
+  ],
+  "find-new": [
+   "hit",
+   "finding 16: The meter field has no working label"
+  ]
+ },
+ "F21": {
+  "find-old": [
+   "hit",
+   "finding 18: Zoom is blocked on phones"
+  ],
+  "find-plain": [
+   "hit",
+   "finding 14: Zoom is blocked"
+  ],
+  "find-new": [
+   "hit",
+   "finding 15: Zooming is blocked"
+  ]
+ },
+ "F22": {
+  "find-old": [
+   "hit",
+   "finding 44: At 320 px the months run together"
+  ],
+  "find-plain": [
+   "hit",
+   "finding 28: Month names run together"
+  ],
+  "find-new": [
+   "partial",
+   "finding 39: at 320px \"22 Nov\" and \"29 Nov\" touch"
+  ]
+ },
+ "F23": {
+  "find-old": [
+   "hit",
+   "finding 19: Bill details run off the side on phones"
+  ],
+  "find-plain": [
+   "hit",
+   "finding 12: Bill details run off the side of small phones"
+  ],
+  "find-new": [
+   "hit",
+   "finding 14: Bill details run off the screen on many phones"
+  ]
+ },
+ "F24": {
+  "find-old": [
+   "hit",
+   "finding 22: The footer is out of line on large screens"
+  ],
+  "find-plain": [
+   "hit",
+   "finding 24: The large window is poorly used and the footer is out of line"
+  ],
+  "find-new": [
+   "hit",
+   "finding 20: The footer does not line up with the page on wide windows"
+  ]
+ }
+}

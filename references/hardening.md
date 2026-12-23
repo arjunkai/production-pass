@@ -64,6 +64,10 @@ the worst-case values in gstack's QA skill; MDN, `Intl`; W3C Internationalizatio
 
 10. **Every field refuses what would break it, with a sentence that says how to fix it**: length,
     characters, range; a pasted value with spaces or line breaks.
+    **Type the wrong thing into every number and date field:** letters, a minus sign, a plus sign, a
+    comma, an impossible date, a number far too large, nothing at all. Case: in a budgeting app, letters
+    typed into an amount set it to 0.00 without a word, and an impossible date became today's. The old
+    value stays until the new one is valid.
 11. **A secret is write-only.** A key, token or password is typed in a masked field with Show,
     never sent back to the page (only its last four characters), never logged, never put in an
     event or a transcript, and stored where the app already keeps such things. An endpoint that
@@ -87,6 +91,8 @@ the worst-case values in gstack's QA skill; MDN, `Intl`; W3C Internationalizatio
     dates and plurals.
 15. **A change the app makes by itself is said once** (it fell back to a lighter view, a limit
     stopped something), with a way to close it and a way back.
+    **Reload and go Back in the middle of every flow**, and right after finishing it. A half-filled form
+    comes back, a placed order still shows, and nothing invites the person to do it twice.
 16. **A failure of one part never blanks the page**: a boundary round each independent part, and
     the rest keeps working.
 

@@ -1,0 +1,170 @@
+[
+  {
+    "id": "F1",
+    "kind": "look and spacing",
+    "place": "Your last six bills, closed bill rows",
+    "fault": "The sent date and the kWh figure overprint each other at tablet widths, because the date column is too narrow and its text cannot wrap.",
+    "how_to_see": "Set the window between 641px and about 760px wide (700px is clear) and look at the November, October and August rows: \"Sent 1 September\" runs into \"181 kWh\". It is fine at 640px and below and at 800px and above."
+  },
+  {
+    "id": "F2",
+    "kind": "look and spacing",
+    "place": "Send a meter reading, \"Correct this reading\" button in the thank-you box",
+    "fault": "On hover the button's background turns the same dark colour as its text, so the label disappears.",
+    "how_to_see": "Enter 48420, press Send reading, then point at \"Correct this reading\" with a mouse: it becomes a solid dark block (text and background are both rgb(6, 50, 58))."
+  },
+  {
+    "id": "F3",
+    "kind": "look and spacing",
+    "place": "Your last 30 days, \"See every day as a table\" (the monthly table does the same)",
+    "fault": "The sticky table header has no background, so rows scroll through it and the two sets of text overlap.",
+    "how_to_see": "Open \"See every day as a table\" and scroll inside the table by a row or two: the dates and costs show through Day, Use and Cost."
+  },
+  {
+    "id": "F4",
+    "kind": "look and spacing",
+    "place": "Send a meter reading, error message above the button",
+    "fault": "The space for the error is fixed at one line, so any longer message runs underneath the button and part of it cannot be read.",
+    "how_to_see": "At 1280px wide enter 49000 (or 12345) and press Send reading: the second line of the red message is covered by the button. A short entry such as 484 gives a one-line message that fits."
+  },
+  {
+    "id": "F5",
+    "kind": "look and spacing",
+    "place": "Your last six bills, June 2026 when open",
+    "fault": "The last bill has lost its bottom padding, so its final row sits almost on the closing line while every other open bill has clear space below it.",
+    "how_to_see": "Open October and June and compare the space under \"Balance after this bill\": about 31px in October and 7px in June."
+  },
+  {
+    "id": "F6",
+    "kind": "look and spacing",
+    "place": "Year section, \"See every month as a table\", Change column",
+    "fault": "The Change figures are left-aligned under a right-aligned heading, so they sit against the Year before figures instead of under their own heading.",
+    "how_to_see": "Open \"See every month as a table\" at desktop width: −19 sits next to 287 kWh, well to the left of the word Change, while the other number columns are right-aligned."
+  },
+  {
+    "id": "F7",
+    "kind": "wording",
+    "place": "Send a meter reading, thank-you message",
+    "fault": "The message says the reading will be used for \"your bill on 15 January\", but the bill is on 1 January and 15 January is the Direct Debit date.",
+    "how_to_see": "Enter 48420, press Send reading, and compare the last sentence of the message with the 1 January and 15 January entries at the top of the page."
+  },
+  {
+    "id": "F8",
+    "kind": "wording",
+    "place": "Footer, \"Worried about paying?\"",
+    "fault": "It offers to change \"your standing order\", but this customer pays by Direct Debit, which is a different payment method and the only one named elsewhere on the page.",
+    "how_to_see": "Compare the footer text with \"Direct Debit of £76.00\" at the top and the Direct Debit line in any open bill."
+  },
+  {
+    "id": "F9",
+    "kind": "wording",
+    "place": "Year chart, text shown for a single month",
+    "fault": "The comparison uses \"then\" where it should say \"than\", as in \"33 kWh less then 351 kWh a year earlier\".",
+    "how_to_see": "Point at or tap any month's bar from December to October in the year chart and read the line above the chart."
+  },
+  {
+    "id": "F10",
+    "kind": "wording",
+    "place": "Your tariff, \"When it ends\"",
+    "fault": "It says the options will be sent in March, which is after the tariff has ended on 28 February and the customer has already been moved to the Flexible tariff.",
+    "how_to_see": "Compare \"We’ll send your options in March\" with \"Fixed until 28 February 2027\" three rows above."
+  },
+  {
+    "id": "F11",
+    "kind": "figures and charts",
+    "place": "Year section, the two total bars (To November 2026 and To November 2025)",
+    "fault": "The bars are not in proportion to their figures: 2,820 is 95% of 2,972 but its bar is only 84% as long, which makes a 5% saving look three times as big.",
+    "how_to_see": "At 1280px wide measure the bars: 270px against 320px, where 2,820 / 2,972 should give about 304px."
+  },
+  {
+    "id": "F12",
+    "kind": "figures and charts",
+    "place": "Your last six bills, \"Total, including £… VAT\" in every open bill",
+    "fault": "The VAT is worked out as 5% of the total that already includes VAT, so it is too high on every bill.",
+    "how_to_see": "In the November bill, £82.75 including 5% VAT contains £82.75 − £82.75 / 1.05 = £3.94, but the page says £4.14."
+  },
+  {
+    "id": "F13",
+    "kind": "figures and charts",
+    "place": "Your last 30 days, Cost column of the daily table",
+    "fault": "The table leaves out the daily standing charge that the chart and the 30-day total include, so the same day has two different costs and the column does not add up to the total.",
+    "how_to_see": "Point at the bar for Saturday 19 December (£3.97), then open the table and find the same day (£3.42). The column adds up to £70.95, not the £87.26 above the chart."
+  },
+  {
+    "id": "F14",
+    "kind": "figures and charts",
+    "place": "Send a meter reading, Latest readings",
+    "fault": "The month-end readings are each one month out: every date shows the reading from the start of that month instead of the end.",
+    "how_to_see": "Latest readings gives 47,945 for 30 November, but the November bill runs from 47,945 to 48,213, so 30 November should be 48,213. The October and September rows are wrong in the same way."
+  },
+  {
+    "id": "F15",
+    "kind": "behaviour and states",
+    "place": "Send a meter reading, \"Correct this reading\"",
+    "fault": "Correcting a reading does not remove the wrong one, so the list ends up with two customer readings for the same day.",
+    "how_to_see": "Send 48420, press \"Correct this reading\", then send 48421: Latest readings shows 22 December twice, with 48,421 and 48,420."
+  },
+  {
+    "id": "F16",
+    "kind": "behaviour and states",
+    "place": "Send a meter reading, check for unusually high readings",
+    "fault": "Once the high-reading warning has been shown, it is never shown again for a different number, so a new and even less likely reading is accepted with no check.",
+    "how_to_see": "Enter 49000 and press Send reading to get the warning, change the number to 99999 (the button goes back to \"Send reading\") and press it: 99,999 is accepted at once. Entered first on a fresh page, 99999 does get the warning."
+  },
+  {
+    "id": "F17",
+    "kind": "behaviour and states",
+    "place": "Your last 30 days chart, after the window changes size",
+    "fault": "The chart is redrawn to fit but still finds bars using the old width, so pointing at one bar highlights and describes a different day.",
+    "how_to_see": "Load at 1280px wide, narrow the window to 800px without reloading, and point at the bar for Saturday 5 December: the page highlights and describes Monday 30 November. Reloading at 800px puts it right."
+  },
+  {
+    "id": "F18",
+    "kind": "behaviour and states",
+    "place": "Both charts, last bar on the right",
+    "fault": "The last bar in each chart does not respond, so the most recent day and the most recent month cannot be read from the chart.",
+    "how_to_see": "Without resizing the window, point at the bar for 21 December, then at November in the year chart: neither turns orange and the text above stays on the overall total, while every other bar responds."
+  },
+  {
+    "id": "F19",
+    "kind": "accessibility",
+    "place": "Your last six bills, bill rows",
+    "fault": "The bill rows show no focus outline, so a keyboard user cannot tell which bill they are about to open.",
+    "how_to_see": "Press Tab through the page: links, the table toggles and the form show an orange outline, but it vanishes while focus moves through the six bill rows."
+  },
+  {
+    "id": "F20",
+    "kind": "accessibility",
+    "place": "Send a meter reading, \"Reading today, 22 December\" label",
+    "fault": "The label is not connected to the input, so a screen reader names the field \"00000\" from its placeholder and clicking the label does nothing.",
+    "how_to_see": "Click the words \"Reading today, 22 December\": the field does not take focus. In the browser's accessibility panel the text box's name is \"00000\"; the label's for value is \"reading\" but the input's id is \"reg\"."
+  },
+  {
+    "id": "F21",
+    "kind": "accessibility",
+    "place": "Whole page, viewport setting",
+    "fault": "Pinch zoom is switched off, so people with low vision cannot enlarge the page on a phone.",
+    "how_to_see": "On an Android phone, or in Chrome with touch and mobile emulation on, spread two fingers on the page: it stays at 100%. The viewport tag has maximum-scale=1 and user-scalable=no. iPhones ignore this setting."
+  },
+  {
+    "id": "F22",
+    "kind": "phone or very wide windows only",
+    "place": "Year chart, month names",
+    "fault": "On the narrowest phones the month names run into each other and read as one string.",
+    "how_to_see": "Load at 320px wide and look under the year chart: \"DecJanFebMarApr\", with neighbouring names overlapping by up to 3px. They are separate at 390px and wider."
+  },
+  {
+    "id": "F23",
+    "kind": "phone or very wide windows only",
+    "place": "Your last six bills, inside an open bill",
+    "fault": "The bill details are wider than a small phone's screen, so the amounts are cut off at the right and the whole page scrolls sideways.",
+    "how_to_see": "Load at 360px wide and scroll to the open November bill: £66.46, £82.75 and \"in credit\" run off the edge, and the page scrolls 16px sideways (56px at 320px). There is no sideways scroll at 390px."
+  },
+  {
+    "id": "F24",
+    "kind": "phone or very wide windows only",
+    "place": "Footer",
+    "fault": "In very wide windows the footer content becomes wider than the rest of the page, so its edges no longer line up with the sections above.",
+    "how_to_see": "At 1920px wide scroll to the end: \"Talk to us\" starts at 276px from the left, while the bills and every other section start at 388px. They line up below 1760px."
+  }
+]

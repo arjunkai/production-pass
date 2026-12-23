@@ -1,0 +1,65 @@
+{
+ "ranking": [
+  "B",
+  "C",
+  "A"
+ ],
+ "look": [
+  "B",
+  "C",
+  "A"
+ ],
+ "words": [
+  "C",
+  "B",
+  "A"
+ ],
+ "use": [
+  "B",
+  "C",
+  "A"
+ ],
+ "trust": [
+  "B",
+  "C",
+  "A"
+ ],
+ "confidence": 75,
+ "gap_first_second": "small",
+ "gap_second_third": "clear",
+ "broken": {
+  "A": [
+   "Says 'Settings saved.' but the saved settings are gone after a reload",
+   "No warning when leaving the page with unsaved settings",
+   "Opening the #settings link lands 278px down the page (at 820px wide), past the header and tabs",
+   "On a phone the last-active value is a bare '18 Dec' or 'Today' with no label",
+   "On a phone the list cannot be sorted",
+   "Sorting by last active shows the ascending arrow while the newest is first",
+   "At tablet width an invited email breaks mid-word ('harbour.exam / ple') and the row actions stack unevenly",
+   "Status text sits about a pixel below the rest of the row, and the tab labels and time zone link are 2px off the left edge",
+   "Time zone list uses the old names Calcutta and Kiev",
+   "The rule under the notification headings is missing",
+   "No dark theme: stays light in dark mode"
+  ],
+  "B": [
+   "A reserved scrollbar strip stays white at the right edge while a dialog dims the rest of the page",
+   "On a phone, filtering wraps 'Sort by' onto its own line and pushes the list down",
+   "'Clear search and filters' is shown even when only one of them is in use",
+   "No dark theme: stays light in dark mode"
+  ],
+  "C": [
+   "On a phone each member row is loose, with status, date, role and Remove spread over two widely spaced lines",
+   "'You' sits under the role 'Owner' instead of beside the name",
+   "On a phone the member count breaks awkwardly after 'including 2'",
+   "On a phone nothing shows who is signed in",
+   "'Sort by' stays on screen when there are no results",
+   "No dark theme: stays light in dark mode"
+  ]
+ },
+ "why": "All three share one design, and inviting, changing a role, removing with undo, filtering and saving work in each, so the difference is finish. B has the best phone list: Remove sits by the name, status and labelled last-active date are grouped, and rows are shorter; it also puts a 'You' tag beside the name, keeps the account avatar on phones and uses the wide screen better. C is equally dependable, keeping saved settings and warning about unsaved ones, and its clear buttons and empty messages are a little more precise, but its phone rows are looser and 'You' is oddly placed. A is clearly last because it says settings are saved and then loses them on reload, has no phone sorting, shows unlabelled dates on phones and has several small alignment and wrapping faults.",
+ "letters": {
+  "A": "before",
+  "B": "plain",
+  "C": "skill"
+ }
+}

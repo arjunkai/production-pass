@@ -1,0 +1,64 @@
+{
+ "ranking": [
+  "B",
+  "C",
+  "A"
+ ],
+ "look": [
+  "C",
+  "B",
+  "A"
+ ],
+ "words": [
+  "B",
+  "C",
+  "A"
+ ],
+ "use": [
+  "B",
+  "C",
+  "A"
+ ],
+ "trust": [
+  "B",
+  "C",
+  "A"
+ ],
+ "confidence": 68,
+ "gap_first_second": "small",
+ "gap_second_third": "clear",
+ "broken": {
+  "A": [
+   "Reloading after placing an order loses the confirmation and order number and shows the same basket with 'Place order' again, inviting a duplicate order",
+   "Reloading part way through loses the chosen time, name, phone and note",
+   "Changing a placed order looks the same as a new one: the heading stays 'Your order', the button still says 'Place order', there is no way to cancel the change, and the confirmation does not say it was updated",
+   "Starting a new order removes every trace of the one already placed",
+   "Phone navigation wraps to two lines and pushes the hero down",
+   "Pickup time buttons are not marked red when the time is missing, unlike the other fields",
+   "The allergy note leaves out rye and soya, which the products list",
+   "Phone number on the confirmation is plain text, not a link",
+   "At the limit of 12 the plus button greys out with no visible reason",
+   "Confirmation heading breaks in the middle of the customer's name on desktop",
+   "No dark theme"
+  ],
+  "B": [
+   "At 1920 the content stays in a narrow column with wide empty margins, and two product names wrap, leaving uneven cards",
+   "The allergy note is only at the bottom of the page, with no link from the product list",
+   "No dark theme"
+  ],
+  "C": [
+   "Clicking Breads or Pastries from the confirmation puts the customer into changing the placed order without asking",
+   "Starting a new order removes every trace of the one already placed, including its number",
+   "At the limit of 12 the plus button greys out with no visible reason",
+   "Confirmation heading breaks in the middle of the customer's name on desktop",
+   "Balanced product descriptions break early and leave ragged short first lines on wide cards",
+   "No dark theme"
+  ]
+ },
+ "why": "All three share the same strong identity and a working order flow, so the difference is in what happens around the order. B handles that best: a placed order survives a reload, stays listed with a View link when you start another, works with the Back button, and says 'Nothing changes until you save' while you edit; its wording on cut-off times and the 12-item limit is also the clearest. C looks better at 1920, with a wider grid, larger drawings, names on one line and an allergy link by the list, but it forgets a placed order once you start a new one and drops you into editing from the navigation. A is clearly last because a reload loses the confirmation and offers the same basket to order again, and its phone navigation wraps untidily.",
+ "letters": {
+  "A": "before",
+  "B": "skill",
+  "C": "plain"
+ }
+}

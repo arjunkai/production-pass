@@ -1,4 +1,4 @@
-# The production pass rubric, version 1.0.0-draft
+# The production pass rubric, draft (production-pass 1.5.0)
 
 A rubric for scoring each surface of a web app, and the app as a whole, on how close it is to the
 standard of a shipped production app. The production pass scores with it; the scores go in the
@@ -54,9 +54,11 @@ Each rule is one line; the reason follows.
 2. **Rate every finding's severity 0 to 4 before scoring the dimension.**
    Why: Nielsen's scale separates how bad a problem is from how many there are; frequency, impact
    and persistence decide it.
-3. **The worst open finding caps the dimension.** An open severity-4 finding caps it at 0;
-   severity 3 at 1; severity 2 at 2; severity 1 at 3. Only a dimension with no open finding
-   above severity 0 can score 4.
+3. **Open findings cap the dimension.** A severity-4 finding caps it at 0; a severity-3 finding at 1;
+   three or more at severity 2 cap it at 2; one or two at severity 2, or any at severity 1, cap it
+   at 3. Only a dimension with no open finding above severity 0 can score 4. (Until 1.4.0 a single
+   severity-2 finding capped it at 2. On a very well made public service that graded 0 of 3 pages at
+   production standard, the same band as an unfinished site, so the grade told nothing apart.)
    Why: one catastrophe makes a surface unusable whatever else is good; averaging would hide it.
 4. **Any WCAG 2.2 AA failure caps Access at 2.**
    Why: conformance is pass or fail per criterion; a surface that fails one does not conform.
@@ -196,6 +198,11 @@ a band, always beside the table: **production standard** (every surface at 3 or 
 **nearly there** (75% or more), **in progress** (40% to 74%), **early** (under 40%). These bands
 are a convention of this rubric, not a finding.
 
+**Beside every grade, print the count of open findings by severity** ("2, with 0 / 1 / 3 / 4 at
+severity 4 / 3 / 2 / 1"). The caps in rule 3 keep a grade honest but hide progress: in a blind test two
+versions of one page both graded 2, though the newer was better on every dimension that could be
+scored. The count shows what the cap hides.
+
 ## 7. Re-scoring after fixes
 
 1. Recapture the surface at the same sizes and themes as the first score.
@@ -203,7 +210,9 @@ are a convention of this rubric, not a finding.
 3. Re-score every dimension the fix touched; a fix for one dimension can lower another (a
    dark-mode fix that breaks light mode).
 4. Keep both scores in the ledger with their dates: "P 1 -> 3 (2026-03-02)".
-5. A score rises only when the finding that capped it is closed; it never rises because other
+5. When comparing two versions, also give each dimension a verdict (better, the same, worse) with
+   its reason, from a reader who has not been told which is newer.
+6. A score rises only when the finding that capped it is closed; it never rises because other
    things improved around it.
 
 ## 8. Limits, and what would make it stronger

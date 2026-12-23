@@ -1,0 +1,237 @@
+[
+ {
+  "name": "created",
+  "skill": false,
+  "effort": "high",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "cost_usd": 3.07,
+  "minutes": 11.0,
+  "turns": 62,
+  "ended": "success",
+  "denied": 7
+ },
+ {
+  "name": "docs-judge1",
+  "skill": false,
+  "effort": "high",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "cost_usd": 1.83,
+  "minutes": 3.3,
+  "turns": 61,
+  "ended": "success",
+  "denied": 4
+ },
+ {
+  "name": "docs-judge2",
+  "skill": false,
+  "effort": "high",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "cost_usd": 1.51,
+  "minutes": 2.7,
+  "turns": 52,
+  "ended": "success",
+  "denied": 1
+ },
+ {
+  "name": "docs-plain",
+  "skill": false,
+  "effort": "high",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "cost_usd": 2.39,
+  "minutes": 4.9,
+  "turns": 56,
+  "ended": "success",
+  "denied": 3
+ },
+ {
+  "name": "docs-skill",
+  "skill": true,
+  "effort": "high",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "cost_usd": 3.3,
+  "minutes": 7.1,
+  "turns": 72,
+  "ended": "success",
+  "denied": 3
+ },
+ {
+  "name": "energy-judge1",
+  "skill": false,
+  "effort": "high",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "cost_usd": 1.32,
+  "minutes": 2.2,
+  "turns": 47,
+  "ended": "success",
+  "denied": 1
+ },
+ {
+  "name": "energy-judge2",
+  "skill": false,
+  "effort": "high",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "cost_usd": 2.49,
+  "minutes": 2.5,
+  "turns": 41,
+  "ended": "success",
+  "denied": 2
+ },
+ {
+  "name": "energy-plain",
+  "skill": false,
+  "effort": "high",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "cost_usd": 1.91,
+  "minutes": 4.2,
+  "turns": 52,
+  "ended": "success",
+  "denied": 4
+ },
+ {
+  "name": "energy-skill",
+  "skill": true,
+  "effort": "high",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "cost_usd": 2.97,
+  "minutes": 5.9,
+  "turns": 67,
+  "ended": "success",
+  "denied": 4
+ },
+ {
+  "name": "find-new",
+  "skill": true,
+  "effort": "high",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "cost_usd": 3.17,
+  "minutes": 5.5,
+  "turns": 76,
+  "ended": "success",
+  "denied": 3
+ },
+ {
+  "name": "find-old",
+  "skill": true,
+  "effort": "high",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "cost_usd": 3.2,
+  "minutes": 6.0,
+  "turns": 71,
+  "ended": "success",
+  "denied": 7
+ },
+ {
+  "name": "find-plain",
+  "skill": false,
+  "effort": "high",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "cost_usd": 1.53,
+  "minutes": 3.1,
+  "turns": 33,
+  "ended": "success",
+  "denied": 2
+ },
+ {
+  "name": "library-judge1",
+  "skill": false,
+  "effort": "high",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "cost_usd": 2.16,
+  "minutes": 2.5,
+  "turns": 59,
+  "ended": "success",
+  "denied": 2
+ },
+ {
+  "name": "library-judge2",
+  "skill": false,
+  "effort": "high",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "cost_usd": 2.7,
+  "minutes": 2.4,
+  "turns": 39,
+  "ended": "success",
+  "denied": 2
+ },
+ {
+  "name": "library-plain",
+  "skill": false,
+  "effort": "high",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "cost_usd": 2.48,
+  "minutes": 6.5,
+  "turns": 59,
+  "ended": "success",
+  "denied": 4
+ },
+ {
+  "name": "library-skill",
+  "skill": true,
+  "effort": "high",
+  "models": [
+   "claude-opus-5-6",
+   "claude-sonnet-5-6"
+  ],
+  "cost_usd": 4.88,
+  "minutes": 12.0,
+  "turns": 100,
+  "ended": "success",
+  "denied": 6
+ },
+ {
+  "name": "plant",
+  "skill": false,
+  "effort": "high",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "cost_usd": 1.87,
+  "minutes": 6.2,
+  "turns": 41,
+  "ended": "success",
+  "denied": 4
+ },
+ {
+  "name": "score",
+  "skill": false,
+  "effort": "high",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "cost_usd": 0.51,
+  "minutes": 0.8,
+  "turns": 14,
+  "ended": "success",
+  "denied": 2
+ }
+]
