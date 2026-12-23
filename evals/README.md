@@ -229,8 +229,8 @@ fewer marks on it; its reading log is 10% wider, and the year's summary comes up
 - **Tests before these two rounds** informed the skill but are not counted: some of their agents had been passed
   the owner's remarks.
 
-**Versions 1.8.0 and 1.10.0 have not been tested this way.** 1.10.0 is 1.9.0 with a check for maps and 3D scenes added, so round 5 speaks against it too. `delta.mjs` says when a pass left the first screen
-fuller; that agreed with the owner's first choice on some pages and not on others (the inbox, the reading log), so it asks and does not decide.
+**Version 2.0.0 has not been tested this way.** It follows from rounds 4 and 5: it designs first with no rules, as the plain request did, and checks afterwards, changing the look only where something is broken. The next
+round should ask two things: does the owner like its pages at least as much as the plain request's, and does it leave fewer faults in them?
 
 ## Rules for later rounds
 

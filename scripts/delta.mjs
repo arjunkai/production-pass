@@ -82,7 +82,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
     const d = await delta(browser, before, after, ...(i > 0 ? [process.argv[i + 1].split(",").map((s) => s.split("x").map(Number))] : []));
     console.log(d.worse.length ? `New in the second version, ${d.worse.length}:\n${d.worse.map((x) => `  - ${x}`).join("\n")}` : "Nothing new to put back.");
     const say = (n, [x, y, p]) => `${n} ${x} to ${y}px (${p > 0 ? "+" : ""}${p}%)`;
-    console.log(`Frame at ${d.frame.size}: ${say("content width", d.frame.width)}, ${say("page height", d.frame.height)}.${d.still ? " It hardly moved, which is right unless section 0 named a change to it." : ""}`);
+    console.log(`Frame at ${d.frame.size}: ${say("content width", d.frame.width)}, ${say("page height", d.frame.height)}.${d.still ? " It hardly moved, as it should after a check." : ""}`);
     console.log(`First screen: ${d.calm.words[0]} to ${d.calm.words[1]} words${d.calm.row[0] ? `, rows ${d.calm.row[0]} to ${d.calm.row[1]}px` : ""}.`);
     const rec = findRecord(resolve(process.argv[2])) || findRecord(resolve("x")); console.log(rec ? sayRecord(rec) : "record: none found. scan.mjs writes one; without it nobody can tell what was skipped.");
   } finally { await browser.close(); }

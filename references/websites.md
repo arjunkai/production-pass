@@ -48,7 +48,7 @@ from apps, so this file says what changes. It rests on one full test (a course a
   visibly cut, with its number.
 - **Advice for before a purchase comes before the shopping list.**
 - **Text written to one person is cut**, such as notes about the author's own account.
-- **Videos and other recommendations** are compared with others before they are kept (SKILL.md, section 12).
+- **Videos and other recommendations** are compared with others before they are kept (method.md, section 12).
 - **Teaching text shows its sources,** one to four with each lesson or section (lessons.md, 82).
 - **Read every date against today.** A schedule shows the next event. "Coming soon" is still true.
 - **Follow every outside link to where it ends.** If the domain changed, read the title: is it still who the page

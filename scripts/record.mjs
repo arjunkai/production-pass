@@ -25,10 +25,16 @@ const STEPS = [
   ["Four people", "where each one stopped"],
   ["Fresh reader", "what they found, and what was done about it"],
 ];
+const CHECKS = [
+  ["Design", "what you changed by your own judgement, before opening a rule or a scan; and the copy you kept of the page as it was after that"],
+  ["Figures and facts", "each one worked out again; each fact opened at its source; anything the page promises that is not true"],
+  ["In use", "the main job from start to finish, and what you did to break it: wrong values, reload, Back, two windows, twice, a phone"],
+  ["Fresh reader", "what they found with a browser, and what was done about it"],
+];
 const TRIES = ["What it needs, and that broken or missing", "Pressed twice, and in two windows", "Back in the middle, and undone", "Changed or ended under you, and changed your mind"];
 const PARTS = ["First", "Features", "Choices", "Jobs", "Steps", "Sections", "Actions"];
-// One page needs three short tables. The others are for a whole app (scan.mjs --app): a record too long for the job gets left empty.
-const PAGE = ["First", "Choices", "Steps"], WHOLE = "For a whole app.", SCENE = "It has a scene.";
+// One page needs two short tables. The others are for a whole app (scan.mjs --app): a record too long for the job gets left empty.
+const PAGE = ["Choices", "Steps"], WHOLE = "For a whole app.", SCENE = "It has a scene.";
 const BEFORE = /^(First|Features|Choices):/; // what is read after the fixes changes nothing
 const cell = (s) => String(s).replace(/\s+/g, " ").replace(/\|/g, "/").trim().slice(0, 48);
 const table = (head, rows) => [`| ${head.join(" | ")} |`, `|${"---|".repeat(head.length)}`, ...rows.map((r) => `| ${head.map((_, i) => r[i] ?? "").join(" | ")} |`)].join("\n");
@@ -41,13 +47,13 @@ ${only(`\n${WHOLE}\n`)}
 Fill each box with what the step produced, in a few words. "not run: why" is an answer; "done" and "ok" are not. Keep the tables as they
 are and add notes below them: scan.mjs and delta.mjs read them, and say what is still empty.
 
-## First
+${only(`## First
 
-Before any fix. The next scan of this page waits for this table and ${app ? "the two after it" : "the next one"}.
+Before any fix. The next scan of this page waits for this table and the two after it.
 
 ${table(["Look", "What you saw"], FIRST.map(([a, b]) => [`${a} (${b})`]))}
 
-${only(`## Features
+## Features
 
 The whole app's, in order of what matters most to the person using it, not of what stands out now. The first rows are what stands out on this
 page: put them where they belong, and add what is used often and sits in a menu, in Settings or on another page. Ask the owner to correct the order.
@@ -69,7 +75,7 @@ ${once || table(["The job, in the user's words", "Where it looked first, and whe
 
 `)}## Steps
 
-${table(["Step", "What it produced"], STEPS.map(([a, b]) => [`${a} (${b})`]))}
+${table(["Step", "What it produced"], (app ? STEPS : CHECKS).map(([a, b]) => [`${a} (${b})`]))}
 
 ${only(`## Sections
 
@@ -122,7 +128,8 @@ export function sceneRecord(file, { kinds, columns, shown = {} }) {
 
 // What has to be there before anything is changed: read afterwards, it changes nothing.
 export function waitsFor(file) {
-  const r = checkRecord(readFileSync(file, "utf8")), open = [...(r.gone || []).map((g) => `${g}: taken out`), ...r.empty].filter((e) => BEFORE.test(e));
+  const text = readFileSync(file, "utf8"); if (!new RegExp(`^${WHOLE}`, "m").test(text)) return ""; // a page on its own waits for nothing
+  const r = checkRecord(text), open = [...(r.gone || []).map((g) => `${g}: taken out`), ...r.empty].filter((e) => BEFORE.test(e));
   return open.length ? `This scan waits. Fill these in ${file} first, a few words each:\n${open.map((e) => `  - ${e}`).join("\n")}\nA comparison made after the fixes changes nothing. "not run: why" is an answer. (--anyway "the reason" scans without them, and the reason goes in the record and the report.)` : "";
 }
 

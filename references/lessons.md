@@ -32,7 +32,7 @@ reference covers the rule in depth, it is named.
 ## The checks
 
 **Which lessons apply.** The ones about maps, 3D scenes and drawings (28, 30, 37, 38, 40, 42, 46 to 48, 50, 51, 54, 55)
-are in scenes.md. On a website start with 56, 57 and 70 to 95. The rest apply to any interface. Do SKILL.md section 12
+are in scenes.md. On a website start with 56, 57 and 70 to 95. The rest apply to any interface. Do method.md, section 12
 first: reading a list of old faults first makes you look for those.
 
 1. **Controls of different kinds get their own rows, next to what they are about.**
@@ -456,7 +456,7 @@ first: reading a list of old faults first makes you look for those.
     Case: a course's main videos had been chosen from their descriptions. Four of 13 came from channels with 2,000 to
     30,000 subscribers, on topics where makers with over a million had better ones. The most viewed of all was
     from 2017 and taught a different method.
-    Fix: views, likes and the maker's standing make a shortlist; the full transcript decides (SKILL.md, section 12).
+    Fix: views, likes and the maker's standing make a shortlist; the full transcript decides (method.md, section 12).
 
 82. **Teaching text shows where it comes from.**
     Case: 13 lessons written by an AI linked almost no source. The owner asked "is it just making this up?" Of 95 claims, 61

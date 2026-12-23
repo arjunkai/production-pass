@@ -9,7 +9,7 @@
     {
       "name": "production-pass",
       "source": "./",
-      "description": "Production-standard interface passes for web apps, page by page, in every theme and window size."
+      "description": "Finishes a web app or website, then checks that it holds up."
     }
   ]
 }

@@ -9,7 +9,7 @@
 //
 // `--press` presses every kind of button and types odd values into every field: test data only.
 // `--save` also saves each form, on the `--also` pages too, reads back what was kept and does it in two windows: test data only, never a live site. `--site` also asks for what a public
-// website needs (a share image, a home-screen icon). It starts pass-record.md, three short
+// website needs (a share image, a home-screen icon). It starts pass-record.md, two short
 // tables (`--app`, for a pass over a whole app, adds its features, jobs, sections and actions), and ends by saying which are still empty; `--no-record` starts none, for a job that is not a pass. `--beside` pictures another page's first screen next to yours.
 import { createRequire } from "node:module";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -180,4 +180,4 @@ if (all.stands.top.length) console.log(`stands out most: ${all.stands.top.map((s
 if (all.beside) console.log(`beside: ${all.beside}`);
 const about = { url: process.argv[2], sections: all.sections.map((s) => s.section), actions: all.actions, stands: all.stands.top, app: process.argv.includes("--app") }, record = process.argv.includes("--no-record") ? findRecord(out, about.url) : startRecord(out, about);
 if (record) console.log(sayRecord(record));
-if (record && !begun) console.log(`Now, before any fix: fill ${about.app ? '"First", "Features"' : '"First"'} and "Choices" in that file (--beside <address> pictures a page next to this one, and does not have to wait). The next scan of this page waits for them.`);
+if (record && !begun && about.app) console.log(`Now, before any fix: fill "First", "Features" and "Choices" in that file (--beside <address> pictures a page next to this one, and does not have to wait). The next scan of this page waits for them.`);

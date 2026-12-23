@@ -1,7 +1,7 @@
 {
   "name": "production-pass",
-  "version": "1.10.0",
-  "description": "Makes a working web app or website look and feel finished, page by page, without redesigning it: finds what is off, proposes each fix with the pattern it follows, and makes the fixes you approve.",
+  "version": "2.0.0",
+  "description": "Finishes a working web app or website, then checks that it holds up: designs freely first, then finds and fixes only what is broken.",
   "author": {
     "name": "Arjun Bansal",
     "url": "https://github.com/arjunkai"

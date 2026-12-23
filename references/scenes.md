@@ -1,7 +1,7 @@
 # Maps, 3D views and drawings with parts to press
 
 Load this only when the page has one. These checks came from a real pass and keep their numbers from lessons.md.
-The two that matter most are in SKILL.md, section 9: say what can be pressed before anyone points at it, and draw
+The two that matter most are in method.md, section 9: say what can be pressed before anyone points at it, and draw
 highlights that follow the thing they mark.
 
 ## Finish the list: seven steps, in order

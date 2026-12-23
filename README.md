@@ -1,59 +1,34 @@
 # production-pass
 
-**Makes a working web app or website look and feel finished,** page by page, without redesigning it. An
-[Agent Skill](https://agentskills.io/) for Claude Code and other agents.
+**Finishes a working web app or website, then checks that it holds up.** An [Agent Skill](https://agentskills.io/) for Claude Code and other agents. It is about the
+interface, not servers or deployment.
+
+It works in two steps, and keeps them apart:
+
+1. **Design.** The agent makes the page look, read and work like a finished product by its own judgement, with none of this skill's rules in the way.
+2. **Check.** Then the skill's scripts and a real use of the page find what is broken, and only that is fixed:
+   - numbers that change without a word ("3,5" hours billed as 35), totals that do not add up, facts without a source;
+   - work lost on reload, on Back, or when two windows are open; a double press that does something twice;
+   - a page that promises what it does not do, such as a form that says "sent" and sends nothing;
+   - text too faint, parts no keyboard or phone can reach, things cut off at 200% zoom;
+   - for a map or a 3D scene, every kind of thing in every state, side by side.
 
 ![A recipe page before and after a pass. After: a star rating beside the author, cooking time and servings added to the facts, and the step number lined up with the column.](evals/pictures/recipe-before-after.png)
 
-*One page from the [blind tests](evals/README.md), made by version 1.6.0. The owner, not knowing which was which, liked it best of four. They did not always
-choose the skill's version: see [Does it help?](#does-it-help)*
+*One page from the [blind tests](evals/README.md), made by version 1.6.0, which the owner liked best of four without knowing which was which. In the two rounds after that they
+always preferred a plain request: see [Does it help?](#does-it-help)*
 
-It is a method, not a style, and it is about the interface, not servers or deployment. The agent runs your app in a browser and goes through every page to
-its end, in light and dark themes, at the window sizes people use. On each page it:
-
-- checks names, placement, behaviour, states and numbers against a baseline of standard app
-  conventions ("System setting", not "By the computer"; preferences in Settings; empty, error
-  and first-run states; 24 px targets; 4.5:1 text);
-- lists anything uneven, cramped, bare, misaligned or hollow, with the fix it proposes, and makes
-  the fixes you approve;
-- removes what makes an interface look AI-made or cheap (emoji icons, purple gradients, cards in
-  cards, badges everywhere) and picks free, well-made icons, type and components when something
-  must be added;
-- makes figures credible: the number behind every verdict, its range and count, the field's own
-  name for each measure, and how it is calculated;
-- names the production apps or design systems each control follows, and researches the ones it
-  can't;
-- rewrites interface text to be plain, short and consistent;
-- checks that things are where users look for them;
-- tries every interaction for real, including keyboard and the alternative to every drag, and
-  walks each page's main task as four kinds of user;
-- checks forms, odd text (long, right-to-left, emoji), forced colours and the console, and records
-  what each page does before a fix so nothing is lost after it;
-- checks claims and figures against the app's own methods and sources when it follows one;
-- measures text and control contrast in each theme, and alignment, cramped boxes, uneven rows and
-  blurry images at each window size, with bundled scripts;
-- checks a website's prices and facts against the sources it cites, and asks of every choice the page made
-  (a video, a link, an example, a default) what the best one would be for the person reading, and what it was
-  compared with;
-- compares the page before and after by measurement, so a pass that made something worse says so;
-- keeps a coverage ledger: every surface with its passes and scores, every feature with what
-  backs it and whether that matters for your app, what you said to keep, and what is left; and
-  ends each pass with a report from it.
-
-Before it changes anything it shows you what it found on each page and what it would change,
-with its recommendation for each; you approve all, some or none. Tell it to go ahead without
-asking and it fixes as it goes and reports after.
+You approve the changes before they are made, or tell it to go ahead. It ends with a short report: what changed, what was broken, what you have to decide, and what was not checked.
 
 ## Does it help?
 
-**The newest evidence is against the skill, for how a page looks.** In the last two blind tests the owner, picking without knowing which was which, put the same model asked
-plainly to do the job first on all six pages, over versions 1.6.0, 1.7.0 and 1.9.0. This version, 1.10.0, is 1.9.0 with a check for 3D scenes.
+**Version 2.0.0 has not been blind-tested.** It is built on what five blind rounds showed:
 
-- **Earlier it did better:** the owner put 1.6.0 above plain on two pages of three, and AI judges put it above plain in 11 of 12 judgements.
-- **It costs more:** 1.9.0 used 2.7 times the tokens of the plain request.
-- **What it does do:** its scripts find faults nobody sees in a picture, such as "3,5" hours billed as 35, or work lost when two windows are open.
-
-So use it to find and fix what is broken, and do not expect it to make a page look better than a plain request would.
+- **For how a page looks, earlier versions lost.** In the last two rounds the owner, picking without knowing which was which, put the same model asked plainly to do the job first on all
+  six pages, over 1.6.0, 1.7.0 and 1.9.0. So 2.0.0 designs with no rules, as that plain request did.
+- **For what is broken, the checks earned their place.** In round 4 only the page made with 1.7.0 read "3,5" hours as three and a half; the plain one billed 35. So 2.0.0 checks afterwards, and changes the look only
+  where something is broken.
+- **It costs more** than a plain request: earlier versions used 2 to 3 times the tokens.
 
 For only finding faults, earlier versions did no better than a plain request. The tests are small:
 [evals/](evals/README.md) has every page, verdict, prompt and limit.
@@ -62,12 +37,13 @@ For only finding faults, earlier versions did no better than a plain request. Th
 
 ```
 production-pass/
-├── SKILL.md                     the method
+├── SKILL.md                     the two steps, the jobs and the ground rules
 ├── references/
 │   ├── app-standards.md         the baseline: names, placement, behaviour, states, numbers
 │   ├── wording.md               the wording checklist, the newcomer test, phrases to cut
 │   ├── data-display.md          showing figures credibly: ranges, counts, significance
 │   ├── hardening.md             lossy actions, double submits, secrets, states nobody designed
+│   ├── method.md                the detailed method, for a whole app or a close look
 │   ├── ai-tells.md              what makes an interface look AI-made or cheap, with tests
 │   ├── assets.md                free icon sets, type, imagery and libraries, with licences
 │   ├── lessons.md               checks from a real pass, each with its case and fix
@@ -130,7 +106,8 @@ One command, with a word after it for the job:
 
 | Command | What you get |
 |---|---|
-| `/production-pass` | The full pass: every page, findings, then the fixes you approve |
+| `/production-pass` | Both steps: the design, then the check |
+| `/production-pass check` | Only the check, for a page whose look you like |
 | `/production-pass quick` | The five things most worth fixing, and a score |
 | `/production-pass look` | Spacing, alignment, anything cheap or crowded |
 | `/production-pass words` | Every string, now and proposed |

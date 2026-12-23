@@ -78,7 +78,7 @@ A level holds only if everything in it is true.
 
 ### Look (L)
 Draws on: heuristic 8 (aesthetic and minimalist design), heuristic 4 (consistency and
-standards); ISO user engagement. Checks: the look words in SKILL.md, ai-tells.md, lessons.md.
+standards); ISO user engagement. Checks: the look words in method.md, ai-tells.md, lessons.md.
 - **0** Broken layout: overlapping or clipped content, unreadable text, a panel drawn over
   another.
 - **1** Works but looks unfinished: mismatched sizes and spacing throughout, several AI tells
@@ -118,7 +118,7 @@ section 3 (inventory, tree test, walk-through).
 
 ### Interaction (I)
 Draws on: heuristic 1 (visibility of system status), heuristic 3 (user control and freedom),
-heuristic 7; ISO controllability. Checks: SKILL.md "Interactions", lessons.md.
+heuristic 7; ISO controllability. Checks: method.md, "Interactions", lessons.md.
 - **0** An interaction that loses work, traps the user, or does nothing.
 - **1** Glitches users notice in normal use: a drag that flip-flops, a menu that flickers, no
   feedback after an action.

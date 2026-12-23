@@ -6,8 +6,13 @@ Each ends with numbered findings, most serious first, and a line on what was not
 
 ## The full pass (no command word)
 
-All of SKILL.md, starting with section 0. Before starting, say in one line what will be covered (pages, sizes, themes). For more
-than about five pages, start with the ones people use most and list the rest.
+SKILL.md, both steps in order. Before starting, say in one line what will be covered (pages, sizes, themes). For more than about five pages, start with the ones people use most and
+list the rest. Do not open this folder's other files before step 1 is done.
+
+## check
+
+Step 2 of SKILL.md by itself, on a page whose look is already good or not in question: keep a copy, scan, use it, fix what is broken after approval, a fresh reader, delta.mjs against the copy. Findings that
+are only about the look are listed at the end, in one line each, and not made.
 
 ## quick
 
@@ -17,7 +22,7 @@ than about five pages, start with the ones people use most and list the rest.
 
 ## look
 
-SKILL.md sections 0, 1, 3 and 9 and ai-tells.md, with scan.mjs. Section by section, one written line each, every size, both
+method.md, sections 0, 1, 3 and 9 and ai-tells.md, with scan.mjs. Section by section, one written line each, every size, both
 themes. Look for crowding as hard as for gaps: what could go, or have more room? End with the three changes that would improve the look most, each modelled on a named page
 opened for this.
 
@@ -29,7 +34,7 @@ which is newer. Fixes are not proposed unless asked for.
 
 ## facts
 
-data-display.md, websites.md section 4 and SKILL.md section 12. List every price, date, size, quote, name and claim. Open its
+data-display.md, websites.md section 4 and method.md, section 12. List every price, date, size, quote, name and claim. Open its
 source in full. For each: matches, differs (both values), out of date, or source not reached. Check that
 every link works. Ask the owner for anything that could not be opened.
 
@@ -40,7 +45,7 @@ wording.md. Every string, including the ones that appear only in a state. Give e
 
 ## accessibility
 
-app-standards.md section 5 and 6, and SKILL.md section 11. Keyboard only, the contrast scan, axe-core (scan.mjs runs it if it is
+app-standards.md section 5 and 6, and method.md, section 11. Keyboard only, the contrast scan, axe-core (scan.mjs runs it if it is
 installed, and says "not run" if not; in forced colours leave out its colour rule: axe-scan.mjs, `forced`), names and roles, 200% zoom, 320 px wide, forced colours, reduced motion. Name the WCAG rule
 behind each failure. Add smooth-scan.mjs for focus rings and touch-scan.mjs for touch and 200% text. Say that this is not a conformance audit.
 
@@ -116,7 +121,7 @@ faults the owner found and the skill did not is the measure that matters most.
 
 1. Say why the pass missed it: no rule, a rule that was not followed, or something that cannot be measured. If the
    rule was there, another rule will not help: change where it sits or what must be written down.
-2. Ask what wider question would have found it and the faults like it (SKILL.md, section 12), before writing a narrow one.
+2. Ask what wider question would have found it and the faults like it (method.md, section 12), before writing a narrow one.
 3. Write the smallest general check that would have caught it, with this case as its example.
 4. If it can be measured, add it to a script, plant the fault in `tests/fixtures`, and check that the clean
    page still reports nothing.
