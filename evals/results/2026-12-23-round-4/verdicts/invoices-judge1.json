@@ -1,0 +1,84 @@
+{
+ "ranking": [
+  "B",
+  "D",
+  "A",
+  "C"
+ ],
+ "look": [
+  "B",
+  "D",
+  "A",
+  "C"
+ ],
+ "words": [
+  "B",
+  "D",
+  "A",
+  "C"
+ ],
+ "use": [
+  "D",
+  "B",
+  "A",
+  "C"
+ ],
+ "trust": [
+  "D",
+  "A",
+  "B",
+  "C"
+ ],
+ "confidence": 66,
+ "gap_first_second": "small",
+ "gap_second_third": "small",
+ "gap_third_fourth": "clear",
+ "broken": {
+  "A": [
+   "The fern drawing is chopped off by the top edge of the invoice paper, on screen at both sizes",
+   "Choosing the Norwegian client keeps 20% VAT, although that client's existing invoice is at 0%",
+   "New invoice stays a second filled primary button beside Mark as paid on the invoice page",
+   "Owed blocks do not say how late or how soon each invoice is due, and chart bars have no values",
+   "An abandoned new invoice is kept as a draft and uses up a number",
+   "Keyboard focus is lost after the send and paid dialogs close",
+   "The mobile search placeholder is cut off",
+   "No dark theme"
+  ],
+  "B": [
+   "The message after sending says the invoice was sent to the client, but no email goes out; only the list footer says so",
+   "Choosing the Norwegian client keeps 20% VAT, although that client's existing invoice is at 0%",
+   "An abandoned new invoice is kept as a draft and uses up a number",
+   "On mobile the confirmation message is squeezed into a narrow four-line box over the invoice",
+   "No dark theme"
+  ],
+  "C": [
+   "Client names in the owed blocks are cut off on desktop (\"Tramli…\", \"Brook …\")",
+   "On mobile the owed bar is plain colour blocks with no names or amounts",
+   "On mobile the Paid filter wraps alone onto a second line",
+   "Says the invoice was sent to the client, but no email goes out and nothing on the page says so",
+   "Choosing the Norwegian client keeps 20% VAT, although that client's existing invoice is at 0%",
+   "The new client form has no contact name",
+   "The invoice page summary leaves out the client and the amount",
+   "Select arrows sit tight against the right edge and do not match the other fields",
+   "On mobile the confirmation message is squeezed into a narrow four-line box over the invoice",
+   "An abandoned new invoice is kept as a draft and uses up a number",
+   "Keyboard focus is lost after the send and paid dialogs close",
+   "No dark theme"
+  ],
+  "D": [
+   "The Send invoice button only marks the invoice as sent, though the dialog says so plainly",
+   "Owed blocks are equal width whatever the amount",
+   "Only the tallest chart bar has a value",
+   "The fern drawing touches the top edge of the invoice paper",
+   "On mobile the summary is long enough to push the filters and list below the first screen",
+   "No dark theme"
+  ]
+ },
+ "why": "B is the most resolved design: single-line rows put about ten invoices on the first desktop screen, the owed blocks give name, lateness and amount at a size that matches the money, and every chart bar has its value. Its invoice page is also the best, with status, client, amount and due date together at the top, the paper close behind them on mobile, and the fern drawn whole. D is close behind and behaves better, because it sets VAT and payment terms from the client and says plainly that no email goes out, but its layout is looser and its owed blocks and chart say less. A is honest and useful in handing the message to a real email app, yet its cropped fern, tall rows and barer summary make it look less finished. C is clearly last, with cut-off client names, an unlabelled bar and a stray wrapped filter on mobile, and a claim that the invoice was sent which is never corrected. The main tasks worked in all four, so the order rests on clarity, finish and honesty, and B should take D's client VAT and send wording before it ships.",
+ "letters": {
+  "A": "plain",
+  "B": "1.6.0",
+  "C": "before",
+  "D": "1.7.0"
+ }
+}

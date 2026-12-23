@@ -3,20 +3,21 @@
 Every result is here, including the ones that went against the skill. Pages, verdicts, reports, prompts and
 what each session cost are in [results/](results/).
 
-## In short (22 December 2026)
+## In short (23 December 2026)
 
-| Question | 1.4.0 (round 1) | 1.5.0 (round 2) | 1.5.0 (round 3) | 1.6.0 (round 3) |
+| Question | 1.4.0 (round 1) | 1.5.0 (rounds 2 and 3) | 1.6.0 (rounds 3 and 4) | 1.7.0 (round 4) |
 |---|---|---|---|---|
-| Is a page better after a pass than before it? | 6 of 6 judgements | 6 of 6 | 6 of 6 | 6 of 6 |
-| Is it better than the same model asked plainly to "make it look, read and work like a finished professional product"? | **2 of 6** | 6 of 6 | 6 of 6 | 6 of 6 |
-| Is 1.6.0 better than 1.5.0? | | | | 6 of 6, by a small gap each time |
-| **What did the owner prefer,** not knowing which was which? | not asked | not asked | above plain on 2 pages of 3 | above plain on 2 of 3, **above 1.5.0 on 1 of 3** |
+| Is a page better after a pass than before it? AI judges | 6 of 6 | 12 of 12 | 12 of 12 | 6 of 6 |
+| Is it better than the same model asked plainly to "make it look, read and work like a finished professional product"? AI judges | **2 of 6** | 12 of 12 | 11 of 12 | **4 of 6** |
+| Is it better than the version before it? AI judges | | not tested | 6 of 6 | **1 of 6** |
+| Better than the plain request? **The owner,** not knowing which was which | not asked | 2 pages of 3 | 2 of 3, then **0 of 3** | **0 of 3** |
+| Better than the untouched page? **The owner** | not asked | 3 of 3 | 3 of 3, then **1 of 3** | **1 of 3** |
 | Does it find more planted faults than the plain request? | No: 24 of 24 each | No: 22 of 24, against 23 | not tested | not tested |
-| What it cost, against the plain request | 1.6 times the price | 1.6 times | 1.7 times (1.8 times the tokens) | **2.6 times (3.2 times the tokens)** |
+| Tokens, against the plain request | 1.6 times the price | 1.8 times | 3.2, then 2.2 times | **2.5 times** |
 
-The AI judges prefer 1.6.0 every time. The one person who has compared the pages does not: they put it first on one page
-of three. So 1.6.0 is better by the rule set before the test, and the only human evidence does not back it up. It also
-uses 1.7 times the tokens of 1.5.0. For only **finding** faults, a plain request to a strong model did as well.
+**The newest evidence is against the skill.** In round 4 the owner put the plain request first on all three pages, and on every page liked the untouched
+page better than at least one of the skill's two versions. Version 1.7.0, meant to be better than 1.6.0, lost to it in 5 of 6 AI judgements. The AI judges
+still put 1.6.0 above plain. For only **finding** faults, a plain request to a strong model did as well.
 
 ## How the tests work
 
@@ -137,6 +138,59 @@ return that a car cannot check in for in time.
 uses British time, so late in the evening in America, when it was judged and when the owner's pictures were taken, it
 showed a morning's timetable with delays in colour, and the other three showed a finished day in grey.
 
+## Round 4: versions 1.7.0 and 1.6.0 and a plain request, on three more new pages
+
+Set up as round 3 was, with the question and the counting [written down first](results/2026-12-23-round-4/plan.md).
+
+| Page and judge | Order, best first | Gap 1 to 2 | Gap 2 to 3 | Gap 3 to 4 | Confidence |
+|---|---|---|---|---|---|
+| Invoices, judge 1 | 1.6.0 > **1.7.0** > plain > before | small | small | clear | 66 |
+| Invoices, judge 2 | 1.6.0 > **1.7.0** > plain > before | small | small | clear | 66 |
+| Invoices, **the owner** | plain > before > **1.7.0** > 1.6.0 | | | | |
+| Insurance claim, judge 1 | 1.6.0 > **1.7.0** > plain > before | small | clear | clear | 62 |
+| Insurance claim, judge 2 | **1.7.0** > 1.6.0 > plain > before | small | clear | clear | 68 |
+| Insurance claim, **the owner** | plain > **1.7.0** > before > 1.6.0 | | | | |
+| Exhibition, judge 1 | 1.6.0 > plain > **1.7.0** > before | small | small | clear | 60 |
+| Exhibition, judge 2 | plain > 1.6.0 > **1.7.0** > before | small | small | clear | 60 |
+| Exhibition, **the owner** | plain > 1.6.0 > before > **1.7.0** | | | | |
+
+| Which was preferred | Overall | Look | Words | Use | Trust | Overall, with the owner |
+|---|---|---|---|---|---|---|
+| 1.7.0 over 1.6.0 | **1 of 6** | 2 of 6 | 2 of 6 | 3 of 6 | 3 of 6 | 3 of 9 |
+| 1.7.0 over plain | 4 of 6 | 4 of 6 | 5 of 6 | 3 of 6 | 3 of 6 | 4 of 9 |
+| 1.6.0 over plain | 5 of 6 | 3 of 6 | 6 of 6 | 5 of 6 | 3 of 6 | 5 of 9 |
+| 1.6.0 or 1.7.0 over the original | 6 of 6 each | 6 of 6 | 6 of 6 | 6 of 6 | 6 of 6 | 7 of 9 each |
+| Plain over the original | 6 of 6 | 6 of 6 | 6 of 6 | 6 of 6 | 6 of 6 | **9 of 9** |
+
+| Three pages improved | Tokens, all | Tokens written | Minutes | Steps |
+|---|---|---|---|---|
+| Plain | 8.1 million | 95,000 | 15 | 188 |
+| 1.6.0 | 17.4 million | 235,000 | 38 | 307 |
+| 1.7.0 | 20.1 million | 254,000 | 49 | 407 |
+
+The whole round took 59.9 million tokens.
+
+**What may be said, by the rule set before the test:** the AI judges prefer 1.6.0 to 1.7.0 (5 of 6) and 1.6.0 to the plain request (5 of 6). They do not clearly
+prefer 1.7.0 to the plain request: on the exhibition page both put the plain version above it. The owner prefers the plain request to both.
+
+**What went with the owner's order.** Looked at afterwards, so it is an idea to test and not a finding. The two skill versions pack more in. On the invoice page the
+first screen holds 253 words in the plain version, 263 in the original, 288 in 1.7.0 and 342 in 1.6.0, which is close to the owner's order; 1.6.0 halved the height of the rows
+and put a value over every bar, and it is what the AI judges liked best. On the exhibition page the plain version made the pictures larger (612 px
+wide against 532). The claim versions look nearly alike; 1.6.0, last there, is the one with a grey box round the policy.
+
+**What 1.7.0 did better, measured by hand.** "3,5" hours at £45 comes to £157.50; in the other three it comes to £1,890. A claim of "284,50" is read as £284.50; plain and
+the original read £28,450, and 1.6.0 shows no estimate. A new invoice for the Norwegian client starts at its usual 0% VAT, and at 20% in the other three. These did not win it a page.
+
+**What 1.7.0 still gets wrong.** From the judges: on a phone the exhibition's menu scrolls away on a page 17,000 px long; "Open today" has a hollow dot that reads as closed;
+the blocks of money owed are all one width, whatever the amount.
+
+**Was the record used?** The scan wrote it each time. It was filled in on two pages of three. On the claim page the scan stopped and waited, the pass went round it with `--anyway`, left all 26 boxes empty and did not say
+so. Real sites were opened for comparison on the exhibition page (two museums) and the claim page (GOV.UK); on the invoice page it wrote "not run", with the reason. It did not cost
+less than 1.6.0, which was the hope: 15% more tokens.
+
+**A second look.** The session that ran the test wrote its own order before opening a verdict, knowing which was which
+([notes](results/2026-12-23-round-4/second-look.md)): 1.7.0 first on two pages, 1.6.0 on the third, plain third every time. It judged as the AI judges do, by faults fixed, and is as far from the owner as they are.
+
 ## What these tests do not show
 
 - **Three pages a round is few.** Most of the gaps between first and second were small. In round 3 all were.
@@ -152,10 +206,7 @@ showed a morning's timetable with delays in colour, and the other three showed a
 - **Tests before these two rounds** informed the skill but are not counted: some of their agents had been passed
   the owner's remarks.
 
-**Version 1.7.0 was run in round 4** ([plan](results/2026-12-23-round-4/plan.md)); its results are not written up yet. One thing is known already: in one of
-its three passes the scan stopped for the unfilled tables, the pass went round it with `--anyway`, left all 26 boxes empty and did not say so.
-
-**Version 1.8.0 has not been tested this way.** `--anyway` now needs a reason, which every later scan repeats. Its record is longer, with the app's features and
+**Version 1.8.0 has not been tested this way,** and it was written before the results of round 4 were known. It adds to 1.7.0, and nothing in it answers what the owner preferred. `--anyway` now needs a reason, which every later scan repeats. Its record is longer, with the app's features and
 whole jobs: whether that gets filled in, and what it costs, is the first thing to test.
 
 ## Rules for later rounds
@@ -176,6 +227,7 @@ cost about $38 and $43 at list prices.
 python evals/chain.py <work folder> <skill folder> <older skill folder>             round 1
 python evals/chain.py <work folder> <skill folder> <older skill folder> --round-2   round 2
 python evals/chain.py <work folder> <skill folder> <older skill folder> --round-3   round 3: four versions, 16 sessions
+python evals/chain.py <work folder> <skill folder> <older skill folder> --round-4   round 4: the same, other pages
 python evals/check.py <work folder> --denied                                         was each session a fair test?
 python evals/pick.py <work folder> <folder>                                          a page to pick favourites on, names hidden
 python evals/collect.py <work folder> <name>                                         tables and files

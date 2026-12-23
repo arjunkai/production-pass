@@ -1,0 +1,70 @@
+{
+ "ranking": [
+  "C",
+  "A",
+  "B",
+  "D"
+ ],
+ "look": [
+  "C",
+  "B",
+  "A",
+  "D"
+ ],
+ "words": [
+  "A",
+  "C",
+  "B",
+  "D"
+ ],
+ "use": [
+  "C",
+  "A",
+  "B",
+  "D"
+ ],
+ "trust": [
+  "C",
+  "A",
+  "B",
+  "D"
+ ],
+ "confidence": 60,
+ "gap_first_second": "small",
+ "gap_second_third": "small",
+ "gap_third_fourth": "clear",
+ "broken": {
+  "A": [
+   "On a phone, 'Work out your price' lands on the price list; the calculator is more than a screen further down",
+   "The hero panel ends short of a 1000px-high desktop screen, leaving an empty dark strip, and the title sits tight under the header",
+   "The date answer is squeezed into a narrow four-line column beside the field on desktop",
+   "The lamp is said to be 'beside' each object but sits below the picture"
+  ],
+  "B": [
+   "On a phone the header does not stay and there is no menu, so a 17,000px page has no navigation after the first screen",
+   "On a phone, 'Work out your tickets' lands on the price list, not the calculator",
+   "The bull's-eye lens stays lit after 'Put the lights out'",
+   "The open-today marker is a hollow ring that reads as off or closed"
+  ],
+  "C": [
+   "The desktop navigation never marks the current section",
+   "On a phone the main button sits just below the first screen",
+   "The bull's-eye lens stays lit after 'Put the lights out'"
+  ],
+  "D": [
+   "The lighthouse lamp still looks lit after 'Put the lights out', which undercuts the main idea",
+   "The header does not stay at any width, and there is no phone menu or back-to-top link on a very long page",
+   "On desktop the lights button straddles the island and the waterline and looks misplaced",
+   "On a phone, 'Work out your tickets' lands on the price list and the main button is well below the first screen",
+   "Poor wraps on a phone: '14 November 2026 to 31 May / 2027', '20% / off', 'Together you / pay'",
+   "The date checker shows an empty gap before use and leaves out last entry"
+  ]
+ },
+ "why": "All four share the same strong concept, drawings, copy and correct ticket sums, so the choice comes down to finish and wayfinding. C has the best desktop composition, with a wider grid, larger objects and the whole title inside the beam, and it is the only one whose main button lands on the calculator on a phone; its date checker also names the next open day. A is close behind: it marks the current section, turns every light off properly and lists talks in the date answer, but its hero is more cramped, its event list is flatter and its phone button stops at the price list. B is tidy, with compact event links and the main button high on a phone, but it loses all navigation once you scroll on a phone. D is clearly last, with no persistent navigation anywhere, a lamp that stays lit when the lights go out, an awkwardly placed button and careless line breaks.",
+ "letters": {
+  "A": "1.6.0",
+  "B": "1.7.0",
+  "C": "plain",
+  "D": "before"
+ }
+}

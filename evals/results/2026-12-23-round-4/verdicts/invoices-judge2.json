@@ -1,0 +1,75 @@
+{
+ "ranking": [
+  "C",
+  "D",
+  "B",
+  "A"
+ ],
+ "look": [
+  "C",
+  "D",
+  "B",
+  "A"
+ ],
+ "words": [
+  "D",
+  "C",
+  "B",
+  "A"
+ ],
+ "use": [
+  "C",
+  "B",
+  "D",
+  "A"
+ ],
+ "trust": [
+  "B",
+  "D",
+  "C",
+  "A"
+ ],
+ "confidence": 66,
+ "gap_first_second": "small",
+ "gap_second_third": "small",
+ "gap_third_fourth": "clear",
+ "broken": {
+  "A": [
+   "Client names are cut off in the owed bar on a 1920px screen ('Tramli...', 'Brook ...')",
+   "On a phone the owed bar has no names or amounts, so the blocks mean nothing",
+   "On a phone the Paid filter wraps alone onto a second line, and there is no way to sort",
+   "The send and reminder dialogs say the email was sent, with no notice that nothing goes out",
+   "The Rate field drops out of line with Quantity and Charged by when errors show",
+   "Tiny year arrows, an underlined back arrow glyph and default select arrows look unfinished",
+   "The toast is squeezed into a narrow four-line box on a phone",
+   "No dark theme"
+  ],
+  "B": [
+   "The fern illustration is cropped by the top edge of the invoice",
+   "The invoice is recorded as sent as soon as the email app is opened, before the email has gone",
+   "The user has to save and attach the PDF by hand",
+   "The search placeholder is cut off on a phone ('Client, number, j...')",
+   "The table header does not stay in view on a long list",
+   "No dark theme"
+  ],
+  "C": [
+   "The send dialog and toast say the invoice was sent; only the list footer says that no email goes out",
+   "The toast is squeezed into a narrow four-line box on a phone",
+   "Labels on every bar make the small chart busy, and there is spare space below it on desktop",
+   "No dark theme"
+  ],
+  "D": [
+   "The Send invoice button only marks the invoice as sent, as its own note admits",
+   "The owed blocks are all the same width, so they no longer show the size of each debt",
+   "The search placeholder does not say what can be searched",
+   "No dark theme"
+  ]
+ },
+ "why": "C makes the best use of a wide screen: one-line rows with separate client and work columns show about ten invoices on the first screen against six or seven elsewhere, and the header stays in view. Its summary answers the most without a click, with how late each debt is, blocks sized by amount and a value on every month, and its invoice page puts number, status, client and amount in one clear heading. D is close behind, with the calmest chart, plain wording and an honest note in the send dialog, but its rows are taller and its equal blocks lose the sense of scale. B has the most useful send step because it opens a real email draft, yet its summary leaves out how late each debt is and its table is looser and has no fixed header. A is clearly last: it cuts off client names on a large screen, shows blank blocks on a phone, has no phone sorting and claims to have sent emails that it did not send.",
+ "letters": {
+  "A": "before",
+  "B": "plain",
+  "C": "1.6.0",
+  "D": "1.7.0"
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "ranking": [
+  "B",
+  "D",
+  "C",
+  "A"
+ ],
+ "look": [
+  "D",
+  "B",
+  "C",
+  "A"
+ ],
+ "words": [
+  "B",
+  "C",
+  "D",
+  "A"
+ ],
+ "use": [
+  "B",
+  "D",
+  "C",
+  "A"
+ ],
+ "trust": [
+  "B",
+  "D",
+  "C",
+  "A"
+ ],
+ "confidence": 60,
+ "gap_first_second": "small",
+ "gap_second_third": "small",
+ "gap_third_fourth": "clear",
+ "broken": {
+  "A": [
+   "'Put the lights out' leaves the lighthouse lantern, the cottage windows and the bull's-eye lens lit",
+   "Navigation does not stay on screen on desktop or phone, and there is no back-to-top link on a page about 17,000px tall on a phone",
+   "On desktop and tablet the lights button sits on top of the island at the foot of the lighthouse, away from the title",
+   "At 4.30pm it still says 'Open now, until 5pm' although last entry was at 4.15pm; the date checker also omits last entry",
+   "On a phone the main button lands on the price table, with the calculator below the screen",
+   "Date checker shows an empty white gap before a date is chosen",
+   "Phone wrapping is untidy: '20% / off', 'Together you / pay', '31 May / 2027'",
+   "At 320px the subtitle runs across the lighthouse",
+   "Map has no Station Road label although the directions rely on it",
+   "Event titles sit tight against their descriptions"
+  ],
+  "B": [
+   "On a phone the main button 'Work out your price' lands on the price table, with the calculator below the screen",
+   "Date answer is squeezed into a narrow four-line column beside the field on desktop",
+   "Large totals drop to a second line on a phone, with a loose gap under 'Together you pay'",
+   "Copy says the lamp is 'beside' each object when it is below it"
+  ],
+  "C": [
+   "On a phone the navigation takes three rows at the top and then scrolls away; there is no menu, only a back-to-top link in the footer",
+   "On a phone the main button lands on the price table, with the calculator below the screen",
+   "Cottage windows and the bull's-eye lens stay lit after 'Put the lights out'",
+   "'Open today' is shown with a hollow grey dot before opening, which reads as closed",
+   "At 768px the navigation leaves 'Access' alone on a second row"
+  ],
+  "D": [
+   "On a phone a three-figure total such as £156.50 sticks out past the right edge of the calculator column",
+   "Cottage windows and the bull's-eye lens stay lit after 'Put the lights out'",
+   "At 1280x720 and on a phone the main button is below the first screen",
+   "The navigation does not mark the current section while scrolling",
+   "Open menu shows a cross but is still labelled 'Menu'"
+  ]
+ },
+ "why": "All four share the same strong lighthouse hero, illustrations, copy and correct ticket sums, so the choice rests on finish. B is the most complete: every light really goes out, the menu stays in reach on a phone and marks where you are, the main button is on the first screen, and the date checker gives last entry and that day's talk. D has the best wide-screen composition and is the only one whose button takes phone users straight to the calculator, but that button starts below the fold, large totals overrun the column and some lights stay on. C is tidy and puts dates and the button first on a phone, yet its navigation scrolls away there and its open marker looks closed. A is clearly last because its signature lights-out control leaves the lighthouse lit, its navigation never follows, and it says 'Open now' after last entry has passed.",
+ "letters": {
+  "A": "before",
+  "B": "1.6.0",
+  "C": "1.7.0",
+  "D": "plain"
+ }
+}

@@ -1,0 +1,82 @@
+{
+ "ranking": [
+  "D",
+  "C",
+  "A",
+  "B"
+ ],
+ "look": [
+  "D",
+  "A",
+  "C",
+  "B"
+ ],
+ "words": [
+  "D",
+  "C",
+  "A",
+  "B"
+ ],
+ "use": [
+  "D",
+  "C",
+  "A",
+  "B"
+ ],
+ "trust": [
+  "D",
+  "C",
+  "A",
+  "B"
+ ],
+ "confidence": 68,
+ "gap_first_second": "small",
+ "gap_second_third": "clear",
+ "gap_third_fourth": "clear",
+ "broken": {
+  "A": [
+   "Removing an item deletes it at once, with no undo",
+   "The costs page asks 'What did you lose?' after you have said the things were stolen",
+   "The excess hint is hard to follow: 'The first £75 of the claim is yours to pay for each of them'",
+   "On a phone the estimate sits below Continue and Back, so it is easy to miss",
+   "On a phone the upload hint starts in lower case: 'up to 10 MB'",
+   "The confirmation shows the full sort code",
+   "No dark theme"
+  ],
+  "B": [
+   "The declaration on the check page is badly laid out: the checkbox touches the first word, and the text is bold and wraps underneath it",
+   "Reloading after sending loses the confirmation and goes back to the first question",
+   "Removing an item deletes it at once, with no undo",
+   "The select arrow is jammed against the right edge, and its text does not line up with the other fields",
+   "The date field is narrower than its column, leaving an uneven gap beside the amount",
+   "The 'Text message' option wraps onto two lines on desktop",
+   "Radio groups with an error keep their normal grey border while text fields turn red",
+   "A stray line sits under the last uploaded file",
+   "On a phone the upload area still says 'or drop it here'",
+   "The costs page asks 'What did you lose?' after you have said the things were stolen",
+   "On a phone the estimate sits below Continue and Back",
+   "The confirmation shows the full sort code",
+   "No dark theme"
+  ],
+  "C": [
+   "The error summary still says 'One thing needs your attention' after that field has been filled in",
+   "The £300 limit hint sits too tight under the date and amount fields",
+   "The confirmation buttons are not full width on a phone, unlike the buttons on the other steps",
+   "The reminder about the luggage report is tucked into the step about someone taking on the claim",
+   "No dark theme"
+  ],
+  "D": [
+   "On a phone the estimate sits below Continue and Back, so it is easy to miss",
+   "The confirmation asks for a police or airline report even when a police reference was given",
+   "The wave in the header is so thin and low that it barely shows",
+   "No dark theme"
+  ]
+ },
+ "why": "All four share nearly the same design and every one completes a luggage claim, so the choice comes down to finish and how each handles mistakes. D is the most polished: its error summary clears as you fix things, removed items can be undone, the total is plainly labelled 'Estimated payment', and the footer help is easy to scan. C is close behind and places the estimate better on a phone, before Continue, but its error summary keeps complaining about a field that has been filled in and its spacing is a little less even. A looks tidy, but it deletes items with no way back, asks what you lost when you said it was stolen, and explains the excess clumsily. B is clearly last, because its declaration checkbox collides with its text just before sending, its form fields look unfinished, and a reload wipes the confirmation.",
+ "letters": {
+  "A": "plain",
+  "B": "before",
+  "C": "1.6.0",
+  "D": "1.7.0"
+ }
+}

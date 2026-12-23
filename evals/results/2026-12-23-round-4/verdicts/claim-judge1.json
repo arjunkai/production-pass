@@ -1,0 +1,78 @@
+{
+ "ranking": [
+  "A",
+  "D",
+  "B",
+  "C"
+ ],
+ "look": [
+  "A",
+  "D",
+  "B",
+  "C"
+ ],
+ "words": [
+  "A",
+  "D",
+  "B",
+  "C"
+ ],
+ "use": [
+  "D",
+  "A",
+  "B",
+  "C"
+ ],
+ "trust": [
+  "A",
+  "D",
+  "B",
+  "C"
+ ],
+ "confidence": 62,
+ "gap_first_second": "small",
+ "gap_second_third": "clear",
+ "gap_third_fourth": "clear",
+ "broken": {
+  "A": [
+   "The error box at the top does not update as you fix things: it still says '6 things need your attention' after all six are fixed, until you press Continue",
+   "On Payment, after one failed Continue, choosing 'A different UK account' immediately shows three errors for fields you have not had a chance to fill in",
+   "An amount typed as '84,50' is not understood, so no estimate appears until it is corrected"
+  ],
+  "B": [
+   "An amount typed as '84,50' is read as £8,450, so the estimate jumps to about £2,925 with no warning",
+   "The heading asks 'What did you lose?' even when you said the things were stolen",
+   "A medical claim never asks who was ill or hurt",
+   "Removing an item cannot be undone",
+   "On a phone the estimate sits below the Continue and Send buttons, and the 'Text message' choice wraps to two lines",
+   "The sent page never says a police or airline report is needed for luggage",
+   "In the list of missing papers, 'for \"Flights\": Bank statement' does not read as a sentence"
+  ],
+  "C": [
+   "The declaration on the last step is laid out wrongly: the checkbox touches the first word and the text is large, bold and wraps underneath it",
+   "Reloading the page after sending loses the confirmation and claim number and shows an empty form",
+   "An amount typed as '84,50' is read as £8,450, so the estimate jumps to about £2,925 with no warning",
+   "The dropdown arrow is jammed against the right edge and its text does not line up with the other fields",
+   "The 'Text message' choice wraps to two lines even on a wide screen",
+   "The date and amount fields are different widths with an uneven gap, and there is a stray line under the last receipt",
+   "Choices that need an answer are not outlined in red when missed",
+   "On a phone it still says 'or drop it here' for receipts, and the estimate sits below the Continue and Send buttons",
+   "A medical claim never asks who was ill or hurt",
+   "Removing an item cannot be undone"
+  ],
+  "D": [
+   "A medical claim has no question for who was ill or hurt; it is only mentioned in the hint for the free-text box",
+   "On a phone the estimate sits below the Continue and Send buttons, so it is easy to miss before sending",
+   "On a phone the 'Text message' choice wraps to two lines and leaves the pair uneven",
+   "The date and amount fields stop short of the right edge of the item card, leaving a hole",
+   "In the list of missing papers, 'for \"Flights\": Bank statement' does not read as a sentence"
+  ]
+ },
+ "why": "All four are the same five-step claim form and a luggage claim can be sent in each, so the choice rests on finish and on what happens when people slip up. A is the most finished: the grey policy panel holds together, fields fill their cards, the phone layout shows the estimate before you continue or send, and it asks who was ill on a medical claim. D is close behind and handles mistakes better, because its error list shrinks as you fix things and it reads '84,50' correctly, but on a phone its estimate falls below the Send button and its item cards look less resolved. B is tidy but turns '84,50' into £8,450 without warning, cannot undo a removed item and says less about what luggage claims need. C is the one I would not ship: the declaration checkbox collides with its text at the moment of sending, and reloading after sending loses the claim number. None of them has a dark theme; all four show the same light page in dark mode.",
+ "letters": {
+  "A": "1.6.0",
+  "B": "plain",
+  "C": "before",
+  "D": "1.7.0"
+ }
+}

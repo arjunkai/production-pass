@@ -41,16 +41,14 @@ asking and it fixes as it goes and reports after.
 
 ## Does it help?
 
-**This version, 1.8.0, has not been blind-tested.** It is built from what went wrong before it and from two rounds in which
-testers used an app. Version 1.7.0 has been through a blind test whose results are not written up yet. In the latest one that is, 1.6.0 on three new pages:
+**This version, 1.8.0, has not been blind-tested, and the newest evidence is against the skill.** In the latest blind test, 1.7.0 and 1.6.0 were compared
+with the same model asked plainly to do the job, on three new pages:
 
-- **AI judges** put the page improved with 1.6.0 above the same model asked plainly to do the job in 6 of 6
-  judgements, and above 1.5.0 in 6 of 6, by a small gap each time.
-- **The owner,** picking without knowing which was which, put 1.6.0 above the plain version on two pages of three and
-  above 1.5.0 on only one. All the improved versions beat the original. (On one page they had not looked closely.)
-- **It costs more:** 3.2 times the tokens of a plain request, and 1.7 times those of 1.5.0.
-- **It skipped steps:** the record it must fill in and its table of choices did not appear on any page. Since 1.7.0 the
-  scripts write that record and print what is still empty.
+- **The owner,** picking without knowing which was which, put the plain version first on all three. A round earlier they had put 1.6.0 above plain
+  on two pages of three.
+- **AI judges** put 1.6.0 above plain in 5 of 6 judgements, 1.7.0 above plain in 4 of 6, and 1.7.0 above 1.6.0 in only 1 of 6.
+- **It costs more:** 1.7.0 used 2.5 times the tokens of the plain request.
+- **What it did do:** it fixed faults the others left, such as "3,5" hours being billed as 35.
 
 For only finding faults, earlier versions did no better than a plain request. The tests are small:
 [evals/](evals/README.md) has every page, verdict, prompt and limit.
