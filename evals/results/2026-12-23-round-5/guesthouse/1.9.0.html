@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rowan House, a guesthouse in Rowthwaite under the Howgill Fells</title>
+<meta name="description" content="Six rooms, breakfast included, and walks that start at the gate. Rowan House, Rowthwaite, near Sedbergh.">
+<meta name="theme-color" content="#143d33">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Rowan House, a guesthouse in Rowthwaite under the Howgill Fells">
+<meta property="og:description" content="Six rooms, breakfast included, and walks that start at the gate.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23143d33'/%3E%3Cg fill='%23d8432b'%3E%3Ccircle cx='11' cy='15' r='5'/%3E%3Ccircle cx='21' cy='14' r='5'/%3E%3Ccircle cx='16' cy='22' r='5'/%3E%3C/g%3E%3Cpath d='M16 4v7' stroke='%23f3dc9a' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+/* Gill Sans draws "1" as a plain bar, so figures come from a neighbour with a clear one.
+   The space comes with them: Gill Sans kerns it away before T, W and Y ("walk.You"). */
+@font-face{font-family:Figures;src:local("Candara"),local("Optima-Regular"),local("Optima"),local("Trebuchet MS"),local("TrebuchetMS");unicode-range:U+20,U+30-39;font-weight:400;size-adjust:107%}
+@font-face{font-family:Figures;src:local("Candara Bold"),local("Candara-Bold"),local("Optima-Bold"),local("Trebuchet MS Bold"),local("TrebuchetMS-Bold");unicode-range:U+20,U+30-39;font-weight:700;size-adjust:107%}
+:root{
+  --ink:#1a2c28; --soft:#4b5f5a; --green:#143d33; --leaf:#2c6650; --mist:#e6efed; --line:#c5d4d0; --berry:#b32d1c; --berry-d:#8d2013; --straw:#f5dd95; --white:#fff;
+  --face:Figures,"Gill Sans Nova","Gill Sans","Gill Sans MT",Candara,Optima,"Noto Sans",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:60px;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;color:var(--ink);background:#fff;font:18px/1.55 var(--face);font-variant-numeric:lining-nums;word-spacing:.05em}
+h1,h2,h3,p,ul,ol,dl,dd,figure,fieldset{margin:0;padding:0}
+ul,ol{list-style:none}
+svg{display:block;max-width:100%}
+a{color:var(--berry);text-underline-offset:3px}
+button,input,select,textarea{font:inherit;color:inherit;font-variant-numeric:lining-nums}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #1d6fb8;outline-offset:3px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-80px;z-index:20;background:#fff;color:var(--green);padding:10px 16px;border-radius:4px;font-weight:700}
+.skip:focus{top:8px}
+a[href^="tel:"]{white-space:nowrap}
+a,button,input,select,textarea,summary{scroll-margin-top:12px}
+.in{max-width:1180px;margin:0 auto;padding:0 28px}
+h2{font-size:clamp(31px,4vw,44px);line-height:1.1;font-weight:700;color:var(--green);text-wrap:balance}
+h2,h3{word-spacing:.09em}
+h3{font-size:23px;line-height:1.2;color:var(--green)}
+p{text-wrap:pretty}
+.btn{display:inline-block;background:var(--berry);color:#fff;border:0;border-radius:4px;padding:12px 22px;font-weight:700;text-decoration:none;font-size:18px;line-height:1.3}
+.btn:hover{background:var(--berry-d)}
+.btn.alt{background:#fff;color:var(--green);box-shadow:inset 0 0 0 2px var(--green)}
+.btn.alt:hover{background:var(--mist)}
+
+/* header */
+.head{position:sticky;top:0;z-index:10;background:var(--green);color:#fff}
+.head .in{display:flex;flex-wrap:wrap;align-items:center;gap:0 26px;min-height:60px}
+.head .name{font-weight:700;font-size:21px;color:#fff;text-decoration:none}
+.head nav{display:flex;gap:22px;margin-left:auto}
+.head nav a{color:#fff;text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+.head nav a:hover{border-color:var(--straw)}
+.head .btn{padding:8px 16px;font-size:17px}
+.head :focus-visible{outline-color:var(--straw)}
+#menu{display:none}
+
+/* poster */
+.poster{position:relative;height:min(78vh,720px);min-height:480px;overflow:hidden;background:#bcdadb}
+.poster .scene{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:max(100%,calc(min(78vh,720px)*2));height:auto;max-width:none;min-height:100%}
+.poster .branch{position:absolute;right:0;top:0;width:clamp(240px,30vw,540px);height:auto}
+.poster h1{translate:-.05em;position:absolute;left:0;right:0;top:clamp(18px,3.4vh,40px);margin:0 auto;max-width:1180px;padding:0 28px;font-size:clamp(62px,min(9.6vw,17vh),138px);line-height:.88;letter-spacing:.01em;text-transform:uppercase;color:var(--green);font-weight:700}
+.strip{background:var(--green);color:#fff}
+.strip .in{display:flex;align-items:center;gap:18px 44px;padding-block:26px;flex-wrap:wrap}
+.strip p{font-size:clamp(20px,2.1vw,26px);line-height:1.35;flex:1 1 480px;max-width:34em}
+.strip .btn{font-size:20px;padding:14px 26px}
+
+section{padding:84px 0}
+.mist{background:var(--mist)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.split h2{margin-bottom:18px}
+.split p+p{margin-top:14px}
+.art{border-radius:4px;overflow:hidden}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:0 32px;margin-top:52px;border-top:2px solid var(--green)}
+.facts div{padding-top:14px}
+.facts dt{font-weight:700;color:var(--green)}
+.facts dd{color:var(--soft);line-height:1.45}
+
+/* rooms */
+.lead{max-width:40em;margin:12px 0 34px;color:var(--soft)}
+.rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 28px}
+.room{display:flex;flex-direction:column;background:#fff;border-radius:4px;overflow:hidden}
+.room .txt{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.room .bed{color:var(--soft);font-size:17px;margin:2px 0 10px}
+.room .say{flex:1;line-height:1.5}
+.room .price{margin:14px 0 12px;padding-top:12px;border-top:1px solid var(--line);line-height:1.4}
+.room .price b{font-size:23px;color:var(--green)}
+.room .price span{display:block;color:var(--soft);font-size:16.500px}
+
+/* booking */
+.bk{display:grid;grid-template-columns:minmax(0,1fr) 356px;gap:44px;align-items:start;margin-top:30px}
+.bk h3{margin-bottom:12px}
+.block+.block{margin-top:40px}
+.cals{display:grid;grid-template-columns:1fr 1fr;gap:28px;position:relative;align-items:start}
+.cal caption{font-weight:700;font-size:19px;padding:8px 0 10px;color:var(--green)}
+.cal{width:100%;border-collapse:collapse;table-layout:fixed}
+.cal th{font-weight:400;color:var(--soft);font-size:15px;padding:0 0 4px}
+.cal td{padding:1px 0;text-align:center}
+.day{width:100%;height:44px;border:0;background:none;font-size:17px;border-radius:4px;position:relative;padding:0}
+.day:not(:disabled):hover{box-shadow:inset 0 0 0 2px var(--leaf)}
+.day:disabled{color:#8b9a96;cursor:default}
+.day.no{color:var(--soft);text-decoration:line-through;text-decoration-color:var(--berry);text-decoration-thickness:2px}
+.day.mid{background:#d3e5dd;border-radius:0}
+.day.a,.day.z{background:var(--green);color:#fff;font-weight:700;text-decoration:none}
+@media (forced-colors:active){.day.a,.day.z,.day.mid{forced-color-adjust:none}}
+.day.a.r{border-radius:4px 0 0 4px}.day.z{border-radius:0 4px 4px 0}
+.calnav{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;pointer-events:none}
+.calnav button{pointer-events:auto;width:44px;height:40px;border:1px solid var(--line);background:#fff;border-radius:4px;display:grid;place-items:center}
+.calnav button:hover:not(:disabled){border-color:var(--green)}
+.calnav button:disabled{opacity:.35;cursor:default}
+.hint{color:var(--soft);font-size:16.500px;margin-top:10px}
+.hint+.hint{margin-top:2px}
+.hint s{text-decoration-color:var(--berry);text-decoration-thickness:2px}
+.hint button{border:0;background:none;padding:0;color:var(--berry);text-decoration:underline;text-underline-offset:3px}
+.hint button:hover{color:var(--berry-d)}
+.guests{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.stepr{display:flex;align-items:center;border:1px solid #8ba39d;border-radius:4px}
+.stepr button{width:46px;height:44px;border:0;background:none;font-size:23px;line-height:1}
+.stepr button:hover:not(:disabled){background:var(--mist)}
+.stepr button:disabled{opacity:.3;cursor:default}
+.stepr output{min-width:86px;text-align:center;font-weight:700}
+.pick{display:grid;gap:8px}
+.pick label{display:grid;grid-template-columns:22px 84px 1fr auto;gap:4px 14px;align-items:center;border:1px solid var(--line);border-radius:4px;padding:8px 16px 8px 14px;cursor:pointer;background:#fff}
+.pick label:hover{border-color:var(--leaf)}
+.pick label:has(:checked){border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green);background:#f1f7f5}
+.pick .th{border-radius:3px;overflow:hidden}
+.pick b{display:block;font-size:19px;line-height:1.25;color:var(--green)}
+.pick small{font-size:16px;color:var(--soft);line-height:1.3;display:block}
+.pick .pr{text-align:right}
+.pick .is-no{background:#f5f6f6;cursor:default}
+.pick .is-no svg{filter:grayscale(1);opacity:.55}
+.pick .is-no .pr{color:var(--berry-d);font-size:16px;max-width:12em;line-height:1.3;text-wrap:balance}
+input[type=radio],input[type=checkbox]{width:20px;height:20px;accent-color:var(--green);margin:0;flex:none}
+.extras{display:grid;gap:8px}
+.extras label{display:flex;gap:12px;align-items:center;padding:6px 0;min-height:40px;cursor:pointer}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
+.fields .wide{grid-column:1/-1}
+.fields label span{display:block;font-weight:700;margin-bottom:4px}
+.fields label i{font-style:normal;font-weight:400;color:var(--soft)}
+.fields input,.fields select,.fields textarea{width:100%;min-height:48px;border:1px solid #7d948e;border-radius:4px;padding:9px 12px;background:#fff}
+.fields [aria-invalid=true]{border-color:var(--berry);box-shadow:0 0 0 1px var(--berry)}
+.er{color:var(--berry-d);font-weight:700;font-size:16.500px;margin-top:4px}
+.sum{position:sticky;top:84px;background:var(--mist);border-top:6px solid var(--green);padding:20px 22px 22px;border-radius:0 0 4px 4px}
+.sum .when{line-height:1.45}
+.sum .when.none{margin-bottom:20px}
+.sum table{width:100%;border-collapse:collapse;margin:14px 0}
+.sum td{padding:5px 0;vertical-align:top;line-height:1.35}
+.sum td:last-child{text-align:right;white-space:nowrap;padding-left:12px}
+.sum tr.t td{border-top:2px solid var(--green);font-weight:700;font-size:24px;padding-top:10px;color:var(--green)}
+.sum .btn{width:100%;font-size:19px}
+.sum .small{font-size:16px;color:var(--soft);line-height:1.4;margin-top:12px}
+.sum .er{margin:0 0 12px}
+.done{background:#fff;border-top:6px solid var(--berry);max-width:760px;margin-top:30px;padding:28px 32px 32px;box-shadow:0 0 0 1px var(--line)}
+.done h3{font-size:30px;margin-bottom:10px;outline:0;overflow-wrap:anywhere}
+.done p{overflow-wrap:anywhere}
+#bkT{outline:0}
+.done dl{display:grid;grid-template-columns:150px 1fr;margin:20px 0;border-top:1px solid var(--line)}
+.done dt,.done dd{padding:9px 0;border-bottom:1px solid var(--line)}
+.done dt{color:var(--soft)}
+.done dd{font-weight:700;overflow-wrap:anywhere}
+.done .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+
+/* food */
+.food{background:var(--green);color:#fff}
+.food h2,.food h3{color:#fff}
+.food .split{align-items:start}
+.menus{display:grid;grid-template-columns:1fr 1fr;gap:40px 56px;margin-top:52px}
+.menus h3{font-size:27px;padding-bottom:10px;border-bottom:2px solid var(--straw)}
+.menus li{padding:9px 0;border-bottom:1px solid rgba(255,255,255,.2);line-height:1.4}
+.menus p{margin-top:14px;color:#d5e4df}
+.menus .c{color:var(--straw);font-weight:700;display:block}
+
+/* walks */
+.walks{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;margin-top:34px;align-items:start}
+.walk{border-top:1px solid var(--line)}
+.walk:last-child{border-bottom:1px solid var(--line)}
+.walk .row{position:relative;padding:15px 8px 15px 0;display:grid;grid-template-columns:16px 1fr 96px 12px;gap:2px 16px;align-items:center}
+.walk button{border:0;background:none;padding:0;font-weight:inherit;text-align:left;word-spacing:inherit}
+.walk button::after{content:"";position:absolute;inset:3px -8px 6px}
+.walk button:focus-visible{outline:0}
+.walk button:focus-visible::after{outline:3px solid #1d6fb8}
+.walk .row:hover h3{text-decoration:underline;text-underline-offset:4px}
+.walk .row::after{content:"";grid-column:4;grid-row:1/3;width:9px;height:9px;border:solid var(--berry);border-width:0 3px 3px 0;transform:translateY(-3px) rotate(45deg)}
+.walk .row.on::after{transform:translateY(3px) rotate(225deg)}
+.walk .sw{width:16px;height:16px;border-radius:50%}
+.walk h3{font-size:21px}
+.walk .m{grid-column:2;color:var(--soft);font-size:17px;line-height:1.35}
+.walk .pf{grid-column:3;grid-row:1/3;overflow:visible}
+.walk .more{padding:0 8px 18px 32px;margin-top:-4px}
+.map{position:sticky;top:84px}
+.map svg{width:100%;height:auto;border-radius:4px}
+.map text{font-family:var(--face);font-size:16px;fill:#22352f}
+.map .route{fill:none;stroke-width:4;stroke-dasharray:1 8;stroke-linecap:round;opacity:.6}
+.map .route.on{stroke-width:6;stroke-dasharray:none;opacity:1}
+.map figcaption{font-size:16px;color:var(--soft);margin-top:8px}
+
+/* getting here */
+.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:36px}
+.ways h3{border-top:2px solid var(--green);padding-top:14px;margin-bottom:8px}
+.ways p+p{margin-top:10px}
+.line{margin-top:34px;background:#fff;border-radius:4px;padding:10px}
+.line text{font-family:var(--face);fill:var(--ink)}
+.line .tall{display:none}
+address{font-style:normal}
+address+p{margin-top:10px}
+
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:0 56px;margin-top:30px;align-items:start}
+details{border-top:1px solid var(--line)}
+summary{padding:15px 34px 15px 0;font-weight:700;font-size:19px;line-height:1.35;cursor:pointer;list-style:none;position:relative;color:var(--green)}
+summary:hover{text-decoration:underline;text-underline-offset:4px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:8px;top:22px;width:9px;height:9px;border:solid var(--berry);border-width:0 3px 3px 0;transform:rotate(45deg)}
+details[open] summary::after{transform:rotate(225deg);top:27px}
+details p{padding:0 34px 18px 0}
+.foot{background:var(--green);color:#fff;padding:48px 0}
+.foot .in{display:grid;grid-template-columns:1fr 1fr 1fr;gap:36px;overflow-wrap:anywhere}
+.foot a{color:var(--straw)}
+.foot a:hover{color:#fff}
+.foot b{font-size:21px;display:block;margin-bottom:4px}
+
+@media (max-width:980px){
+  .rooms{grid-template-columns:1fr 1fr}
+  .bk{grid-template-columns:1fr}.sum{position:static}
+  .split,.walks{grid-template-columns:1fr;gap:34px}
+  .map{position:static;order:-1}
+  .facts{grid-template-columns:1fr 1fr;row-gap:12px}
+  .head nav{display:none;position:absolute;top:100%;left:0;right:0;max-height:calc(100vh - 60px);overflow:auto;background:var(--green);flex-direction:column;gap:0;padding:4px 28px 14px;border-top:1px solid rgba(255,255,255,.25)}
+  .head nav.open{display:flex}
+  .head nav a{padding:12px 0;font-size:20px}
+  #menu{display:block;margin-left:auto;background:none;border:0;color:#fff;padding:10px 6px;font-weight:700}
+}
+@media (max-width:640px){
+  body{font-size:17.500px}
+  .in{padding:0 18px}
+  section{padding:56px 0}
+  .head .in{gap:0 12px}
+  .head nav{padding-inline:18px}
+  .poster{height:540px;min-height:0}
+  .poster .scene{width:1080px;min-height:0;left:auto;right:-258px;transform:none}
+  .poster .branch{width:200px}
+  .poster h1{font-size:64px;padding:0 18px;top:24px}
+  .strip .btn{width:100%;text-align:center}
+  .rooms,.cals,.fields,.menus,.ways,.qa,.foot .in{grid-template-columns:1fr}
+  .cals .m2{display:none}
+  .day{height:46px}
+  .pick label{grid-template-columns:22px 1fr auto;padding:12px}
+  .pick .th{display:none}
+  .pick .is-no .pr{max-width:9em}
+  .done{padding:22px 18px}
+  .done dl{grid-template-columns:104px 1fr}
+  .facts{gap:0 20px}
+  .line .wide{display:none}.line .tall{display:block}
+  .map text{font-size:20px}
+  .walk .row{grid-template-columns:16px 1fr 72px 12px;column-gap:12px;padding-right:4px}
+  .walk .pf{width:72px;height:auto}
+  .walk .more{padding-left:28px}
+  .pick label{padding:12px 14px}
+}
+@media (max-width:480px){
+  /* the title fills the top, so the branch comes in below it */
+  .poster .branch{width:44vw;top:37.5vw}
+  .poster h1{font-size:18vw}
+}
+@media (max-width:360px){
+  .head .in{gap:0 8px}
+  .head .name{font-size:19px}
+  .head .btn{padding-inline:12px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+<header class="head"><div class="in">
+  <a class="name" href="#top">Rowan House</a>
+  <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><a href="#stay">The house</a><a href="#rooms">Rooms</a><a href="#food">Food</a><a href="#walks">Walks</a><a href="#here">Getting here</a><a href="#ask">Questions</a></nav>
+  <a class="btn" href="#book">Book</a>
+</div></header>
+
+<main id="top" tabindex="-1" style="outline:0">
+<div class="poster">
+<svg class="scene" viewBox="0 0 1440 720" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Poster-style drawing of a white stone house with a red door below round green fells">
+  <defs>
+    <g id="sh"><ellipse cx="0" cy="0" rx="9" ry="6" fill="#f6f3e8"/><circle cx="9" cy="-3" r="3.500" fill="#2b3a36"/><path d="M-4 5v6M4 5v6" stroke="#2b3a36" stroke-width="2"/></g>
+  </defs>
+  <path fill="#bcdadb" d="M0 0h1440v720H0z"/>
+  <path fill="#d2e5da" d="M0 170c200-34 380 22 620 0s520-40 820 6v300H0z"/>
+  <path fill="#f3e6b6" d="M0 262c260-40 460 18 720-6s480-30 720 10v220H0z"/>
+  <path fill="#9fc0be" d="M0 372c110-54 210-66 320-26 90-70 230-92 372-26 130-78 280-84 420-12 110-44 230-40 328 6v300H0z"/>
+  <!-- the Howgills: round, folded -->
+  <path fill="#86a876" d="M0 452c70-76 170-104 286-32C370 316 520 292 650 398c104-104 270-122 392-10 116-78 280-72 398 28v304H0z"/>
+  <path fill="#6d9468" d="M168 372c50 6 86 26 118 48 26-32 54-54 84-69-26 60-22 128-60 190H222c22-56-10-110-54-169zM500 322c56 8 106 34 150 76 34-34 74-58 116-72-40 54-46 120-90 214H560c14-88-6-150-60-218zM892 312c56 6 106 32 150 76 36-24 76-40 118-46-44 44-60 98-96 178H950c10-80-6-142-58-208zM1272 340c60 10 118 36 168 76v120h-96c4-70-20-130-72-196z"/>
+  <path fill="#4d7655" d="M1104 366c18 30 8 70-20 110l-34 40h70c14-50 22-100 6-150z"/><path fill="#f8f6ea" d="M1108 384h6l1 26h-8zM1102 414h9l-1 24h-11zM1094 442h12l-4 30h-15z"/>
+  <path fill="#8a6388" d="M0 500c60-26 130-30 200-6-60 16-130 22-200 40zM1180 462c70-20 160-20 260 6v44c-90-24-170-30-260-50z"/>
+  <!-- in-bye land -->
+  <path fill="#4f8459" d="M0 540c180-60 380-66 600-22s520 26 840-36v238H0z"/>
+  <g fill="none" stroke="#dcdfcb" stroke-width="4"><path d="M60 524c50 40 70 90 74 150M330 496c-10 50 0 90 30 140M0 604c140-30 300-26 470 6M1120 520c20 40 60 70 120 90M1300 505c-8 40-4 70 20 110M1100 590c120-10 220-4 340 16"/></g>
+  <!-- village -->
+  <g><path fill="#e9e4d2" d="M440 470h34v52h-34z"/><path fill="#4a5a66" d="M436 470l21-22 21 22z"/><path fill="#efeada" d="M474 492h66v30h-66z"/><path fill="#4a5a66" d="M468 494l12-20h56l10 20z"/><path fill="#e9e4d2" d="M560 500h46v28h-46z"/><path fill="#5b6b74" d="M554 502l10-17h38l10 17z"/><path fill="#efeada" d="M392 508h36v24h-36z"/><path fill="#4a5a66" d="M387 510l9-15h28l9 15z"/><g fill="#2b3e48"><path d="M452 482h9v14h-9zM486 502h8v10h-8zM506 502h8v10h-8zM574 508h8v10h-8zM590 508h8v10h-8zM404 514h7v8h-7z"/></g></g>
+  <g><use href="#sh" x="210" y="560"/><use href="#sh" x="262" y="574"/><use href="#sh" x="240" y="650"/><use href="#sh" x="1180" y="560"/><use href="#sh" x="1350" y="572"/><use href="#sh" x="1250" y="582"/></g>
+  <!-- the house -->
+  <path fill="#35694c" d="M620 640c140-54 420-66 620-24l200 30v74H560z"/>
+  <g>
+    <path fill="#dcd6c2" d="M1006 512h104v96h-104z"/><path fill="#51626e" d="M998 514l14-34h90l18 34z"/>
+    <path fill="#f8f5ea" d="M790 446h222v164H790z"/><path fill="#e3ddca" d="M790 446h22v164h-22z"/>
+    <path fill="#41525d" d="M776 448l30-62h190l30 62z"/><path fill="#51626e" d="M806 386h190l5 10H801z"/>
+    <path fill="#e3ddca" d="M814 352h30v36h-30zM958 352h30v36h-30z"/><path fill="#b8624a" d="M819 340h8v14h-8zM831 340h8v14h-8zM963 340h8v14h-8zM975 340h8v14h-8z"/>
+    <g fill="#fff" stroke="#fff" stroke-width="7"><path d="M828 470h28v40h-28zM887 470h28v40h-28zM946 470h28v40h-28zM828 540h28v44h-28zM946 540h28v44h-28zM1036 536h40v38h-40z"/></g>
+    <g fill="#2b4450"><path d="M828 470h28v40h-28zM887 470h28v40h-28zM946 470h28v40h-28zM828 540h28v44h-28zM946 540h28v44h-28zM1036 536h40v38h-40z"/></g>
+    <path d="M842 470v40M828 490h28M901 470v40M887 490h28M960 470v40M946 490h28M842 540v44M828 562h28M960 540v44M946 562h28M1056 536v38" stroke="#fff" stroke-width="3"/>
+    <path fill="#dcd6c2" d="M876 532h50v78h-50z"/><path fill="#b32d1c" d="M883 540h36v70h-36z"/><circle cx="912" cy="577" r="3" fill="#f5dd95"/><path fill="#51626e" d="M870 532l31-16 31 16z"/>
+  </g>
+  <path fill="none" stroke="#d9cfa8" stroke-width="16" d="M902 612c0 40-60 50-90 110"/>
+  <g fill="none" stroke="#dcdfcb" stroke-width="13"><path d="M640 640c70-20 140-28 210-30M936 612c120-4 280 6 504 44"/></g>
+  <g fill="none" stroke="#a9b3a0" stroke-width="2"><path d="M640 640c70-20 140-28 210-30M936 612c120-4 280 6 504 44" stroke-dasharray="14 5"/></g>
+  <path fill="#143d33" d="M0 660c240-46 460-20 700 14s500 26 740-2v60H0z"/>
+</svg>
+<svg class="branch" viewBox="980 0 460 320" role="img" aria-label="A rowan branch in berry">
+  <defs>
+    <g id="lf"><path d="M0 0V112" stroke="#1d4a38" stroke-width="3"/><g><ellipse cx="13" cy="28" rx="6" ry="17" transform="rotate(-48 13 28)"/><ellipse cx="-13" cy="28" rx="6" ry="17" transform="rotate(48 -13 28)"/><ellipse cx="14" cy="47" rx="6.500" ry="18" transform="rotate(-48 14 47)"/><ellipse cx="-14" cy="47" rx="6.500" ry="18" transform="rotate(48 -14 47)"/><ellipse cx="14" cy="66" rx="6.500" ry="18" transform="rotate(-48 14 66)"/><ellipse cx="-14" cy="66" rx="6.500" ry="18" transform="rotate(48 -14 66)"/><ellipse cx="13" cy="85" rx="6" ry="17" transform="rotate(-46 13 85)"/><ellipse cx="-13" cy="85" rx="6" ry="17" transform="rotate(46 -13 85)"/><ellipse cx="0" cy="116" rx="6.500" ry="18"/></g></g>
+    <g id="bb"><path d="M0 0L-16 30M0 0L0 38M0 0L17 29" stroke="#1d4a38" stroke-width="2.500" fill="none"/><g fill="#c5341f"><circle cx="-20" cy="34" r="9"/><circle cx="-5" cy="30" r="9"/><circle cx="12" cy="31" r="9"/><circle cx="25" cy="38" r="9"/><circle cx="-13" cy="48" r="9"/><circle cx="4" cy="46" r="9"/><circle cx="19" cy="52" r="9"/><circle cx="-3" cy="62" r="9"/><circle cx="12" cy="65" r="9"/></g><g fill="#e8604a"><circle cx="-23" cy="31" r="3"/><circle cx="-8" cy="27" r="3"/><circle cx="9" cy="28" r="3"/><circle cx="22" cy="35" r="3"/><circle cx="1" cy="43" r="3"/><circle cx="-6" cy="59" r="3"/></g></g>
+  </defs>
+  <g fill="none" stroke="#3b2f2a" stroke-linecap="round"><path stroke-width="15" d="M1460 34c-100 4-170 30-240 70"/><path stroke-width="8" d="M1220 104c-40 22-70 34-112 36M1330 58c-30-24-60-36-96-38M1290 72c10 40 6 76-8 110"/></g>
+  <g fill="#1f5a41"><use href="#lf" transform="translate(1108 140) rotate(62)"/><use href="#lf" transform="translate(1160 126) rotate(14)"/><use href="#lf" transform="translate(1234 20) rotate(78)"/><use href="#lf" transform="translate(1282 182) rotate(24)"/><use href="#lf" transform="translate(1380 44) rotate(-8) scale(1.150)"/></g>
+  <g fill="#2f7a55"><use href="#lf" transform="translate(1130 138) rotate(112)"/><use href="#lf" transform="translate(1212 110) rotate(-22)"/><use href="#lf" transform="translate(1284 160) rotate(-34)"/><use href="#lf" transform="translate(1262 26) rotate(28)"/><use href="#lf" transform="translate(1428 38) rotate(12) scale(1.200)"/></g>
+  <use href="#bb" transform="translate(1184 122) scale(1.150)"/><use href="#bb" transform="translate(1284 176) rotate(-6) scale(1.250)"/><use href="#bb" transform="translate(1344 60) scale(1.200)"/><use href="#bb" transform="translate(1112 142) scale(.95)"/>
+</svg>
+<h1>Rowan<br>House</h1>
+</div>
+<div class="strip"><div class="in">
+  <p>Six rooms from £88 a night with breakfast, in Rowthwaite under the Howgill Fells. Dinner is five nights a week, and the footpath starts at our gate.</p>
+  <a class="btn" href="#book">Check dates and prices</a>
+</div></div>
+
+<section id="stay"><div class="in">
+  <div class="split">
+    <div><h2>A plain, warm house with good beds and no hurry</h2>
+      <p>Ruth Alderson took on Rowan House in 2011. She looks after the rooms and the garden, and her son Will does the cooking. It was a farmhouse before that, with walls two feet thick, so it is quiet, and it stays cool in July.</p>
+      <p>Most people come to walk. You go out after breakfast with a packed lunch and come back to a stove, a pot of tea and somewhere to hang wet things. If you would rather sit in the window with a book, nobody will ask what you did today.</p>
+      <p>There are no televisions in the rooms. There are two shelves of maps, a piano that is nearly in tune, and the sound of the beck.</p></div>
+    <figure class="art"><svg viewBox="0 0 560 420" role="img" aria-label="Drawing of the sitting room: a stove, an armchair, bookshelves, boots drying and a window onto the fell">
+      <path fill="#d9e6d8" d="M0 0h560v330H0z"/><path fill="#a9764d" d="M0 330h560v90H0z"/><path d="M0 352h560M0 380h560M90 330v22M250 352v28M420 330v22M150 380v40M480 380v40" stroke="#8d5f3b" stroke-width="3"/><path fill="#fff" d="M0 318h560v13H0z"/>
+      <path fill="#fff" d="M196 56h164v176H196z"/><path fill="#bcdadb" d="M206 66h144v150H206z"/><path fill="#f3e6b6" d="M206 130h144v40H206z"/><path fill="#86a876" d="M206 166c30-36 62-40 88-12 20-20 40-22 56-12v74H206z"/><path fill="#6d9468" d="M262 140c14 4 24 10 32 16l10-8c-6 24-10 44-22 68h-22c10-28 12-50 2-76z"/><path fill="#4f8459" d="M206 194c50-14 100-12 144-2v24H206z"/><path d="M278 66v150M206 140h144" stroke="#fff" stroke-width="7"/><path fill="#fff" d="M186 228h184v13H186z"/>
+      <path fill="#b32d1c" d="M176 46h30c4 70-2 130-14 190h-26c10-60 14-120 10-190zM350 46h30c-4 70 0 130 10 190h-26c-12-60-18-120-14-190z"/><path fill="#5a3d2b" d="M160 40h236v8H160z"/>
+      <path fill="#6f4a30" d="M20 60h118v258H20z"/><path fill="#4c3120" d="M28 68h102v52H28zM28 128h102v52H28zM28 188h102v52H28zM28 248h102v62H28z"/>
+      <g><path fill="#b32d1c" d="M32 78h10v42H32zM70 84h9v36h-9zM36 194h12v46H36zM92 138h9v42h-9z"/><path fill="#f5dd95" d="M43 74h12v46H43zM102 76h10v44h-10zM50 200h9v40h-9zM60 134h12v46H60z"/><path fill="#86a876" d="M57 80h11v40H57zM32 136h13v44H32zM84 192h12v48H84z"/><path fill="#bcdadb" d="M81 72h9v48h-9zM47 140h11v40H47zM62 196h9v44h-9z"/><path fill="#8a6388" d="M92 82h8v38h-8zM74 142h16v38H74zM98 198h14v42H98z"/><path fill="#e9e4d2" d="M36 292h40v7H36zM34 299h46v7H34zM40 284h32v8H40z"/></g>
+      <path fill="#26302f" d="M448 0h20v170h-20z"/><path fill="#c9c2b0" d="M396 316h124v16H396z"/><path fill="#26302f" d="M408 170h100v136H408zM414 306h12v12h-12zM490 306h12v12h-12zM400 162h116v11H400z"/><path fill="#f0a53a" d="M420 192h76v72h-76z"/><path fill="#d8432b" d="M426 264c-2-26 16-28 14-52 16 10 16 26 14 34 8-4 10-12 9-22 16 12 24 24 22 40z"/><path fill="#f5dd95" d="M446 264c0-14 10-14 10-28 10 10 14 18 12 28z"/><path d="M458 192v72M420 228h76" stroke="#26302f" stroke-width="4"/><path fill="#c9c2b0" d="M452 278h12v5h-12z"/>
+      <ellipse cx="292" cy="372" rx="150" ry="26" fill="#2c6650"/><ellipse cx="292" cy="372" rx="116" ry="18" fill="none" stroke="#f5dd95" stroke-width="4"/>
+      <path fill="#3d6f86" d="M228 214c0-20 14-30 58-30s58 10 58 30v90H228z"/><path fill="#2f5a6e" d="M212 256c0-12 24-14 28 0v44h92v-44c4-14 28-12 28 0v88H212z"/><path fill="#4f879f" d="M240 292h92v24h-92z"/><path fill="#5a3d2b" d="M220 344h9v18h-9zM343 344h9v18h-9z"/><path fill="#f5dd95" d="M262 236l48-6 6 44-48 6z"/><path d="M266 252l47-6M268 266l46-6" stroke="#b32d1c" stroke-width="4"/>
+      <g fill="#6f3b1e"><path d="M404 340h20v32h24c8 0 10 6 10 14h-54zM460 340h20v32h24c8 0 10 6 10 14h-54z"/></g><path d="M404 386h54M460 386h54" stroke="#26302f" stroke-width="6"/>
+    </svg></figure>
+  </div>
+  <dl class="facts">
+    <div><dt>Arrive</dt><dd>4pm to 8pm. Later is fine if you tell us.</dd></div>
+    <div><dt>Leave</dt><dd>By 10.30am. Leave your car as long as you like.</dd></div>
+    <div><dt>Wet things</dt><dd>A heated boot room by the back door, and a locked shed for bikes.</dd></div>
+    <div><dt>Downstairs</dt><dd>Sitting room, garden and tea tray are yours all day.</dd></div>
+  </dl>
+</div></section>
+
+<section id="rooms" class="mist"><div class="in">
+  <h2>The six rooms</h2>
+  <p class="lead">Prices are for the room for one night with breakfast for two. Friday and Saturday nights cost a little more. Every room has its own bathroom. If you’re on your own, take £15 a night off.</p>
+  <div class="rooms" id="roomList"></div>
+</div></section>
+
+<section id="book"><div class="in">
+  <h2 id="bkT" tabindex="-1">Book a room</h2>
+  <p class="sr" id="bkSay" role="status"></p>
+  <div id="bk"></div>
+  <noscript><p class="lead">The calendar needs JavaScript. You can also book by ringing <a href="tel:+441632960418">01632 960418</a>, 9am to 8pm, or writing to <a href="mailto:ruth@rowanhouse.example">ruth@rowanhouse.example</a>. Rooms are £88 to £172 a night with breakfast.</p></noscript>
+</div></section>
+
+<section id="food" class="food"><div class="in">
+  <div class="split">
+    <div><h2>Breakfast sets you up. Dinner is whatever is good this week.</h2>
+      <p>Will bakes the bread the night before. Eggs come from the hens behind the garden wall, and bacon and sausages from the butcher in Sedbergh. The rowan jelly is made from the tree by the gate, and it’s better than it sounds.</p>
+      <p>Dinner is one table, one menu and two courses at seven o’clock, Thursday to Monday. It costs £32 a person. Tell us what you don’t eat when you book, and Will plans around it.</p>
+      <p>On Tuesdays and Wednesdays the kitchen is shut. Sedbergh has several places to eat, ten minutes away by car, and we’ll happily lend you plates and the garden for a picnic.</p></div>
+    <figure class="art"><svg viewBox="0 0 560 420" role="img" aria-label="Drawing of a breakfast table from above: eggs, bacon, mushrooms and tomato on a plate, toast, a teapot and a jar of rowan jelly">
+      <path fill="#7fb0ae" d="M0 0h560v420H0z"/><g stroke="#97c2bf" stroke-width="14"><path d="M0 60h560M0 180h560M0 300h560M60 0v420M200 0v420M340 0v420M480 0v420"/></g>
+      <circle cx="248" cy="226" r="140" fill="#fff"/><circle cx="248" cy="226" r="104" fill="none" stroke="#cfdcd8" stroke-width="4"/>
+      <path fill="#fbf8ee" stroke="#e5dfcb" stroke-width="3" d="M178 180c14-30 56-26 66-6 26-2 40 24 26 44-12 20-40 10-50 20-22 14-52-2-46-26-10-10-6-26 4-32z"/><circle cx="206" cy="196" r="17" fill="#f0a53a"/><circle cx="244" cy="206" r="16" fill="#f0a53a"/>
+      <path fill="none" stroke="#a63a2c" stroke-width="20" stroke-linecap="round" d="M176 268c20-14 34 12 56-2s34 10 52 0"/><path fill="none" stroke="#f1c3ae" stroke-width="6" stroke-linecap="round" d="M176 266c20-14 34 12 56-2s34 10 52 0"/>
+      <path fill="none" stroke="#a63a2c" stroke-width="18" stroke-linecap="round" d="M186 300c20-12 34 12 54-2s30 8 44 0"/><path fill="none" stroke="#f1c3ae" stroke-width="5" stroke-linecap="round" d="M186 298c20-12 34 12 54-2s30 8 44 0"/>
+      <g><circle cx="312" cy="180" r="24" fill="#d8432b"/><circle cx="312" cy="180" r="17" fill="#ea7257"/><path d="M312 165v30M297 180h30" stroke="#d8432b" stroke-width="5"/><circle cx="330" cy="232" r="19" fill="#b58a5e"/><circle cx="330" cy="232" r="8" fill="#7d5636"/><circle cx="314" cy="268" r="17" fill="#b58a5e"/><circle cx="314" cy="268" r="7" fill="#7d5636"/></g>
+      <g fill="none" stroke="#e9ecea" stroke-linecap="round"><path stroke-width="8" d="M76 190v136"/><path stroke-width="5" d="M62 126v42c0 22 28 22 28 0v-42M76 126v50"/></g><path fill="#e9ecea" d="M404 122c16 20 16 78 8 96v112h-10V122z"/>
+      <circle cx="478" cy="98" r="58" fill="#2c4f7a"/><circle cx="478" cy="98" r="34" fill="#3b659a"/><circle cx="478" cy="98" r="9" fill="#f5dd95"/><path fill="none" stroke="#2c4f7a" stroke-width="15" stroke-linecap="round" d="M432 130c-16 10-22 22-38 24"/><path fill="none" stroke="#2c4f7a" stroke-width="11" d="M514 54c30-26 54 4 26 26"/>
+      <circle cx="486" cy="238" r="44" fill="#fff"/><circle cx="486" cy="238" r="30" fill="#b5703a"/><path fill="none" stroke="#fff" stroke-width="9" d="M524 214c26-14 34 18 8 22"/>
+      <g transform="rotate(-14 96 60)"><path fill="#a86b35" d="M34 34c-12-22 34-30 60-24 28-6 60 6 44 26v62H34z"/><path fill="#e7bd7d" d="M44 40c-10-16 28-20 50-16 24-4 46 4 34 16v48H44z"/></g>
+      <circle cx="470" cy="352" r="38" fill="#e9ecea"/><circle cx="470" cy="352" r="30" fill="#c5341f"/><circle cx="460" cy="342" r="6" fill="#ea7257"/><circle cx="478" cy="358" r="5" fill="#ea7257"/>
+      <path fill="#f5dd95" d="M382 356l50-24 12 24-50 24z" transform="translate(-6 8)"/>
+    </svg></figure>
+  </div>
+  <div class="menus">
+    <div><h3>Breakfast, 8 to 9.30am</h3><ul>
+      <li>Porridge with cream and brown sugar, or oats soaked overnight with apple</li>
+      <li>Eggs how you like them, with bacon, sausage, mushrooms and tomato</li>
+      <li>Potato cakes, greens, mushrooms and a poached egg</li>
+      <li>Smoked haddock with a poached egg, on Sundays</li>
+      <li>Toast, butter, marmalade and rowan jelly</li></ul>
+      <p>Off early? We’ll leave a flask and a breakfast bag in the hall. A packed lunch is £9.</p></div>
+    <div><h3>A recent dinner, £32 a person</h3><ul>
+      <li><span class="c">First</span>Slow-cooked hogget shoulder, barley and carrots<br>or leek and Wensleydale tart with the same</li>
+      <li><span class="c">Then</span>Damson crumble and custard<br>or three cheeses from the Dales</li></ul>
+      <p>There’s a short wine list, beer from Kendal and Will’s ginger cordial.</p></div>
+  </div>
+</div></section>
+
+<section id="walks"><div class="in">
+  <h2>Four walks from the door</h2>
+  <p class="lead" style="margin-bottom:0">No need to move the car. We have the maps to borrow, and we’ll tell you which gate sticks.</p>
+  <div class="walks"><div id="walkList"></div>
+  <figure class="map" id="map"></figure></div>
+</div></section>
+
+<section id="here" class="mist"><div class="in">
+  <h2>Getting here</h2>
+  <figure class="line">
+    <svg class="wide" viewBox="0 0 1120 170" role="img" aria-label="The road from the M6: junction 37, then five miles to Sedbergh, then four miles to Rowthwaite. Kirkby Stephen is nine miles further on.">
+      <path d="M60 90H990" stroke="#143d33" stroke-width="7"/><path d="M60 20v140" stroke="#3b659a" stroke-width="16"/><path d="M60 20v140" stroke="#fff" stroke-width="3" stroke-dasharray="10 8"/>
+      <g fill="#fff" stroke="#143d33" stroke-width="6"><circle cx="60" cy="90" r="13"/><circle cx="318" cy="90" r="13"/><circle cx="990" cy="90" r="13"/></g><circle cx="525" cy="90" r="19" fill="#b32d1c"/>
+      <g font-size="21" font-weight="700"><text x="86" y="54">M6 junction 37</text><text x="318" y="54" text-anchor="middle">Sedbergh</text><text x="525" y="54" text-anchor="middle">Rowthwaite</text><text x="990" y="54" text-anchor="middle">Kirkby Stephen</text></g>
+      <g font-size="19" text-anchor="middle"><text x="189" y="126">A684, 5 miles</text><text x="421" y="126">A683, 4 miles</text><text x="757" y="126">A683, 9 miles</text></g></svg>
+    <svg class="tall" viewBox="0 0 330 330" role="img" aria-label="The road from the M6: junction 37, then five miles to Sedbergh, then four miles to Rowthwaite. Kirkby Stephen is nine miles further on.">
+      <path d="M36 30V300" stroke="#143d33" stroke-width="7"/><g fill="#fff" stroke="#143d33" stroke-width="6"><circle cx="36" cy="30" r="11"/><circle cx="36" cy="112" r="11"/><circle cx="36" cy="300" r="11"/></g><circle cx="36" cy="188" r="16" fill="#b32d1c"/>
+      <g font-size="19" font-weight="700"><text x="68" y="37">M6 junction 37</text><text x="68" y="119">Sedbergh</text><text x="68" y="195">Rowthwaite</text><text x="68" y="307">Kirkby Stephen</text></g><g font-size="17"><text x="68" y="78">A684, 5 miles</text><text x="68" y="157">A683, 4 miles</text><text x="68" y="252">A683, 9 miles</text></g></svg>
+  </figure>
+  <div class="ways">
+    <div><h3>By car</h3><p>Leave the M6 at junction 37 and take the A684 to Sedbergh. Turn left there for Kirkby Stephen on the A683. After four miles, turn right over the bridge into Rowthwaite. We’re the white house past the church, with the red door.</p><p>There’s room for eight cars behind the house and one charging point.</p></div>
+    <div><h3>By train</h3><p>Oxenholme is on the main line from London and Glasgow, about half an hour’s drive from us. Kirkby Stephen, on the Settle to Carlisle line, is about 20 minutes’ drive.</p><p>Will can meet your train at either for £25 a car. Tell us the train when you book, because there are few taxis.</p></div>
+    <div><h3>Where we are</h3><address>Rowan House<br>Church Lane<br>Rowthwaite<br>near Sedbergh, Cumbria</address><p>Phone signal drops out after Sedbergh, so save the directions before you set off. If you’re lost, the phone box by the bridge still works.</p></div>
+  </div>
+</div></section>
+
+<section id="ask"><div class="in">
+  <h2>What guests ask</h2>
+  <div class="qa">
+    <div>
+    <details open><summary>Can I bring my dog?</summary><p>Yes, in Hawthorn, which has its own door to the garden. It’s £10 a night, whether you bring one dog or two. Dogs are welcome in the sitting room but not at breakfast. It’s sheep country, so please keep them on a lead from the gate.</p></details>
+    <details><summary>Is there a room without stairs?</summary><p>Hawthorn is on the ground floor, with no step at the door and a level shower with a seat. The breakfast room and sitting room are on the same level. The other five rooms are up at least one flight, and there’s no lift.</p></details>
+    <details><summary>Are children welcome?</summary><p>Yes, at any age. Hawthorn has bunks and we have a cot, which is free. A third or fourth person in the room is £25 a night with breakfast.</p></details>
+    <details><summary>Can we stay just one night?</summary><p>Yes, except on a Saturday, when we ask for two nights or more.</p></details>
+    <details><summary>Is there wifi and phone signal?</summary><p>Wifi is good all over the house and good enough for video calls in the sitting room. Phone signal is poor in the village, so switch on wifi calling before you come.</p></details>
+    </div><div>
+    <details><summary>When do I pay, and what if I cancel?</summary><p>You pay when you leave, by card or cash. Cancel free of charge up to seven days before you arrive. After that we charge for the first night.</p></details>
+    <details><summary>Can you cook for allergies and special diets?</summary><p>Yes. Vegetarian, vegan and gluten-free are everyday things here. For a serious allergy, please ring us first on <a href="tel:+441632960418">01632 960418</a>. It’s one small kitchen, and we’d rather talk it through.</p></details>
+    <details><summary>What if we arrive after eight?</summary><p>Tell us and we’ll leave the porch light on, your key in the box by the door and something cold to eat if you’d like it.</p></details>
+    <details><summary>Can I charge an electric car?</summary><p>There’s one 7kW point behind the house. It’s £8 for an overnight charge. Mention it in your booking and we’ll keep it for you.</p></details>
+    <details><summary>Can we take the whole house?</summary><p>Yes, for three nights or more. It sleeps fifteen. Ring Ruth on <a href="tel:+441632960418">01632 960418</a> and she’ll work out a price.</p></details>
+    </div>
+  </div>
+</div></section>
+</main>
+<footer class="foot"><div class="in">
+  <div><b>Rowan House</b>Church Lane, Rowthwaite<br>near Sedbergh, Cumbria</div>
+  <div><b>Talk to us</b><a href="tel:+441632960418">01632 960418</a>, 9am to 8pm<br><a href="mailto:ruth@rowanhouse.example">ruth@rowanhouse.example</a></div>
+  <div><b>Book a room</b><a href="#book">Choose your dates</a><br><a href="#rooms">See the six rooms</a></div>
+</div></footer>
+
+<script>
+(() => {
+'use strict';
+const $ = (s,r=document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- the rooms ---------- */
+const ROOMS = [
+  {id:'juniper', name:'Juniper', wk:88, we:98, max:2, bed:'Small double, top floor', say:'The little one under the roof. Mind your head by the window, then look out of it: you can see the top of the Spout from the pillow.', bath:'Shower', art:{wall:'#dfe6ef',cover:'#8a6388',eaves:1,win:[196,64,88,86],bed:[240,150]}},
+  {id:'hazel', name:'Hazel', wk:104, we:118, max:2, bed:'Twin beds, first floor', say:'Two proper full-length single beds and a view over the hens and the vegetable garden. The quietest room we have.', bath:'Bath with shower over', art:{wall:'#e4ebcf',cover:'#c98a2b',twin:1,win:[190,48,100,104]}},
+  {id:'birch', name:'Birch', wk:112, we:128, max:2, bed:'Double, first floor', say:'Morning sun, a desk in the window and the church clock across the green. It stops striking at ten and starts again at seven.', bath:'Shower', art:{wall:'#f6e3ae',cover:'#3d6f86',desk:1,win:[54,54,104,110],bed:[318,176]}},
+  {id:'alder', name:'Alder', wk:128, we:146, max:2, bed:'King, first floor', say:'There’s a deep bath at the window, so you can lie in hot water and look at the hill you’ve just come down.', bath:'Bath in the room, separate shower', art:{wall:'#c4dcda',cover:'#b32d1c',tub:1,win:[48,46,118,104],bed:[336,180]}},
+  {id:'ash', name:'Ash', wk:142, we:162, max:3, bed:'King and a day bed, first floor', say:'The big front room, with a bay window, a stove of its own and a basket of logs. The day bed sleeps a third person.', bath:'Bath and shower', art:{wall:'#cfdcc6',cover:'#143d33',stove:1,bay:1,win:[28,44,150,120],bed:[290,180]}},
+  {id:'hawthorn', name:'Hawthorn', wk:150, we:172, max:4, bed:'King and bunks, ground floor', say:'The old dairy, with its own door to the garden. No steps, a level shower with a seat, and room for a family or a wet dog.', bath:'Level shower', dogs:1, art:{wall:'#f0d5c4',cover:'#2c6650',bunk:1,dog:1,win:[160,54,84,84],bed:[262,150]}},
+];
+const room = id => ROOMS.find(r => r.id === id);
+
+function art(o, small){
+  const [wx,wy,ww,wh] = o.win, B = wy+wh, X = wx+ww, view = (x,y,w,h) => `<path fill="#bcdadb" d="M${x} ${y}h${w}v${h}h-${w}z"/><path fill="#86a876" d="M${x} ${y+h*.62}q${w*.25} ${-h*.36} ${w*.55} ${-h*.06}q${w*.2} ${-h*.2} ${w*.45} ${-h*.04}V${y+h}H${x}z"/><path fill="#4f8459" d="M${x} ${y+h*.84}q${w*.5} ${-h*.16} ${w} 0V${y+h}H${x}z"/>`;
+  const oneBed = (cx,w,c,y=0) => { const l=cx-w/2, r=cx+w/2; return `<path fill="#7a5233" d="M${l-7} ${152+y}q${w/2+7} -26 ${w+14} 0v70h-${w+14}z"/><path fill="#fff" d="M${l} ${190+y}h${w}v30h-${w}z"/>${w>110?`<rect x="${l+8}" y="${172+y}" width="${w/2-14}" height="34" rx="9" fill="#fbfaf4" stroke="#d9dcd2" stroke-width="2"/><rect x="${cx+6}" y="${172+y}" width="${w/2-14}" height="34" rx="9" fill="#fbfaf4" stroke="#d9dcd2" stroke-width="2"/>`:`<rect x="${l+10}" y="${172+y}" width="${w-20}" height="34" rx="9" fill="#fbfaf4" stroke="#d9dcd2" stroke-width="2"/>`}<path fill="${c}" d="M${l} ${212+y}h${w}l12 78H${l-12}z"/><path fill="#fff" d="M${l} ${206+y}h${w}l3 18H${l-3}z"/><path d="M${l-7} ${262+y}H${r+7}M${l-9} ${274+y}H${r+9}" stroke="#fff" stroke-opacity=".55" stroke-width="4"/><path fill="#7a5233" d="M${l-10} ${290+y}h8v10h-8zM${r+2} ${290+y}h8v10h-8z"/>`; };
+  const lamp = x => `<path fill="#7a5233" d="M${x-17} 214h34v7h-34zM${x-13} 221h5v56h-5zM${x+8} 221h5v56h-5z"/><path fill="#26302f" d="M${x-2} 190h4v24h-4z"/><path fill="#f5dd95" d="M${x-10} 166h20l8 26h-36z"/>`;
+  let s = `<path fill="${o.wall}" d="M0 0h480v256H0z"/><path fill="#b98a5f" d="M0 256h480v64H0z"/><path d="M0 274h480M0 296h480M70 256v18M210 274v22M330 256v18M420 274v22M130 296v24M300 296v24" stroke="#a1744b" stroke-width="2.500"/><path fill="#fff" d="M0 248h480v9H0z"/>`;
+  if (o.eaves) s += `<path fill="#f7f5ee" d="M0 0h480v210L376 0H104L0 210z"/><path d="M104 0L0 210M376 0l104 210" stroke="#cdd3cf" stroke-width="3"/><path fill="#7a5233" d="M92 24h296v12H92z"/>`;
+  s += `<path fill="#fff" d="M${wx-8} ${wy-8}h${ww+16}v${wh+16}H${wx-8}z"/>${view(wx,wy,ww,wh)}<path d="M${wx+ww/2} ${wy}v${wh}M${wx} ${wy+wh/2}h${ww}" stroke="#fff" stroke-width="5"/><path fill="#fff" d="M${wx-14} ${B+6}h${ww+28}v8H${wx-14}z"/>`;
+  if (o.bay) s += `<path d="M${wx+ww*.25} ${wy}v${wh}M${wx+ww*.75} ${wy}v${wh}" stroke="#fff" stroke-width="7"/><path fill="${o.cover}" d="M${wx-10} ${B+14}h${ww+20}v14H${wx-10}z"/><path fill="#fff" d="M${wx-10} ${B+28}h${ww+20}v56H${wx-10}z"/><path d="M${wx+40} ${B+28}v56M${wx+110} ${B+28}v56" stroke="#d9dcd2" stroke-width="3"/><path fill="#b32d1c" d="M${wx+6} ${B-6}l28-4 4 24H${wx+8}z"/>`;
+  if (!o.eaves && !o.bay) s += `<path fill="${o.cover}" opacity=".85" d="M${wx-26} ${wy-16}h26q4 ${wh*.6} -8 ${wh+34}h-24q8 -${wh*.6} 6 -${wh+34}zM${X} ${wy-16}h26q-2 ${wh*.6} 6 ${wh+34}h-24q-12 -${wh*.6} -8 -${wh+34}z"/><path fill="#5a3d2b" d="M${wx-34} ${wy-20}h${ww+68}v6H${wx-34}z"/>`;
+  if (o.twin) s += oneBed(112,92,o.cover)+oneBed(368,92,o.cover)+lamp(240);
+  if (o.desk) s += `<path fill="#7a5233" d="M34 206h142v9H34zM42 215h8v68h-8zM160 215h8v68h-8zM88 238h34v7H88zM90 245h6v40h-6zM114 245h6v40h-6zM86 226h38v5H86z"/><path fill="#fff" d="M60 199h34v7H60z"/><path fill="#b32d1c" d="M64 192h28v7H64z"/><path fill="#26302f" d="M142 180h4v26h-4z"/><path fill="#f5dd95" d="M134 164h20l7 18h-34z"/>`;
+  if (o.tub) s += `<path fill="#fff" stroke="#c9d3d0" stroke-width="3" d="M30 206h166q2 62 -34 66H64q-36 -4 -34 -66z"/><path fill="#fff" stroke="#c9d3d0" stroke-width="3" d="M22 200h182v10H22z"/><path fill="#26302f" d="M66 272h12l-4 12h-8zM148 272h12v12h-8z"/><path fill="none" stroke="#26302f" stroke-width="5" d="M178 200v-26q0 -12 -14 -12v10"/><path fill="${o.cover}" d="M52 200h34v36H52z"/>`;
+  if (o.stove) s += `<path fill="#26302f" d="M420 0h12v150h-12zM394 150h64v8h-64zM398 158h56v92h-56zM402 250h7v8h-7zM443 250h7v8h-7z"/><path fill="#f0a53a" d="M407 172h38v42h-38z"/><path fill="#d8432b" d="M412 214q-2 -16 9 -28q2 10 6 12q3 -4 3 -10q12 14 9 26z"/><path fill="#a9764d" d="M400 282h56l-6 24h-44z"/><path stroke="#5a3d2b" stroke-width="8" stroke-linecap="round" d="M410 278h30M416 270h30"/>`;
+  if (o.bunk) s += `<path fill="#c69a6a" d="M364 74h10v220h-10zM464 74h10v220h-10z"/><path fill="#fff" d="M372 122h94v14h-94zM372 218h94v14h-94z"/><path fill="${o.cover}" d="M396 116h70v20h-70z"/><path fill="#c98a2b" d="M396 212h70v20h-70z"/><path fill="#c69a6a" d="M364 136h110v10H364zM364 232h110v10H364z"/><path stroke="#c69a6a" stroke-width="5" d="M382 146v146M402 146v146M382 170h20M382 194h20M382 256h20M382 276h20"/>`;
+  if (o.dog) s += `<path fill="#2c6650" d="M24 60h84v198H24z"/><path fill="#fff" d="M18 54h96v8H18zM16 54h8v204h-8zM108 54h8v204h-8z"/><path fill="#bcdadb" d="M36 74h60v70H36z"/><path d="M66 74v70M36 108h60" stroke="#fff" stroke-width="4"/><circle cx="96" cy="170" r="4" fill="#f5dd95"/><ellipse cx="82" cy="294" rx="54" ry="14" fill="#8a5a3a"/><path fill="#26302f" d="M42 288q4 -30 40 -28q34 0 40 28z"/><path fill="#26302f" d="M46 264q-12 -2 -14 14q0 12 14 12h18v-24z"/><path fill="#fff" d="M36 274q8 -4 14 4l-6 10q-10 2 -10 -6z"/><circle cx="48" cy="272" r="2.500" fill="#fff"/><path fill="#26302f" d="M54 262l12 -4 -2 20 -10 -2z"/>`;
+  if (o.bed) { s += oneBed(o.bed[0],o.bed[1],o.cover); if (o.eaves) s += lamp(136)+lamp(344); if (o.desk) s += lamp(440); if (o.tub) s += lamp(456); }
+  return `<svg viewBox="0 0 480 320" ${small?'aria-hidden="true"':`role="img" aria-label="Drawing of the room"`}>${s}</svg>`;
+}
+const gbp = n => '£' + n.toLocaleString('en-GB');
+$('#roomList').innerHTML = ROOMS.map(r => `<article class="room">${art(r.art).replace('Drawing of the room','Drawing of '+r.name)}<div class="txt"><h3>${r.name}</h3><p class="bed">${r.bed}. ${r.bath}. Sleeps ${r.max}.</p><p class="say">${r.say}</p><p class="price"><b>${gbp(r.wk)}</b> a night<span>${gbp(r.we)} on Friday and Saturday${r.dogs?'. Dogs £10 a night':''}</span></p><button class="btn alt" data-room="${r.id}">See when ${r.name} is free</button></div></article>`).join('');
+
+/* ---------- dates (whole days only) ---------- */
+const iso = d => d.toISOString().slice(0,10), D = s => new Date(s+'T00:00:00Z');
+const add = (s,n) => { const d = D(s); d.setUTCDate(d.getUTCDate()+n); return iso(d); };
+const now = new Date(), today = iso(new Date(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())));
+const MON = ['January','February','March','April','May','June','July','August','September','October','November','December'], WD = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const dow = s => D(s).getUTCDay(), num = s => Math.round(D(s)/864e5);
+const longD = s => `${WD[dow(s)]} ${D(s).getUTCDate()} ${MON[D(s).getUTCMonth()]} ${D(s).getUTCFullYear()}`;
+const shortD = s => `${WD[dow(s)].slice(0,3)} ${D(s).getUTCDate()} ${MON[D(s).getUTCMonth()].slice(0,3)}`;
+const nightsOf = (a,b) => { const o = []; for (let d=a; d<b; d=add(d,1)) o.push(d); return o; };
+const hash = (a,b) => { let h = (a*374761393 + b*668265263) | 0; h = Math.imul(h ^ (h>>>13), 1274126177); return (h ^ (h>>>16)) >>> 0; };
+/* made-up existing bookings: fixed for any given date */
+function taken(id, date){
+  const r = ROOMS.findIndex(x=>x.id===id), n = num(date), k = n + r*4, block = Math.floor(k/10), h = hash(block, r+1), pos = k%10, st = h%8, len = 1 + (h>>>5)%4;
+  if (pos >= st && pos < st+len) return true;
+  const w = dow(date); return (w===5||w===6) && hash(Math.floor((n+4)/7), r+31)%100 < 42;
+}
+const MAXN = 14, LAST = add(today, 365), FIRST = add(today, 1).slice(0,7), TEL = '<a href="tel:+441632960418">01632 960418</a>';
+
+/* ---------- booking ---------- */
+const B = {in:null, out:null, guests:2, room:null, dinners:[], dog:false, month:FIRST, f:{name:'',email:'',phone:'',arrive:'',note:''}, msg:'', errs:{}, done:false, ref:'', again:false};
+/* a reload keeps what was chosen and typed, in this tab only */
+const KEEP = ['in','out','guests','room','dinners','dog','month','f','done','ref','again'];
+const save = () => { try { sessionStorage.setItem('rowan', JSON.stringify(B, (k,v) => k==='' || KEEP.includes(k) || !(k in B) ? v : undefined)); } catch {} };
+try { const s = JSON.parse(sessionStorage.getItem('rowan')); if (s && (!s.in || s.in > today)) { for (const k of KEEP) if (k in s) B[k] = s[k]; if (B.month < FIRST) B.month = FIRST; } } catch {}
+const suits = r => r.max >= B.guests;
+const freeAll = (id,a,b) => nightsOf(a,b).every(d => !taken(id,d));
+const full = d => { const l = ROOMS.filter(suits); return l.every(r => taken(r.id,d)); };
+const canOut = d => B.in && !B.out && d > B.in && num(d)-num(B.in) <= MAXN && ROOMS.some(r => suits(r) && freeAll(r.id,B.in,d));
+const nights = () => B.in && B.out ? nightsOf(B.in,B.out) : [];
+const satRule = () => { const n = nights(); return n.length === 1 && dow(n[0]) === 6; };
+const dinnerNight = d => ![2,3].includes(dow(d));
+function why(r){
+  if (!suits(r)) return `Sleeps ${r.max}`;
+  const t = nights().filter(d => taken(r.id,d));
+  return t.length ? (t.length === nights().length ? 'Taken' : `Taken on ${t.length>2?`${t.length} of these nights`:t.map(shortD).join(' and ')}`) : '';
+}
+function bill(r){
+  const n = nights(), wk = n.filter(d => ![5,6].includes(dow(d))).length, we = n.length-wk, out = [], ns = x => `${x} night${x===1?'':'s'}`;
+  if (wk) out.push([`${ns(wk)} at ${gbp(r.wk)}`, wk*r.wk]);
+  if (we) out.push([`${ns(we)} (Fri, Sat) at ${gbp(r.we)}`, we*r.we]);
+  if (B.guests === 1) out.push([`One person, ${gbp(15)} a night off`, -15*n.length]);
+  if (B.guests > 2) out.push([`${B.guests-2} extra ${B.guests===3?'person':'people'}, ${gbp(25)} a night${B.guests===3?'':' each'}`, 25*(B.guests-2)*n.length]);
+  if (B.dog && r.dogs) out.push([`Dog, £10 a night`, 10*n.length]);
+  const din = B.dinners.filter(d => n.includes(d)).length;
+  if (din) out.push([`Dinner for ${B.guests}, ${ns(din)}`, 32*B.guests*din]);
+  return {rows:out, total:out.reduce((a,x)=>a+x[1],0)};
+}
+const roomTotal = r => { const s = [B.dinners,B.dog]; B.dinners=[]; B.dog=false; const t = bill(r).total; [B.dinners,B.dog]=s; return t; };
+
+const addMonth = (m,n) => { const d = D(m+'-01'); d.setUTCMonth(d.getUTCMonth()+n); return iso(d).slice(0,7); };
+function monthHTML(m, cls){
+  const f = m+'-01', lead = (dow(f)+6)%7, len = num(addMonth(m,1)+'-01')-num(f); let c = '', wk = '';
+  for (let i=0;i<lead;i++) wk += '<td></td>';
+  for (let i=0;i<len;i++) { const d = add(f,i), mine = B.room && taken(B.room,d), fl = full(d);
+    const dis = d <= today || d > LAST || (fl && !canOut(d) && d !== B.out);
+    const cl = [d===B.in&&'a', d===B.in&&B.out&&'r', d===B.out&&'z', B.out&&d>B.in&&d<B.out&&'mid', d>today&&(fl||mine)&&'no'].filter(Boolean).join(' ');
+    const lab = `${longD(d)}${d===B.in?', arriving':d===B.out?', leaving':''}${d<=today?'':fl?', full':mine?`, ${room(B.room).name} taken`:''}`;
+    wk += `<td><button type="button" class="day ${cl}" data-d="${d}" ${dis?'disabled':''} tabindex="-1" aria-label="${lab}" ${d===B.in||d===B.out?'aria-pressed="true"':''}>${i+1}</button></td>`;
+    if ((lead+i)%7===6) { c += `<tr>${wk}</tr>`; wk=''; } }
+  if (wk) c += `<tr>${wk}</tr>`;
+  return `<table class="cal ${cls}"><caption>${MON[+m.slice(5)-1]} ${m.slice(0,4)}</caption><thead><tr>${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${c}</tbody></table>`;
+}
+const bk = $('#bk');
+function render(focus){
+  save();
+  $('#bkT').textContent = B.done ? 'Your booking request' : 'Book a room';
+  if (B.done) { $('#bkSay').textContent = ''; return doneHTML(focus); }
+  const n = nights(), r = B.room && room(B.room), bad = r && n.length ? why(r) : '', arrow = p => `<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="${p}" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round"/></svg>`;
+  const say = B.msg || (!B.in ? 'Pick the day you arrive.' : !B.out ? `Arriving ${longD(B.in)}. Now pick the day you leave.` : satRule() ? 'A Saturday night needs a second night with it. Pick a new arrival day to start again.' : `${longD(B.in)} to ${longD(B.out)}, ${n.length} night${n.length===1?'':'s'}. Pick another day to start again.`);
+  const anyFree = !n.length || ROOMS.some(x => !why(x));
+  const eat = n.filter(dinnerNight), late = B.dinners.includes(B.in) && ['6pm to 8pm','After 8pm'].includes(B.f.arrive);
+  const b = r && n.length && !bad && !satRule() ? bill(r) : null;
+  const loud = `${B.guests} guest${B.guests===1?'':'s'}. ${say}${b?` ${r.name}, total ${gbp(b.total)}.`:''}`.replace(/<[^>]+>/g,''); if (focus !== 'load' && $('#bkSay').textContent !== loud) $('#bkSay').textContent = loud;
+  bk.innerHTML = `<form class="bk" novalidate><div>
+    <div class="block"><h3>When, and how many of you</h3>
+      <div class="guests"><span id="gl">Guests</span><div class="stepr" role="group" aria-labelledby="gl"><button type="button" data-g="-1" data-k="g-" aria-label="One guest fewer" ${B.guests<2?'disabled':''}>−</button><output aria-live="off">${B.guests} ${B.guests===1?'guest':'guests'}</output><button type="button" data-g="1" data-k="g+" aria-label="One guest more" ${B.guests>3?'disabled':''}>+</button></div></div>${B.guests>3?`<p class="hint" style="margin:-8px 0 18px">More than four of you? Ring us on ${TEL}.</p>`:''}
+      <div class="cals"><div class="calnav"><button type="button" data-m="-1" data-k="m-" aria-label="Earlier month" ${B.month<=FIRST?'disabled':''}>${arrow('M11 3L5 9l6 6')}</button><button type="button" data-m="1" data-k="m+" aria-label="Later month" ${addMonth(B.month,1)>LAST.slice(0,7)?'disabled':''}>${arrow('M7 3l6 6-6 6')}</button></div>${monthHTML(B.month,'')}${monthHTML(addMonth(B.month,1),'m2')}</div>
+      <p class="hint">${say}</p><p class="hint"><s>Crossed out</s> means ${r?`${r.name} is taken that night`:'we’re full that night'}.${r?` <button type="button" data-anyroom data-k="any">Show dates for any room</button>`:''}</p></div>
+    <div class="block"><h3 id="rl">Which room</h3>
+      ${anyFree?'':'<p class="er" style="margin:0 0 10px">No single room is free for all of those nights. Try moving your stay by a day or two.</p>'}
+      <div class="pick" role="radiogroup" aria-labelledby="rl">${ROOMS.map(x => { const no = n.length ? why(x) : suits(x)?'':`Sleeps ${x.max}`;
+        return `<label class="${no?'is-no':''}"><input type="radio" name="room" value="${x.id}" data-k="r-${x.id}" ${B.room===x.id?'checked':''} ${no&&B.room!==x.id?'disabled':''}><span class="th">${art(x.art,1)}</span><span><b>${x.name}</b><small>${x.bed}${x.dogs?', takes dogs':''}</small></span><span class="pr">${no || (n.length&&!satRule() ? `<b>${gbp(roomTotal(x))}</b><small>for ${n.length} night${n.length===1?'':'s'}</small>` : `<b>${gbp(x.wk)}</b><small>a night, ${gbp(x.we)} Fri, Sat</small>`)}</span></label>`; }).join('')}</div></div>
+    ${n.length?`<div class="block"><h3>Dinner${r?.dogs?' and dogs':''}</h3>${eat.length?'<p class="hint" style="margin:-6px 0 8px">Dinner is one sitting, at seven o’clock.</p>':''}<div class="extras">${eat.length?eat.map(d=>`<label><input type="checkbox" data-din="${d}" data-k="d-${d}" ${B.dinners.includes(d)?'checked':''}> Dinner on ${longD(d).replace(/ \d{4}$/,'')}, ${gbp(32*B.guests)} for ${B.guests}</label>`).join(''):'<p>The kitchen is shut on Tuesday and Wednesday nights, so there’s no dinner during these dates.</p>'}${r?.dogs?`<label><input type="checkbox" data-dog data-k="dog" ${B.dog?'checked':''}> Bringing a dog, £10 a night</label>`:''}</div></div>`:''}
+    <div class="block"><h3>About you</h3><div class="fields">
+      ${field('name','Your name','autocomplete="name" required')}${field('email','Email','type="email" autocomplete="email" inputmode="email" required')}${field('phone','Phone <i>(optional)</i>','type="tel" autocomplete="tel"')}
+      <label><span>Arriving about</span><select name="arrive" data-k="arrive">${['Not sure yet','4pm to 6pm','6pm to 8pm','After 8pm'].map(o=>`<option ${B.f.arrive===o?'selected':''}>${o}</option>`).join('')}</select>${late?'<span class="hint" style="font-weight:400">Dinner is at seven, so you may miss it on the night you arrive.</span>':''}</label>
+      <label class="wide"><span>Anything we should know? <i>(food you don’t eat, a cot, a train to meet)</i></span><textarea name="note" rows="3" data-k="note">${esc(B.f.note)}</textarea></label></div></div>
+    </div>
+    <aside class="sum" aria-label="Your stay"><h3>Your stay</h3>
+      ${n.length?`<p class="when">${shortD(B.in)} to ${shortD(B.out)} ${B.out.slice(0,4)}<br>${n.length} night${n.length===1?'':'s'}, ${B.guests} guest${B.guests===1?'':'s'}${r?`, ${r.name}`:''}</p>`:`<p class="when none">${r?`${r.name}. `:''}Choose your dates${r?'':' and a room'} and the total will show here.</p>`}
+      ${b?`<table>${b.rows.map(([l,v])=>`<tr><td>${l}</td><td>${v<0?'−':''}${gbp(Math.abs(v))}</td></tr>`).join('')}<tr class="t"><td>Total</td><td>${gbp(b.total)}</td></tr></table>`:n.length?`<p class="er" style="margin:12px 0">${satRule()?'Saturday nights need a stay of two nights or more.':bad?`${r.name}: ${bad.charAt(0).toLowerCase()+bad.slice(1)}. Choose another room or other dates.`:'Choose a room to see the total.'}</p>`:''}
+      <div class="er" role="alert" id="serr">${B.errs.stay||''}</div>
+      <button class="btn">Send booking request</button>
+      <p class="small">Breakfast is included. Nothing to pay now. Ruth checks each request and writes back to confirm.</p></aside></form>`;
+  // one tab stop per calendar
+  const days = [...bk.querySelectorAll('.day:not(:disabled)')].filter(x=>x.offsetParent), t = days.find(x=>x.dataset.d===(/^\d{4}-/.test(focus)?focus:B.out||B.in)) || days[0]; if (t) t.tabIndex = 0;
+  if (focus) (bk.querySelector(`[data-d="${focus}"]`) || bk.querySelector(`[data-k="${CSS.escape(focus)}"]`))?.focus({preventScroll:true});
+}
+const field = (k,l,at) => `<label><span>${l}</span><input name="${k}" data-k="${k}" ${at} value="${esc(B.f[k])}" ${B.errs[k]?`aria-invalid="true" aria-describedby="e-${k}"`:''}>${B.errs[k]?`<div class="er" id="e-${k}">${B.errs[k]}</div>`:''}</label>`;
+function doneHTML(focus){
+  const r = room(B.room), b = bill(r), n = nights(), din = B.dinners.filter(d=>n.includes(d));
+  const ref = B.ref ||= 'RH-' + String(hash(num(B.in)*7+num(B.out), ROOMS.indexOf(r)+B.f.email.length*11)%9000+1000); save();
+  const row = (a,c) => c ? `<dt>${a}</dt><dd>${c}</dd>` : '';
+  bk.innerHTML = `<div class="done"><h3 tabindex="-1">Thank you, ${esc(B.f.name.trim().split(/\s+/)[0])}. We have your ${B.again?'changes':'request'}.</h3>
+    <p>It’s not a booking until Ruth has said yes. She’ll write to ${esc(B.f.email.trim())} within a day. If you don’t hear, ring ${TEL} and give the reference.</p>
+    <dl>${row('Reference',ref)}${row('Room',`${r.name}, ${r.bed.toLowerCase()}`)}${row('Arrive',longD(B.in)+(B.f.arrive&&B.f.arrive!=='Not sure yet'?`, ${B.f.arrive.toLowerCase()}`:', from 4pm'))}${row('Leave',longD(B.out)+', by 10.30am')}${row('Guests',B.guests+(B.dog&&r.dogs?' and a dog':''))}${row('Dinner',din.map(shortD).join(', '))}${row('Phone',esc(B.f.phone.trim()))}${row('Your note',esc(B.f.note.trim()))}${row('Total',`${gbp(b.total)}, paid when you leave`)}</dl>
+    <p>Plans change: you can cancel free of charge until ${add(B.in,-7) >= today ? longD(add(B.in,-7)) : 'Ruth confirms'}.</p>
+    <div class="acts"><button class="btn alt" data-again="1">Change this request</button><button class="btn alt" data-again="2">Start a new one</button></div></div>`;
+  if (focus !== 'load') { $('.done h3').focus({preventScroll:true}); $('#book').scrollIntoView(); }
+}
+
+const toBook = () => { $('#bkT').focus({preventScroll:true}); $('#book').scrollIntoView(); };
+bk.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return; const a = t.dataset;
+  if (a.d) { B.msg=''; const d = a.d;
+    if (!B.in || B.out || d <= B.in) { if (full(d)) { B.msg = `We’re full on the night of ${longD(d)}. Pick another day to arrive.`; } else { B.in = d; B.out = null; } }
+    else if (num(d)-num(B.in) > MAXN) B.msg = `For more than 14 nights, please ring us on ${TEL}. Pick an earlier day to leave.`;
+    else { B.out = d; B.dinners = B.dinners.filter(x => x>=B.in && x<d); }
+    B.errs.stay=''; render(d); }
+  if (a.m) { B.month = addMonth(B.month,+a.m); render(a.k); if (document.activeElement === document.body) bk.querySelector(`[data-m="${-a.m}"]`).focus(); }
+  if (a.g) { B.guests += +a.g; B.msg=''; B.errs.stay=''; render(a.k); if (document.activeElement === document.body) bk.querySelector(`[data-g="${-a.g}"]`).focus(); }
+  if ('anyroom' in a) { B.room=null; B.dog=false; B.msg=''; B.errs.stay=''; render(); bk.querySelector('.day[tabindex="0"]')?.focus({preventScroll:true}); }
+  if (a.again) { B.done=false; B.again = a.again==='1'; if (!B.again) { Object.assign(B,{in:null,out:null,room:null,dinners:[],dog:false,guests:2,ref:'',month:FIRST}); B.f.note = B.f.arrive = ''; } render(); toBook(); }
+});
+bk.addEventListener('keydown', e => {
+  const d = e.target.dataset?.d, step = {ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key]; if (!d || !step) return; e.preventDefault();
+  for (let x = add(d,step), i=0; i<40 && x>today && x<=LAST; i++, x=add(x,step)) {
+    let el = bk.querySelector(`[data-d="${x}"]`);
+    if (!el || el.offsetParent === null) { B.month = x < B.month ? addMonth(B.month,-1) : addMonth(B.month,1); render(); el = bk.querySelector(`[data-d="${x}"]`); }
+    if (el && !el.disabled) { bk.querySelectorAll('.day[tabindex="0"]').forEach(o=>o.tabIndex=-1); el.tabIndex=0; el.focus(); return; } }
+});
+const wrong = k => { const v = B.f[k].trim(); return k==='name' ? (v ? '' : 'Please tell us your name.') : k==='email' ? (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : v ? 'That email address doesn’t look complete.' : 'We need an email address to reply to.') : ''; };
+bk.addEventListener('input', e => { const t = e.target, k = t.name; if (!(k in B.f)) return; B.f[k] = t.value; save();
+  if (B.errs[k] && !wrong(k)) { delete B.errs[k]; t.removeAttribute('aria-invalid'); t.removeAttribute('aria-describedby'); $('#e-'+k)?.remove(); } });
+bk.addEventListener('change', e => { const t = e.target;
+  if (t.name==='arrive') render('arrive');
+  if (t.name==='room') { B.room = t.value; if (!room(B.room).dogs) B.dog=false; B.errs.stay=''; render('r-'+t.value); }
+  if (t.dataset.din) { B.dinners = t.checked ? [...B.dinners,t.dataset.din].sort() : B.dinners.filter(x=>x!==t.dataset.din); render(t.dataset.k); }
+  if ('dog' in t.dataset) { B.dog = t.checked; render('dog'); } });
+bk.addEventListener('submit', e => { e.preventDefault();
+  const er = B.errs = {}, r = B.room && room(B.room);
+  const hush = s => `<span class="sr">${s}</span>`; // already on screen in the summary: said aloud, not shown twice
+  for (const k of ['name','email']) if (wrong(k)) er[k] = wrong(k);
+  if (!B.in || !B.out) er.stay = 'Choose the days you arrive and leave.'; else if (satRule()) er.stay = hush('Saturday nights need a stay of two nights or more.'); else if (!r) er.stay = hush('Choose a room.'); else if (why(r)) er.stay = hush(`${r.name} is not free for this stay.`);
+  if (Object.keys(er).length) { render(); if (er.stay) $('.cals').scrollIntoView({block:'center'}); const f = er.stay ? bk.querySelector(!B.in||!B.out||satRule() ? '.day[tabindex="0"]' : '[name=room]:not(:disabled)') : bk.querySelector('[aria-invalid]'); f?.focus({preventScroll:!!er.stay}); return; }
+  B.done = true; render(); });
+$('#roomList').addEventListener('click', e => { const id = e.target.dataset?.room; if (!id) return; if (B.done) { $('.done h3').focus({preventScroll:true}); $('#book').scrollIntoView(); return; } B.room = id; B.msg = ''; B.errs = {}; const m = room(id).max; if (!room(id).dogs) B.dog = false;
+  if (B.guests > m) { B.guests = m; B.msg = `${room(id).name} sleeps ${m}, so this is now for ${m} guests.${B.in?'':' Pick the day you arrive.'}`; } render(); toBook(); });
+
+/* ---------- walks ---------- */
+const WALKS = [
+  {id:'beck', c:'#b32d1c', name:'The beck and the church', m:'2 miles, 1 hour, nearly flat', p:[600,620,680,720,690,640,600], say:'Up Church Lane, across the stepping stones and home by the mill. Good before breakfast. After heavy rain, use the footbridge instead of the stones.', d:'M340 262C352 236 380 208 412 212C462 218 494 250 480 276C456 304 366 298 340 262'},
+  {id:'spout', c:'#1f5f9e', name:'Cautley Spout and back', m:'3½ miles, 2 hours, 700 feet up', p:[600,560,600,720,1000,1290,1000,720,600,560,600], say:'Over the river and up the valley to the foot of the highest waterfall above ground in England. It’s a stony path but an easy one until the last climb.', d:'M340 262C322 256 306 240 292 226C262 212 232 204 206 176'},
+  {id:'calf', c:'#6f4470', name:'The Calf by the Spout', m:'8 miles, 5 hours, 1,900 feet up', p:[600,560,720,1290,1700,2218,2060,1900,1500,900,600], say:'Up beside the falls to the top of the Howgills at 2,218 feet, then south along the ridge and down the grass. On a clear day you can see the sea. Take a map even when the top looks clear.', d:'M340 262C318 262 300 246 284 232C254 222 222 208 196 178C176 156 144 146 104 152C96 190 112 226 134 256C168 286 236 302 290 296C314 290 330 280 340 262'},
+  {id:'sed', c:'#8a5200', name:'Down the river to Sedbergh', m:'5 miles one way, 2½ hours, downhill', p:[600,570,540,520,480,460,420,400], say:'Follow the Rawthey through hay meadows and alder woods into town, where there’s cake and a great many second-hand books. Ring and Will fetches you for £8, or walk back up.', d:'M340 262C324 282 306 302 282 322C240 346 196 372 164 400C140 418 116 430 92 446'},
+];
+let onW = 'spout';
+const prof = w => { const lo=350, hi=2300, n=w.p.length-1, pts=w.p.map((v,i)=>`${(i/n*96).toFixed(1)} ${(44-(v-lo)/(hi-lo)*40).toFixed(1)}`); return `<svg class="pf" viewBox="0 0 96 46" width="96" height="46" aria-hidden="true"><path d="M0 46L${pts.join('L')}L96 46z" fill="${w.c}" opacity=".22"/><path d="M${pts.join('L')}" fill="none" stroke="${w.c}" stroke-width="2.500" stroke-linejoin="round"/></svg>`; };
+function drawWalks(focus){
+  $('#walkList').innerHTML = WALKS.map(w=>`<div class="walk"><div class="row${w.id===onW?' on':''}"><span class="sw" style="background:${w.c}"></span><h3><button data-w="${w.id}" aria-expanded="${w.id===onW}">${w.name}</button></h3><p class="m">${w.m}</p>${prof(w)}</div>${w.id===onW?`<p class="more">${w.say}</p>`:''}</div>`).join('');
+  const rt = WALKS.map(w=>`<path class="route ${w.id===onW?'on':''}" stroke="${w.c}" d="${w.d}"/>`), i = WALKS.findIndex(w=>w.id===onW); if (i>=0) rt.push(rt.splice(i,1)[0]);
+  $('#map').innerHTML = `<svg viewBox="0 0 520 470" role="img" aria-label="Sketch map of the four walks around Rowthwaite.${i<0?'':` ${WALKS[i].name} is highlighted.`}">
+    <path fill="#dbe8cf" d="M0 0h520v470H0z"/>
+    <path fill="#c6d9b4" d="M0 0h270C282 70 268 120 250 170C236 230 220 290 150 330C90 356 40 350 0 366z"/><path fill="#b2caa0" d="M0 30C80 20 190 30 220 100C240 170 200 250 130 280C80 300 30 290 0 296z"/><path fill="#9dba8c" d="M20 90C70 60 160 70 172 130C178 190 130 236 80 232C30 226 -10 140 20 90z"/><path fill="#89a978" d="M64 118C96 100 136 116 138 150C136 186 96 198 74 180C54 164 48 132 64 118z"/>
+    <path fill="#c6d9b4" d="M520 110C470 140 452 200 470 260C482 320 500 340 520 350z"/><path fill="#b2caa0" d="M520 170C498 196 494 250 520 290z"/>
+    <path d="M196 160l18 26M208 152l18 28M186 172l14 24" stroke="#5e6b5a" stroke-width="3"/>
+    <path fill="none" stroke="#5a9cc0" stroke-width="8" stroke-linecap="round" d="M430 -5C408 60 372 110 338 164C318 200 306 226 300 250C288 296 250 326 206 352C150 388 100 412 40 475"/><path fill="none" stroke="#5a9cc0" stroke-width="4" d="M150 128C180 144 196 162 208 182C236 206 270 214 306 232M500 268C470 270 440 240 404 232C376 226 350 222 316 206"/>
+    <path fill="none" stroke="#fff" stroke-width="9" d="M470 -5C440 70 398 124 362 180C340 216 326 250 318 282C300 330 250 358 214 382C160 414 120 436 70 475"/><path fill="none" stroke="#7a8782" stroke-width="2" d="M470 -5C440 70 398 124 362 180C340 216 326 250 318 282C300 330 250 358 214 382C160 414 120 436 70 475"/>
+    <path fill="none" stroke="#fff" stroke-width="6" d="M356 190C380 200 372 232 340 262"/>
+    <g fill="#51626e"><path d="M374 266h14v10h-14zM396 264h12v10h-12zM422 268h12v9h-12z"/><path d="M382 242h16v12h-16zM398 230h8v24h-8z"/></g>
+    ${rt.join('')}
+    <path d="M206 160v28" stroke="#fff" stroke-width="7"/><path fill="#22352f" d="M95 156l9-16 9 16z"/>
+    <circle cx="340" cy="262" r="11" fill="#b32d1c" stroke="#fff" stroke-width="4"/>
+    <g stroke="#e8f0dd" stroke-width="5" paint-order="stroke" stroke-linejoin="round"><text x="336" y="316" font-weight="700" style="font-weight:700">Rowan House</text><text x="218" y="142">Cautley Spout</text><text x="42" y="130">The Calf</text><text x="411" y="254">Church</text><text x="458" y="46">A683</text><text x="122" y="456">to Sedbergh</text></g>
+    <g transform="translate(484 414)"><path d="M0 22V-14M-8 -4L0 -16L8 -4" fill="none" stroke="#22352f" stroke-width="3"/><text x="0" y="40" text-anchor="middle">N</text></g>
+  </svg><figcaption>A sketch, not to scale. Borrow a proper map from the hall.</figcaption>`;
+  if (focus) $(`[data-w="${focus}"]`).focus({preventScroll:true});
+}
+$('#walkList').addEventListener('click', e => { const b = e.target.closest('[data-w]'); if (b) { const w = b.dataset.w; onW = onW===w ? '' : w; drawWalks(w); } });
+
+/* ---------- menu ---------- */
+const menu = $('#menu'), nav = $('#nav'), setNav = o => { nav.classList.toggle('open',o); menu.setAttribute('aria-expanded',o); menu.textContent = o ? 'Close' : 'Menu'; };
+menu.onclick = () => setNav(!nav.classList.contains('open'));
+nav.onclick = () => setNav(false);
+document.addEventListener('keydown', e => { if (e.key==='Escape' && nav.classList.contains('open')) { setNav(false); menu.focus(); } });
+
+drawWalks(); render('load');
+})();
+</script>
+</body>
+</html>

@@ -46,17 +46,14 @@ asking and it fixes as it goes and reports after.
 
 ## Does it help?
 
-**This version, 1.10.0, has not been blind-tested, and the newest evidence is against the skill.** In the latest blind test, 1.7.0 and 1.6.0 were compared
-with the same model asked plainly to do the job, on three new pages:
+**The newest evidence is against the skill, for how a page looks.** In the last two blind tests the owner, picking without knowing which was which, put the same model asked
+plainly to do the job first on all six pages, over versions 1.6.0, 1.7.0 and 1.9.0. This version, 1.10.0, is 1.9.0 with a check for 3D scenes.
 
-- **The owner,** picking without knowing which was which, put the plain version first on all three. A round earlier they had put 1.6.0 above plain
-  on two pages of three.
-- **AI judges** put 1.6.0 above plain in 5 of 6 judgements, 1.7.0 above plain in 4 of 6, and 1.7.0 above 1.6.0 in only 1 of 6.
-- **It costs more:** 1.7.0 used 2.5 times the tokens of the plain request.
-- **What it did do:** it fixed faults the others left, such as "3,5" hours being billed as 35.
+- **Earlier it did better:** the owner put 1.6.0 above plain on two pages of three, and AI judges put it above plain in 11 of 12 judgements.
+- **It costs more:** 1.9.0 used 2.7 times the tokens of the plain request.
+- **What it does do:** its scripts find faults nobody sees in a picture, such as "3,5" hours billed as 35, or work lost when two windows are open.
 
-1.9.0 was the answer to that, and is unproven; 1.10.0 adds only a check for maps and 3D scenes. It does less: it keeps a page's layout and spacing, tries the smallest fix first, asks for a shorter record, and measures whether
-a pass has packed the page.
+So use it to find and fix what is broken, and do not expect it to make a page look better than a plain request would.
 
 For only finding faults, earlier versions did no better than a plain request. The tests are small:
 [evals/](evals/README.md) has every page, verdict, prompt and limit.

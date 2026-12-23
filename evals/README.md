@@ -15,9 +15,9 @@ what each session cost are in [results/](results/).
 | Does it find more planted faults than the plain request? | No: 24 of 24 each | No: 22 of 24, against 23 | not tested | not tested |
 | Tokens, against the plain request | 1.6 times the price | 1.8 times | 3.2, then 2.2 times | **2.5 times** |
 
-**The newest evidence is against the skill.** In round 4 the owner put the plain request first on all three pages, and on every page liked the untouched
-page better than at least one of the skill's two versions. Version 1.7.0, meant to be better than 1.6.0, lost to it in 5 of 6 AI judgements. The AI judges
-still put 1.6.0 above plain. For only **finding** faults, a plain request to a strong model did as well.
+**The newest evidence is against the skill.** In rounds 4 and 5 the owner put the plain request first on all six pages, over 1.6.0, 1.7.0 and 1.9.0. In round 4 they liked
+the untouched page better than at least one of the skill's versions on every page; in round 5 they put 1.9.0 above it on all three. The AI judges put 1.6.0 above plain, and 1.7.0 below 1.6.0 in 5
+of 6 judgements; they were not asked in round 5. For only **finding** faults, a plain request to a strong model did as well.
 
 ## How the tests work
 
@@ -191,6 +191,29 @@ less than 1.6.0, which was the hope: 15% more tokens.
 **A second look.** The session that ran the test wrote its own order before opening a verdict, knowing which was which
 ([notes](results/2026-12-23-round-4/second-look.md)): 1.7.0 first on two pages, 1.6.0 on the third, plain third every time. It judged as the AI judges do, by faults fixed, and is as far from the owner as they are.
 
+## Round 5: version 1.9.0, the lighter one, against a plain request
+
+Seven sessions, the owner as the only judge, and what to do with each answer [written down first](results/2026-12-23-round-5/plan.md).
+
+| Page | The owner's order, best first |
+|---|---|
+| Staff rota | plain > **1.9.0** > before |
+| Guesthouse | plain > **1.9.0** > before |
+| Reading log | plain > **1.9.0** > before |
+
+| Three pages improved | Tokens, all | Tokens written | Minutes | Steps |
+|---|---|---|---|---|
+| Plain | 5.9 million | 108,000 | 17 | 207 |
+| 1.9.0 | 15.6 million | 215,000 | 47 | 336 |
+
+**By the rule written beforehand, 0 of 3 means the skill becomes a checker** that finds and fixes what is broken and leaves the look to a plain request. The owner gave no reasons.
+
+**What the pages show** (looked at afterwards, knowing which was which). The plain version recomposed two of the three: its rota is 11% wider and its rows taller (66 px against 55), so it fills the window, with
+fewer marks on it; its reading log is 10% wider, and the year's summary comes up onto the first screen. 1.9.0 hardly moved the layout of any page: 0%, 0% and 1% wider. It had been told to keep a page's calm.
+**So the idea behind 1.9.0 was wrong, or carried too far.** The plain reading log was also the fuller one (244 words on its first screen against 225), and it won.
+
+**Was the record used?** Filled in completely on two pages. On the rota page there is none in the session's folder.
+
 ## What these tests do not show
 
 - **Three pages a round is few.** Most of the gaps between first and second were small. In round 3 all were.
@@ -206,10 +229,8 @@ less than 1.6.0, which was the hope: 15% more tokens.
 - **Tests before these two rounds** informed the skill but are not counted: some of their agents had been passed
   the owner's remarks.
 
-**Versions 1.8.0, 1.9.0 and 1.10.0 have no result yet** (round 5 is testing 1.9.0; 1.10.0 adds only a check for maps and 3D scenes). 1.8.0 was written before the results of round 4 were known and added more checks. 1.9.0 answers them: it keeps a
-page's layout, row heights and spacing, limits changes to the look, and asks for a much shorter record. `delta.mjs` now says when a pass left the first screen fuller. **That
-measure was made after seeing round 4's picks,** so its agreement with them proves nothing. Tried afterwards on round 3's pages, it agreed with the owner's first choice on two
-(the ferry and the recipe page: fewest words on the first screen) and was wrong on the third: 1.5.0 and 1.6.0 made the inbox 26% and 30% fuller, and the owner put both above plain. So it asks, and does not decide. The next round has to show whether the owner prefers 1.9.0 to the plain request.
+**Versions 1.8.0 and 1.10.0 have not been tested this way.** 1.10.0 is 1.9.0 with a check for maps and 3D scenes added, so round 5 speaks against it too. `delta.mjs` says when a pass left the first screen
+fuller; that agreed with the owner's first choice on some pages and not on others (the inbox, the reading log), so it asks and does not decide.
 
 ## Rules for later rounds
 
@@ -230,6 +251,7 @@ python evals/chain.py <work folder> <skill folder> <older skill folder>         
 python evals/chain.py <work folder> <skill folder> <older skill folder> --round-2   round 2
 python evals/chain.py <work folder> <skill folder> <older skill folder> --round-3   round 3: four versions, 16 sessions
 python evals/chain.py <work folder> <skill folder> <older skill folder> --round-4   round 4: the same, other pages
+python evals/chain.py <work folder> <skill folder> <skill folder> --round-5         round 5: no AI judges, the owner picks
 python evals/check.py <work folder> --denied                                         was each session a fair test?
 python evals/pick.py <work folder> <folder>                                          a page to pick favourites on, names hidden
 python evals/collect.py <work folder> <name>                                         tables and files

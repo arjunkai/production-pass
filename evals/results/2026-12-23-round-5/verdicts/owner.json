@@ -1,0 +1,38 @@
+{
+ "rota": {
+  "numbers": {
+   "1": "1.9.0",
+   "2": "plain",
+   "3": "before"
+  },
+  "order": [
+   "plain",
+   "1.9.0",
+   "before"
+  ]
+ },
+ "guesthouse": {
+  "numbers": {
+   "1": "before",
+   "2": "1.9.0",
+   "3": "plain"
+  },
+  "order": [
+   "plain",
+   "1.9.0",
+   "before"
+  ]
+ },
+ "reading": {
+  "numbers": {
+   "1": "1.9.0",
+   "2": "before",
+   "3": "plain"
+  },
+  "order": [
+   "plain",
+   "1.9.0",
+   "before"
+  ]
+ }
+}

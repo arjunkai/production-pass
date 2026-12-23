@@ -22,3 +22,5 @@ The round 4 fonts were checked on 2026-12-23 in each font's licence at github.co
 The round 3 pages (inbox, ferry, recipe) carry no fonts. They name fonts already on the visitor's computer, such as Segoe UI,
 Bahnschrift and Gill Sans, so there is nothing to license. They look different on a computer without those. Checked on
 2026-12-23 in all 12 files: no `@font-face`, no font data and no outside link to one.
+
+The round 5 pages (rota, guesthouse, reading) carry no fonts either: they name ones already on the visitor's computer. Checked on 2026-12-23.
