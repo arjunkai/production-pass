@@ -15,6 +15,11 @@ what each session cost are in [results/](results/).
 So far the skill earns its cost when it **improves** a page. For only **finding** faults, a plain request to
 a strong model did as well.
 
+**Version 1.6.0 has not been tested this way yet.** It came from nine reviews of what 1.5.0 misses: 74 past misses sorted by cause,
+three real websites, three real apps, phones, smoothness, visual quality, speed, faults in the scripts, and what other
+checklists cover. Two findings shaped it. Of 17 things 1.5.0 missed, 11 were rules it already had and did not follow. And
+five of the 15 faults judges saw in its pages had been made by the pass itself. It is not a claim that 1.6.0 is better.
+
 ## How the tests work
 
 1. **A separate session builds three pages** from short briefs, with no skill.

@@ -1,0 +1,5 @@
+<!DOCTYPE html><html lang=en><meta charset=utf-8><title>Wiring</title><body>
+<nav><a href="/a">Home | About</a> <button id=m aria-expanded=false>Menu</button><div id=menu style="display:none"><button role=menuitem id=del>Delete project</button><a href="/export">Export</a></div></nav>
+<form action="/save" method=post><label>Plan<select name=plan><option>Free<option>Pro<option>Team</select></label><label>Email<input name=email type=email maxlength=80 pattern=".+@.+"></label><button>Save</button></form>
+<button id=live>Refresh</button><div id=sh></div><details><summary>More</summary><a href="/hidden">Inside details</a></details>
+<script>live.onclick=()=>1;sh.attachShadow({mode:'open'}).innerHTML='<button>In shadow</button>'</script></body></html>

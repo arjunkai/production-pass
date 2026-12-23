@@ -7,10 +7,16 @@
 // gone and what is new. Anything gone that the approved change did not mean to remove is a
 // regression. Run `wiringSnapshot.reset()` to start over on this page.
 //
+// The record in sessionStorage is lost with the tab. If you drive the browser from a script, or the
+// dev server changes port, keep the `record` the first run returns and hand it back before the second:
+//   page.evaluate(r => { window.wiringBefore = r }, record)
+//
+// Things in closed menus, dialogs and folded parts are recorded too, marked "not shown".
+// It cannot tell whether a button still does anything: press each one after a fix.
 // It reads the page only; it changes nothing and sends nothing anywhere.
 
 (() => {
-  const KEY = "wiring-snapshot:" + location.pathname + location.hash;
+  const KEY = "wiring-snapshot:" + location.pathname + location.search + location.hash;
 
   const visible = el => {
     const r = el.getBoundingClientRect();
@@ -34,29 +40,34 @@
     return clean(el.textContent);
   };
 
+  const every = [], walk = root => { for (const e of root.querySelectorAll("*")) { every.push(e); if (e.shadowRoot) walk(e.shadowRoot); } };
+  walk(document);
+  const all = sel => every.filter(e => e.matches(sel));
+
   const items = [];
   // A landmark is named only by its label: its text would change with anything inside it.
   const labelOnly = el => el.getAttribute("aria-labelledby") || el.getAttribute("aria-label") ? nameOf(el) : "";
   const add = (kind, el, extra = "") => {
     const id = el.getAttribute("data-testid") || el.getAttribute("data-test") || el.id || "";
     const name = kind === "landmark" ? labelOnly(el) : nameOf(el);
-    items.push({ key: [kind, name, extra, id].join(" | "), kind, name, extra, id });
+    if (kind !== "test id" && !visible(el)) extra = [extra, "not shown"].filter(Boolean).join(", ");
+    items.push({ key: JSON.stringify([kind, name, extra, id]), kind, name, extra, id });
   };
 
-  for (const a of document.querySelectorAll("a[href]")) if (visible(a)) add("link", a, a.getAttribute("href"));
-  for (const b of document.querySelectorAll("button, [role=button], [role=menuitem], [role=tab], [role=switch], [role=checkbox], [role=radio], summary"))
-    if (visible(b)) add(b.getAttribute("role") || b.tagName.toLowerCase(), b, b.disabled ? "disabled" : "");
-  for (const f of document.querySelectorAll("input, select, textarea, [contenteditable]:not([contenteditable=false])"))
-    if (f.type !== "hidden" && visible(f)) add("field", f, [f.type || f.tagName.toLowerCase(), f.name, f.required ? "required" : ""].filter(Boolean).join(" "));
-  for (const h of document.querySelectorAll("h1, h2, h3, h4, h5, h6, [role=heading]"))
-    if (visible(h)) add("heading", h, h.getAttribute("aria-level") || h.tagName.toLowerCase());
-  for (const l of document.querySelectorAll("main, nav, header, footer, aside, form, [role=main], [role=navigation], [role=search], [role=dialog], [role=region][aria-label]"))
-    if (visible(l)) add("landmark", l, l.getAttribute("role") || l.tagName.toLowerCase());
-  for (const t of document.querySelectorAll("[data-testid], [data-test]"))
+  for (const a of all("a[href]")) add("link", a, a.getAttribute("href"));
+  for (const b of all("button, [role=button], [role=menuitem], [role=tab], [role=switch], [role=checkbox], [role=radio], summary"))
+    add(b.getAttribute("role") || b.tagName.toLowerCase(), b, b.disabled ? "disabled" : "");
+  for (const f of all("input, select, textarea, [contenteditable]:not([contenteditable=false])"))
+    if (f.type !== "hidden") add("field", f, [f.type || f.tagName.toLowerCase(), f.name, f.required ? "required" : "", ...["min", "max", "step", "minlength", "maxlength", "pattern", "accept", "autocomplete"].map(a => f.hasAttribute(a) ? `${a}=${f.getAttribute(a)}` : ""), f.options ? `options: ${[...f.options].slice(0, 40).map(o => clean(o.text)).join(", ")}` : ""].filter(Boolean).join(" "));
+  for (const h of all("h1, h2, h3, h4, h5, h6, [role=heading]"))
+    add("heading", h, h.getAttribute("aria-level") || h.tagName.toLowerCase());
+  for (const l of all("main, nav, header, footer, aside, form, [role=main], [role=navigation], [role=search], [role=dialog], [role=region][aria-label]"))
+    add("landmark", l, (l.getAttribute("role") || l.tagName.toLowerCase()) + (l.matches("form") ? ` ${l.method} ${l.getAttribute("action") || ""}` : ""));
+  for (const t of all("[data-testid], [data-test]"))
     if (!items.some(i => i.id && i.id === (t.getAttribute("data-testid") || t.getAttribute("data-test")))) add("test id", t);
 
   const now = items.map(i => i.key);
-  const saved = sessionStorage.getItem(KEY);
+  const saved = window.wiringBefore ? JSON.stringify(window.wiringBefore) : sessionStorage.getItem(KEY);
   window.wiringSnapshot = { items, reset: () => sessionStorage.removeItem(KEY) };
 
   if (!saved) {
@@ -65,7 +76,7 @@
     for (const i of items) counts[i.kind] = (counts[i.kind] || 0) + 1;
     console.log(`Recorded ${items.length} items on ${location.pathname}${location.hash}. Run this again after the fix.`);
     console.table(counts);
-    return { recorded: items.length, counts };
+    return { recorded: items.length, counts, record: now };
   }
 
   // Compare as multisets, so a page that had two "Delete" buttons and now has one shows a loss.
@@ -76,7 +87,7 @@
     const at = left.indexOf(k);
     if (at === -1) gone.push(k); else left.splice(at, 1);
   }
-  const row = k => { const [kind, name, extra, id] = k.split(" | "); return { kind, name, detail: extra, id }; };
+  const row = k => { const [kind, name, extra, id] = JSON.parse(k); return { kind, name, detail: extra, id }; };
   console.log(`${gone.length} gone, ${left.length} new, against the record of ${before.length} items.`);
   if (gone.length) { console.log("Gone (a regression unless the approved change removed it):"); console.table(gone.map(row)); }
   if (left.length) { console.log("New:"); console.table(left.map(row)); }

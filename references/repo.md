@@ -9,7 +9,9 @@ version of any repo you cite before copying it.
 
 ## 1. The README, top to bottom
 
-Order matters more than length: a visitor decides in the first screen whether to read on.
+GitHub's own first screen is the repository's description and its list of files; the README starts below them, often
+more than a screen down. So write the one-line description first, and keep few entries at the root. Then, in the README,
+order matters more than length.
 
 1. **Who it is.** The logo, small and centred, with alt text that says what it shows. The name.
 2. **The one thing to do next**, as large buttons only if there is a download or a live site

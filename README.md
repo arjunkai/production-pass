@@ -27,7 +27,10 @@ its end, in light and dark themes, at the window sizes people use. On each page 
 - checks claims and figures against the app's own methods and sources when it follows one;
 - measures text and control contrast in each theme, and alignment, cramped boxes, uneven rows and
   blurry images at each window size, with bundled scripts;
-- checks a website's prices and facts against the sources it cites;
+- checks a website's prices and facts against the sources it cites, and asks of every choice the page made
+  (a video, a link, an example, a default) what the best one would be for the person reading, and what it was
+  compared with;
+- compares the page before and after by measurement, so a pass that made something worse says so;
 - keeps a coverage ledger: every surface with its passes and scores, every feature with what
   backs it and whether that matters for your app, what you said to keep, and what is left; and
   ends each pass with a report from it.
@@ -40,7 +43,8 @@ asking and it fixes as it goes and reports after.
 
 In blind tests on three new pages, the version improved with this skill (1.5.0) was preferred to the same model
 asked plainly to do the job in 6 of 6 judgements, and to the original page in 6 of 6. An earlier version (1.4.0)
-won only 2 of 6 against the plain request, which is what led to 1.5.0. For only finding faults it did no better
+won only 2 of 6 against the plain request, which is what led to 1.5.0. The current version, 1.6.0, has not been
+through these tests yet. For only finding faults it did no better
 than a plain request. The tests are small and the judges were AI: [evals/](evals/README.md) has every page,
 verdict, prompt and limit.
 
@@ -63,13 +67,21 @@ production-pass/
 │   ├── repo.md                  the repository's README and GitHub page, as a surface of its own
 │   ├── commands.md              the steps for each command
 │   ├── websites.md              guides, courses, docs and product pages: what changes there
+│   ├── scenes.md                maps, 3D views and drawings with parts to press
 │   └── rubric.md                scoring each surface 0 to 4 per dimension, from Nielsen, WCAG, ISO 9241-110
 ├── evals/                       blind tests: method, results, limits, and how to run them
 ├── tests/                       tests of the scripts, on pages with planted faults
 └── scripts/
-    ├── contrast-scan.js         paste into the browser console: WCAG AA contrast, SVG text included
-    ├── layout-scan.js           misaligned, cramped, uneven, blurry, at each window size
-    ├── state-scan.mjs           with Playwright: flashing, jumping and unresponsive controls
+    ├── scan.mjs                 one command: every scan below, every size and theme, and the pictures
+    ├── delta.mjs                before against after: what a pass made worse, and whether the page changed
+    ├── layout-scan.js           misaligned, cramped, uneven, blurry, cut off, long lines; lists every section
+    ├── contrast-scan.js         WCAG AA contrast; also works alone, pasted into the browser console
+    ├── contrast-pixels.mjs      contrast of text over pictures and gradients
+    ├── state-scan.mjs           flashing, jumping, covered and unresponsive controls
+    ├── smooth-scan.mjs          focus rings and highlights cut off, flickering hover, content that moves
+    ├── touch-scan.mjs           what only a phone user meets
+    ├── table-scan.js            blank columns, unaligned numbers, headings that scroll away
+    ├── site-scan.mjs            several pages of one site: hollow pages, dead or hijacked links
     └── wiring-snapshot.js       run before and after a fix: what the page lost or gained
 ```
 
@@ -115,6 +127,10 @@ One command, with a word after it for the job:
 
 Add what to look at: `/production-pass look the pricing page`. Or ask for it in plain words: "do a production pass on the dashboard", "make the settings pages
 look like a real app", "check every page in light and dark mode".
+
+`node scripts/scan.mjs <url>` runs every scan and takes the pictures (it needs `playwright-core` and Chrome). The scripts
+read the page you point them at and write only to the folder you name; they send nothing anywhere. site-scan.mjs also
+opens the page's outside links, to see whether they still work.
 
 The contrast script also works on its own: open any page, paste `scripts/contrast-scan.js` into
 the console, and read the tables it prints.

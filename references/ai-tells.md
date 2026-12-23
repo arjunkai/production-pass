@@ -58,8 +58,8 @@ shadow.
 - Production apps: a small radius scale (often 4 to 8 px for controls, a little more for
   dialogs); shadows only on things that float (menus, dialogs, dragged items); borders or
   background steps for the rest.
-- Test: list the distinct `border-radius` and `box-shadow` values; more than three or four of
-  each is a system out of control.
+- Test: list the distinct `border-radius` and `box-shadow` values. Many are a reason to look, not a fault: a
+  well-made site may have ten. The fault is two values for the same role.
 
 **Badges and pills everywhere.** Status chips on every row, "New", "Beta", "AI", counts on every
 tab, uppercase micro-labels with wide letter spacing.
@@ -92,14 +92,15 @@ the page underlined in the brand colour.
   nothing. An owner called them "random red lines".
 - Production apps: body links underlined in a quiet version of the text colour, stronger on hover;
   the current tab marked with one line in the text colour; the accent kept for one job.
-- Test: layout-scan.js, `accentLines`. Any on something that is not a link is a finding.
+- Test: layout-scan.js, `accentLines`. Look at each one that is not a link: an error field or a brand rule is fine.
 
 **Default type everywhere.** One default family at near-identical sizes (14, 15, 16 px), or
 monospace to look "technical".
 - Cheap because: no type scale was chosen [StrictThemes; Impeccable].
 - Production apps: a type scale with clear steps; the system font or one well-made family for the
   interface; monospace only for code and aligned data.
-- Test: list distinct font sizes; neighbours less than about 1.2 apart are one size too many.
+- Test: layout-scan.js, `sizes`. Two sizes for the same role is the fault. Close sizes alone are not: all of twelve
+  excellent sites measured had some.
 
 **Decorative charts and stats.** A sparkline or ring that shows nothing a user needs, "hero
 metrics" (big number, small label, gradient), invented statistics.
@@ -114,8 +115,8 @@ metrics" (big number, small label, gradient), invented statistics.
 - Production apps: spacing and headings group content; one level of surface, dividers inside.
 - Test: more than one level of nested bordered or shadowed containers is a finding.
 
-**Centred hero text on a tool.** A landing-page hero (centred headline, subtitle, two buttons) at
-the top of a working app's pages.
+**A marketing headline on a working page.** A landing-page hero (centred headline, subtitle, two buttons) at
+the top of an app, or a headline over about three times the body size on an account, tool, docs or service page.
 - Cheap because: it is a marketing template on a screen people work in [prg.sh; StrictThemes].
 - Production apps: a left-aligned page title, the main action top right, content right below.
 - Test: does the first screen show the user's own content, or a pitch?

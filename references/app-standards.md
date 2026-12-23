@@ -192,7 +192,8 @@ pass record, with the method that settled it.
   button row (Windows and the web) or on the right (macOS).
 - Keyboard: Tab between controls, arrow keys within a menu, tab list or list.
 
-**Lists and tables.**
+**Lists and tables.** Sort every column both ways: priority, status and size sort by rank, not by letter. Show the
+  number of results and update it when filtered. table-scan.js.
 - A list on a summary page is capped (often 5 to 10 rows) with "Show all" to the full list.
 - Numbers right-aligned with tabular figures; text left-aligned; the header row sticks when the
   table scrolls. For figures, verdicts and statistics, see data-display.md.
@@ -233,7 +234,8 @@ these, and capture them.
 - **Keyboard.** Focus order follows reading order [WCAG 2.4.3]. Shortcuts are shown in tooltips
   and menus and listed in a "Keyboard shortcuts" panel (often "?"). A single-key shortcut
   (like "[") must be possible to turn off or remap, or work only when the relevant part has
-  focus [WCAG 2.1.4].
+  focus [WCAG 2.1.4]. Labels match the
+  visitor's system: no ⌘ on Windows.
 - **Unsaved work.** Leaving a page or closing a dialog with unsaved changes asks first, or saves
   a draft (common practice).
 - **Destructive actions.** Undo for everyday deletes; a confirmation naming the object and what
@@ -261,11 +263,14 @@ these, and capture them.
 | Spacing | Steps of 4 px, mostly 8 px multiples; more space between groups than inside them | Material 3 and Atlassian use a 4 and 8 px grid |
 | Row heights | 32 to 40 px for dense desktop lists and tables; 48 px default | [Carbon data table] sizes 24, 32, 40, 48, 64 |
 | Control heights | One height for buttons, fields and selects in a row (often 32 or 36 px on desktop) | Common practice |
-| Line length | 45 to 75 characters for paragraphs | Common practice; typography texts |
-| Transitions | 150 to 250 ms for small changes (hover, menus); up to about 400 ms for large moves | [NN/g animation]; Material 3 duration tokens |
+| Line length | 45 to 75 characters for paragraphs, counted on a drawn line; over 85 is a finding | Common practice; typography texts |
+| Transitions | 50 to 150 ms for hover and press; 150 to 250 ms for menus and small changes; up to about 400 ms for large moves | [NN/g animation]; Material 3 duration tokens |
 | Motion preference | Large motion off, or replaced by a fade, under `prefers-reduced-motion` | [MDN], [WCAG 2.3.3] |
 | Focus | Always visible on keyboard focus, never removed without a replacement | [WCAG 2.4.7] |
 | Focus not hidden | A focused control is not covered by a sticky header, footer, banner or chat button | [WCAG 2.4.11] |
+| Sticky and fixed bars | Together under about 25% of the screen, also on a phone on its side | A working number from this skill, not a standard |
+| Loading speed | The largest thing drawn within 2.5 s, measured on a phone profile with a slow line and a slowed processor | web.dev, Largest Contentful Paint |
+| 200% text | On a phone profile set `text-size-adjust: 200%` on `html`: nothing is cut and the page does not slide sideways; wide tables get their own scroll box | A desktop window ignores this setting |
 | Forced colours | In Windows contrast themes (`forced-colors: active`) every control edge, focus ring, selected state and meaningful icon still shows; nothing is told apart by background colour alone | [MDN forced-colors] |
 
 ## 7. Sources

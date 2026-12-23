@@ -12,6 +12,7 @@ from apps, so this file says what changes. It rests on one full test (a course a
 | Course or lessons | the same, plus app-standards section 5 (progress, place and history) | scene lessons |
 | Product or pricing page | wording, data-display, ai-tells, assets | scene lessons |
 | Shop, sign-up, checkout | all of hardening | scene lessons |
+| Local business, club, charity | wording, and section 4b below | scene lessons, most of ai-tells |
 | Repository page | repo.md | most of the rest |
 
 ## 2. Before judging, answer four questions
@@ -34,7 +35,8 @@ from apps, so this file says what changes. It rests on one full test (a course a
   uses about 960 px at 2560) or a layout that spreads (Apple's shop). Either is fine; half of each is not.
 - **Dividers are thin and grey**; section headings and space do most of the separating.
 - **Option cards:** about 16 px of padding, three lines at most, the same kind of information in the same
-  place in each, prices level, the chosen one marked by a stronger outline (Apple's shop).
+  place in each, prices level, the chosen one marked by a stronger outline (Apple's shop). **Press each option and list the figures
+  that change.** The two or three that decide the choice stand on every option before anything is pressed.
 - **Links in text** use a quiet underline in the text colour. The accent colour has one job.
 
 ## 4. Content
@@ -46,15 +48,30 @@ from apps, so this file says what changes. It rests on one full test (a course a
   visibly cut, with its number.
 - **Advice for before a purchase comes before the shopping list.**
 - **Text written to one person is cut**, such as notes about the author's own account.
-- **Videos:** read the full transcript before recommending one, and say what was not watched.
+- **Videos and other recommendations** are compared with others before they are kept (SKILL.md, section 12).
+- **Teaching text shows its sources,** one to four with each lesson or section (lessons.md, 82).
+- **Read every date against today.** A schedule shows the next event. "Coming soon" is still true.
+- **Follow every outside link to where it ends.** If the domain changed, read the title: is it still who the page
+  says? A club's link had been taken over by a gambling site and still answered "200". site-scan.mjs, `moved`.
+- **The facts are in the page itself.** Load it once with scripts off: prices, sources and headings still make
+  sense, and nothing is left as an empty box.
 - **What the page says loads from other sites is true** (fonts, thumbnails, players).
+
+## 4b. A local business, a club, a small shop
+
+Write the three things its visitors come for: a restaurant's menu, hours and directions; a club's next meeting, how to
+join and who to call; a shop's total cost, stock and returns. From the home page on a phone, reach each in one press and
+check the answer is really there. Run site-scan.mjs over the main pages: on real sites it found an empty menu page, a
+map that never drew and a page whose own content began below a full screen of photo. Not yet tested on a finished pass.
 
 ## 5. Drawings and pictures
 
 - Does each shape read as the thing it stands for? Ask someone to name the parts.
-- Labels stand beside the picture at normal text size, joined by a thin line, not stamped on it.
+- Names go in one list beside the picture at normal text size, lit together with the part. Nothing is stamped on
+  the picture and no lines run across it (lessons.md, 79).
 - Parts are evenly spaced, and a pointer ends on its part in every state of the drawing.
-- Anything that can be pressed says so. Movement stops within five seconds.
+- Anything that can be pressed says so before it is pointed at, by a mark nothing else in the picture has
+  (scenes.md). Movement stops within five seconds.
 - Product names in plain text are fine. Do not copy a company's logo into artwork without checking its
   brand rules.
 - Photos and thumbnails have enough pixels for the size they are drawn at (layout-scan.js, `blurry`).

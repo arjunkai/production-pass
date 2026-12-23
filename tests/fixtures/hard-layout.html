@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Layout breaker</title>
+<!-- data-want on each block says which list it belongs in; "none" means the scan must be quiet -->
+<style>*{box-sizing:border-box}body{margin:0;font:16px/1.5 sans-serif}section,header,footer{padding:16px 60px}h2{margin:0;font-size:18px}
+.row{display:flex;gap:12px}.card{border:1px solid #888;padding:20px;width:200px}.sr{position:absolute;left:0;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}</style><body>
+<header><h2>L00 Page</h2></header>
+<section><h2>L00 two</h2></section><section><h2>L00 three</h2></section>
+<section class=L01><a class=sr href=#>L01 Skip</a><h2>sr text left of the edge</h2></section>
+<section class=L02><div class=card>L02 card box is on the edge, its text is not</div></section>
+<section class=L03 dir=rtl><h2>L03 عنوان على اليمين</h2></section>
+<main class=L04 style="padding:16px 90px"><h2>L04 main is 30px off</h2></main>
+<section class=L05><button style="border:1px solid transparent;background:none;padding:2px">L05 ghost</button></section>
+<section class=L06><div style="border:1px solid #888;width:300px;overflow:auto;white-space:nowrap;padding:16px">L06 a scroller whose line is much longer than its box, on purpose, as code blocks are</div></section>
+<section class=L07><div style="border:1px solid #888;width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:16px">L07 a cut line with an ellipsis whose text is much longer than its box</div></section>
+<section class=L08><div class=row><div class=card>L08 short</div><div class=card>L08 a longer text that wraps to more lines</div><div class=card>L08 mid text wraps</div></div></section>
+<section class=L09><div class=row style="height:60px"><div class=card style="width:60px"></div><div class=card style="width:200px">L09 text</div></div></section>
+<section class=L10><p style="border-bottom:1px solid oklch(0.92 0.004 286);margin:0">L10 oklch grey line</p></section>
+<section class=L11><p style="border-bottom:3px solid oklch(0.6 0.2 30);margin:0">L11 oklch red line</p></section>
+<section class=L12><img id=L12 alt="L12 srcset blurry" srcset="" sizes="800px" style="width:800px;height:100px;display:block"></section>
+<section class=L13><img id=L13 alt="L13 broken" src="nope.png" style="width:100px;height:50px;display:block"></section>
+<section class=L14><img id=L14 alt="L14 contain" style="width:600px;height:60px;object-fit:contain;display:block"></section>
+<section class=L15><div id=L15 style="width:600px;height:100px;background-size:cover"></div></section>
+<section class=L16><div style="border:1px solid #888;height:80px;border-radius:8px" id=L16><div></div></div></section>
+<section class=L17><button style="border:1px solid #888;height:20px;width:120px;line-height:18px;padding:0;overflow:visible;white-space:nowrap">L17 text spills out of its button</button></section>
+<section class=L18><div style="width:2000px;height:10px;background:#ddd" id=L18></div></section>
+<section class=L19><span style="background:oklab(0 0 0 / 0);border-radius:4px;padding:0">L19 clear oklab fill</span></section>
+<section class=L20><svg id=L20 width=200 height=80 viewBox="0 0 200 80"><rect x=0 y=10 width=199 height=60 fill=none stroke="#d50" stroke-width=6 /></svg></section>
+<section class=L21><div id=L21></div></section>
+<section class=L22><div class=card style="width:320px"><p style="margin:0;font-size:12px"><b style="font-size:32px">$29</b> L22 <sup>per</sup> month</p></div></section>
+<section class=L23><div style="height:0;overflow:hidden"><p style="border:1px solid #888;margin:0">L23 closed panel</p></div></section>
+<div style="height:3000px"></div><section class=L24><img id=L24 loading=lazy alt="L24 lazy blurry" style="width:600px;height:60px;display:block"></section>
+<section class=L25><div style="border:1px solid #888;padding:0 24px;line-height:1;width:300px">L25 no room above or below in this box, touching its top line</div></section>
+<footer><h2>L00 end</h2></footer>
+<script>const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').fillRect(0,0,w,h);return new Promise(r=>c.toBlob(b=>r(URL.createObjectURL(b))))};
+(async()=>{const s=await mk(100,12),m=await mk(120,60);L12.srcset=s+' 100w';L14.src=m;L15.style.backgroundImage=`url(${s})`;L24.src=s;})();
+L21.attachShadow({mode:'open'}).innerHTML='<div style="border:1px solid #888;width:200px;padding:1px">L21 cramped in shadow</div>';</script></body></html>

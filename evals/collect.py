@@ -22,7 +22,7 @@ for k in sorted(order):
     v["letters"] = m; (out / "verdicts").mkdir(parents=True, exist_ok=True); (out / "verdicts" / f"{k}.json").write_text(json.dumps(v, indent=1, ensure_ascii=False), encoding="utf-8")
 log = []
 for f in sorted(work.glob("*/session.json")):
-    s = json.loads(f.read_text(encoding="utf-8")); s.pop("reply", None); log.append(s)
+    s = json.loads(f.read_text(encoding="utf-8")); [s.pop(k, None) for k in ("reply", "denied_calls", "usage")]; log.append(s)
     cost["all"] += s["cost_usd"]; cost["skill" if s["name"].endswith("-skill") else "plain" if s["name"][:-6] in pages else "other"] += s["cost_usd"]
 (out / "sessions.json").write_text(json.dumps(log, indent=1), encoding="utf-8")
 print("| Page and judge | Order, best first | Gap 1 to 2 | Gap 2 to 3 | Confidence |\n|---|---|---|---|---|"); print("\n".join(lines))

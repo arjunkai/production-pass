@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Outlines</title><style>
+body{font:16px/1.5 sans-serif;margin:40px;display:flex;gap:40px}ul{list-style:none;margin:0;padding:0}li button{font:inherit;display:block;width:200px;padding:10px;border:0;background:#f3f3f3;margin:4px 0;cursor:pointer}li button:hover{background:#ddd}
+.ring{fill:none;stroke:#d2521e;stroke-width:3;opacity:0;pointer-events:none}.ring.on{opacity:1}
+</style><svg width="300" height="300" viewBox="0 0 300 300">
+<g data-k="case"><rect x="2" y="2" width="296" height="280" rx="8" fill="#334"/><rect x="20" y="276" width="40" height="16" fill="#112"/><rect class="ring" x="-1" y="-1" width="302" height="286" rx="10"/></g>
+<g data-k="card"><rect x="60" y="100" width="160" height="50" fill="#99a"/><rect class="ring" x="55" y="95" width="170" height="60" rx="6"/></g>
+</svg><ul><li><button data-r="case">Case</button><li><button data-r="card">Card</button></ul>
+<script>for(const b of document.querySelectorAll('[data-r]')){const r=document.querySelector(`[data-k=${b.dataset.r}] .ring`);b.onmouseenter=()=>r.classList.add('on');b.onmouseleave=()=>r.classList.remove('on')}</script></html>

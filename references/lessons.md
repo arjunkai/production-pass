@@ -27,11 +27,13 @@ reference covers the rule in depth, it is named.
 - States of a control: 69
 - Websites and rechecking: 70, 71, 72, 73, 74, 75
 - Drawings, hover and linked parts: 76, 77, 78, 79, 80
+- Choices, sources and proof: 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91
 
 ## The checks
 
-**Which lessons apply.** Lessons 28, 30, 37, 38, 40, 42, 46 to 48, 50, 51, 54 and 55 are about
-maps, canvases and 3D scenes: skip them on an app without one. The rest apply to any interface.
+**Which lessons apply.** The ones about maps, 3D scenes and drawings (28, 30, 37, 38, 40, 42, 46 to 48, 50, 51, 54, 55)
+are in scenes.md. On a website start with 56, 57 and 70 to 91. The rest apply to any interface. Do SKILL.md section 12
+first: reading a list of old faults first makes you look for those.
 
 1. **Controls of different kinds get their own rows, next to what they are about.**
    Case: two disclosures and a checkbox sat side by side on one line, read as the same kind of
@@ -177,24 +179,12 @@ maps, canvases and 3D scenes: skip them on an app without one. The rest apply to
     Fix: a thin ring (2 px) in the app's "selected" colour, a 2 to 3 px gap outside the shape,
     non-scaling, so nothing inside the thing is touched (Apple's maps: outline and colour).
 
-28. **A moving token follows the same path engine as its other view, or none.**
-    Case: on a flat map view, moving markers looped at odd speeds and cut straight through blocks
-    to their destination, while the 3D view of the same place had a tested movement engine.
-    Fix: run the same simulation in both views and change only how it is drawn; keep tokens on
-    the street, in a lane, coloured by where they are going.
-
 29. **An action on a status line is part of the line.**
     Case: a filled button at the end of a floating status bar hung against its edge and, when
     the words were long, wrapped onto a second row out of line with them.
     Fix: a quiet text action after a hairline, on the same row; the words shorten with an
     ellipsis in a narrow window rather than push the action down; name what it does ("Run at
     full speed", not "Skip the wait").
-
-30. **Overlays take the light of what they float over.**
-    Case: dark labels and a dark card sat on a sunlit 3D scene because they followed the rest of
-    the app's dark theme.
-    Fix: the labels and cards over a scene follow the scene's day or night, whatever the page's
-    theme.
 
 31. **Try the researched pattern, then let the owner choose between two good ones.**
     Case: an anchored card beside the clicked thing (Apple Maps, Mapbox) was built; the owner
@@ -226,18 +216,6 @@ maps, canvases and 3D scenes: skip them on an app without one. The rest apply to
     Fix: the button turns busy (spinner, "Estimating…", no second press) until the answer is in;
     choose the cue by how long the work takes (hardening.md, item 7).
 
-37. **A state painted over a whole thing reads as a missing texture.**
-    Case: in a 3D scene, winter turned whole trees, lawns and roofs white, and the scene looked
-    uncoloured.
-    Fix: the state lies on the thing and the thing shows at its edge (snow on the crown, inside the
-    lawn's and the roof's edge), with soft rims, never torn ones.
-
-38. **A highlight is a crisp line of constant width, in two tones.**
-    Case: a selection glow drawn at half size and blurred was fuzzy, vanished on pale ground and
-    smeared across what stood in front.
-    Fix: a line 2 to 3 px wide at full resolution with a dark hairline outside it (one of the two
-    always has contrast, WCAG C40), drawn fainter where the thing is hidden (Blender uses 0.35).
-
 39. **Look at the picture one device pixel at a time, at the owner's screen density.**
     Case: screenshots shown small looked sharp; at the owner's 1.5 pixels per CSS pixel, lines
     thinner than a pixel broke into dots and an edge blur hazed the widest view.
@@ -245,22 +223,10 @@ maps, canvases and 3D scenes: skip them on an app without one. The rest apply to
     sub-pixel lines, remove blur that grows with distance, and let the top quality level pay for
     true multisampling.
 
-40. **Judge motion from a recording's numbers, not from stills.**
-    Case: small vehicles moving through a scene looked fine in screenshots and dropped off a ramp
-    in two frames.
-    Fix: record positions frame by frame and read them for jumps of speed, heading and height;
-    slow the thing where the ground changes, and tip it to the slope.
-
 41. **A panel beside live activity keeps its shape.**
     Case: a list with a row for each running job grew, shrank and jumped every second.
     Fix: steady lines whose numbers change in place, and the item-by-item list folded, always
     present and capped, with the rest as a count (WCAG 2.2.2; overview first, details on demand).
-
-42. **A fixed view frames what the user came for, not the whole canvas.**
-    Case: a map fitted the whole canvas, so the seven things that mattered were 30 px squares whose
-    names could not fit, and one lost its name.
-    Fix: frame the things with a margin, cap how close it goes, put every name on its thing (two
-    lines before a second format), and shade the rim so floating controls stand off it.
 
 43. **Everything that can be pressed says what it is without a press.**
     Case: on a 3D map of the app's providers, connected ones had name labels and ones still
@@ -286,28 +252,6 @@ maps, canvases and 3D scenes: skip them on an app without one. The rest apply to
     request's title and Stripe a status by a payment's amount; it wraps under the name only when
     the line has no room.
 
-46. **A pointer lands on the thing it names, whichever way the thing is turned.**
-    Case: in a 3D scene, the stem under a figure's name label stood beside the figure in every
-    building that faced another way: its offset was worked out along the scene's axis, not the
-    object's own.
-    Fix: one tested function says where the thing is, and the pointer, the highlight and the
-    drawing all use it. Check a pointer, callout or connector on things at every orientation and
-    at both ends of the zoom, not on the one the screenshot happened to show.
-
-47. **One kind of light for one kind of thing.**
-    Case: one building's doorway threw a soft pool of light on the ground and had a glow laid on
-    its sign, while every other door was a plain lit pane; it read as fog, and as a different
-    engine.
-    Fix: the same treatment for the same kind of source across the scene. An effect that only
-    one object has is taken out before another is added.
-
-48. **A highlight follows the thing's own shape.**
-    Case: the halo round a small figure was drawn from a capsule stood over it, and read as a
-    pill, a shape nothing else in the scene had.
-    Fix: read the outline from the geometry that is drawn; keep it visible, fainter, through
-    what stands in front, so a thing hidden by another can still be found. Try removing a
-    highlight before keeping it, and say what it is still needed for.
-
 49. **A named thing that has a place is a link with its mark; a bare panel introduces before it
     sends away.**
     Case: a person's panel said "Associate at Design team." in plain text, "Now: Idle", and a
@@ -315,21 +259,6 @@ maps, canvases and 3D scenes: skip them on an app without one. The rest apply to
     the person.
     Fix: the team's name as its link with its colour chip; a portrait, the role and a
     one-line description before the button (signifiers.md, section 7). One emphasis a line.
-
-50. **A state of the scene reaches everything it should.**
-    Case: at night a 3D scene's lobbies and windows were lit and every office floor was dark, so
-    people sat working in the dark.
-    Fix: when a scene changes state (night, rain, a season, an outage), list every kind of thing
-    in it and check each one in that state; the ones nobody designed for it are the finding.
-
-51. **Two surfaces at one height flicker when the view moves; a still picture hides it.**
-    Case: a roof's colour was relaid as a flat field a hair above the roof, which was exactly the
-    height the snow layer lay at; every roof tore into streaks as the camera moved, and the still
-    taken just after the change looked fine in summer.
-    Fix: before placing a flat thing, read the heights the existing layers already sit at and
-    keep a clear step
-    between layers; after touching a shared surface, look at it in every state that lays
-    something on it (a season, a selection, a badge) and while the view is moving.
 
 52. **An input that ends a mode is never thrown away.**
     Case: after two idle minutes the scene went into a watch mode by itself, and the first press
@@ -349,22 +278,6 @@ maps, canvases and 3D scenes: skip them on an app without one. The rest apply to
     Fix: record what an automatic choice read and what it chose, and compare with an
     independent measure taken in clean conditions. An automatic setting that lands on the same
     extreme on every machine is a finding, not a result.
-
-54. **Keep a ledger of the things in a scene, not only of pages.**
-    Case: a pass over a 3D scene's models fixed what it happened to look at; the owner had to ask
-    for "a list of the models you've checked and the models you haven't" to know what was left.
-    Fix: for a scene, a canvas or a component library, list every kind of object once, with the
-    date it was last looked at closely, the states it was seen in (day, night, each season,
-    selected) and what is open; say "not looked at" in plain words where that is the truth.
-
-55. **A shadow with no clear source reads as dirt; thin things cast none.**
-    Case: on a building site a scaffold's thin rail threw a dark band with torn edges across the
-    block inside the cage. The shadow was real, but a caster that thin is below what the scene's
-    shadows can draw cleanly, and nobody looking at the block could tell what the band was.
-    Fix: rods, rails, cables and wires are lit and shaded but cast no shadow (engines offer this
-    per object: Unity's Cast Shadows, Unreal's Cast Shadow); whatever hangs from them casts none
-    either, so no shadow is left lying with nothing holding it. Check every thin thing in a scene
-    at the closest zoom, by day and by night, for what it throws onto its neighbours.
 
 56. **Find out the owner's real screen before judging or measuring a picture.**
     Case: five passes looked at a scene, and timed it, in a test browser set to 1.5 device pixels
@@ -538,3 +451,55 @@ maps, canvases and 3D scenes: skip them on an app without one. The rest apply to
     chosen title turned bold, wrapped, and pushed everything down 21 px.
     Fix: show the short detail in every row, keep one text weight, and mark the choice with a fill or an
     outline. state-scan.mjs, `jumps`.
+
+81. **A recommended video is compared, not just found.**
+    Case: a course's main videos had been chosen from their descriptions. Four of 13 came from channels with 2,000 to
+    30,000 subscribers, on topics where makers with over a million had better ones. The most viewed of all was
+    from 2017 and taught a different method.
+    Fix: views, likes and the maker's standing make a shortlist; the full transcript decides (SKILL.md, section 12).
+
+82. **Teaching text shows where it comes from.**
+    Case: 13 lessons written by an AI linked almost no source. The owner asked "is it just making this up?" Of 95 claims, 61
+    were right as written, 17 needed rewording and 6 were wrong or unsupported, one of them about what a company's terms allow.
+    Fix: check claim by claim against a source read in full; show one to four sources with each lesson.
+
+83. **A setting a page cannot keep across a font swap moves the page.**
+    Case: text width was set in `ch`, which is the width of a zero in the current font. When the web font arrived every
+    paragraph changed width and the page jumped: 0.256 on a phone, where 0.1 is good.
+    Fix: set reading width in `em`; give the web font a fallback matched to it (`size-adjust`). smooth-scan.mjs, `shifts`.
+
+84. **`66ch` is not 66 characters.**
+    Case: paragraphs capped at 66ch ran to 102 characters, because a zero is wider than most letters.
+    Fix: count a drawn line. layout-scan.js, `longLines`.
+
+85. **A row with a checkbox ticks wherever it is pressed.**
+    Case: pressing the price, or the gap between the box and its words, did nothing.
+    Fix: stretch the label over the row and keep links above it.
+
+86. **The same choice is not offered twice on one screen.**
+    Case: a course showed "Start at: Beginner, Intermediate, Advanced" above a lesson list with those three headings.
+    Fix: keep the one that does more.
+
+87. **A pass must not make the main action weaker.**
+    Case: nine filled "Sign up" buttons, one for each class, became pale; two of two judges marked it down.
+    Fix: the same main action repeated down a list stays filled. An unavailable one looks different. delta.mjs.
+
+88. **Zeros with a slash read as code.**
+    Case: a dashboard's largest figure, "160", was set in a font with slashed zeros and looked like an ID.
+    Fix: look at the figures at their largest size before choosing a font; keep slashed zeros for code.
+
+89. **Leaving the site does not lose the reader's place.**
+    Case: a lesson's source and video links replaced the lesson, so checking a source meant finding the way back.
+    Fix: on a course, a guide or a form, links to other sites open in a new tab and say so, with a small arrow and
+    words for screen readers; links within the site never do. Usability guides disagree about new tabs elsewhere
+    (NN/g advises against them), so ask the owner once and make every link follow. layout-scan.js, `outside`.
+
+90. **A long video can be used in part.**
+    Case: no short video explained training well from a maker people trust. An hour-long talk by a leading researcher
+    covered it exactly, from 4:17 to 22:33.
+    Fix: play only that stretch, give its length, and say what it is part of.
+
+91. **"Kept, because nothing is better" is looked at again by eye.**
+    Case: a reviewer kept a video with 4,300 views because its words were accurate. It had read the transcript and never
+    seen the video. The owner's first look was enough to doubt it.
+    Fix: say what was not seen, look at the thing as the reader will, and widen the search before keeping it.

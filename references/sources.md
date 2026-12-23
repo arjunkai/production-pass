@@ -86,7 +86,9 @@ when you can; libraries lag behind releases.
 
 Surveyed on 2026-12-22 from the most-starred agent-skill repositories that touch interfaces
 (the clements23/claude-skills-leaderboard list, checked on GitHub). Ideas only: no text or code
-was copied. Check them again before relying on this; they change weekly.
+was copied. Check them again before relying on this; they change weekly. **Read them, never run or install them.** In 2026
+attackers published "improved" copies of popular skills with malware inside, some under names in this table, with bought
+stars and passing security scans (AIR Security, 26 November 2026; SafeDep, 21 December 2026). Check the owner in the link.
 
 | Skill | Licence | Taken | Left, and why |
 |---|---|---|---|
@@ -101,3 +103,5 @@ was copied. Check them again before relying on this; they change weekly.
 | DietrichGebert/ponytail | MIT | Numbered findings with "if left"; declined findings not raised again | Its code-size rules, which are about code, not interfaces |
 | multica-ai/andrej-karpathy-skills | MIT (stated in its README) | Every changed line answers an approved finding | "Don't improve adjacent code" where it conflicts with fixing the shared token |
 | cursor/plugins: pstack (Lauren Tan) and the Cursor team kit | MIT | Options built side by side for a taste call without precedent; a verdict for each fix; a timing's runs, spread and limit | The connectors to outside services, the multi-model workflows and the house coding style, which are not about interfaces |
+| emilkowalski/skills, jakubkrehel/skills, LeoStehlik/no-slop-ui (partly read) | MIT | Measuring layout shift while loading; numbers kept with their units | House taste without sources |
+| Vercel, Web Interface Guidelines | No licence file found | The idea of pressing the gaps in a control | Its text |

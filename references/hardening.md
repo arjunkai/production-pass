@@ -34,6 +34,11 @@ the worst-case values in gstack's QA skill; MDN, `Intl`; W3C Internationalizatio
 5. **Unsaved work is asked about on leaving**: "Save your changes?" with Save, Discard changes and
    Keep editing (focused), and the browser's own prompt on closing the window.
 
+**5a. A selection the user cannot see is not acted on in silence.** Select rows, then change page, sort and filter. Either
+the selection clears, or the bar says how many are out of view and can show them. The confirmation names the items
+(the first three, then a count). "Select all" says whether it means this page or every result. (Case: two rows
+selected on page 1 could be deleted from page 2, where nothing was ticked and the dialog did not name them.)
+
 ## 2. Doing it twice, doing it slowly
 
 6. **A button that starts something can't start it twice.** Disable it or mark it busy
@@ -80,6 +85,9 @@ the worst-case values in gstack's QA skill; MDN, `Intl`; W3C Internationalizatio
 13. **Empty, first run, loading, error, offline, long content, 200% zoom**: open each surface in
     each (app-standards.md, section 5). An error says what happened and what to do; an empty state
     says what will fill it.
+**13a. A failed refresh is not an empty result.** Load the page, then break the next refresh. The last good figures stay,
+with their age and "Couldn't update". A failure never reads as "No data", and missing data never takes a warning colour.
+
 14. **Long and odd text**: a 120-character name; an email or address with no break points;
     emoji, including joined ones (a family, a flag) and letters with their accent typed as a
     second character; right-to-left text (Arabic, Hebrew) mixed with numbers; CJK; numbers in

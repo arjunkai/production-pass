@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Touch faults</title><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<style>*{box-sizing:border-box}body{margin:0;font:16px/1.5 Arial}main{padding:16px}button,.t a{font:16px Arial;min-height:44px;padding:0 14px}
+.bar{position:sticky;top:0;height:120px;background:#eee;padding:16px}.tabs{display:flex;gap:16px;overflow-x:auto;width:300px;white-space:nowrap}
+.pair button{min-height:18px;height:18px;width:18px;padding:0;margin:0 1px;border:0}.ok button{position:relative;height:18px;width:18px;min-height:0;padding:0;margin:16px;border:0}.ok button::after{content:"";position:absolute;inset:-14px}
+.tip{position:relative}.tip span{display:none;position:absolute;left:0;top:44px;background:#222;color:#fff}.tip:hover span{display:block}.tip.dead{touch-action:manipulation}
+.hero{min-height:100vh}.fine{min-height:100vh;min-height:100dvh}.big{white-space:nowrap;overflow:hidden;width:330px}</style></head><body>
+<div class="bar">Site name</div><main>
+<div class="tabs"><button>Text message</button><button id="tab2" style="padding:0">Scheduled email body</button></div>
+<div class="tabs" style="width:260px;margin-top:8px"><button>First chip</button><button>A half shown chip here</button><button>More</button></div>
+<p style="width:92px">Used <b>1,268 kWh</b></p><p style="width:92px">Used <b>1,268&nbsp;kWh</b></p>
+<div class="pair"><button aria-label="Up">+</button><button aria-label="Down">-</button></div><div class="ok"><button aria-label="Padded one">+</button><button aria-label="Padded two">-</button></div>
+<label>Email <input name="email" style="font-size:14px;height:44px"></label><label>Your email <input type="email" style="font-size:16px;height:44px"></label>
+<p>Call 020 7946 0123 today. Or <a href="tel:02079460456">020 7946 0456</a>.</p>
+<p><a class="tip" href="other.html">Plan<span>Ends on 3 May</span></a></p>
+<p><button id="pick">Choose 3pm</button> <button id="near">Show here</button></p><p id="here"></p>
+<div class="big" id="b">Your order is on its way to you</div>
+<section class="hero">Hero</section><section class="fine">Fine</section>
+<div id="form"></div></main><script>pick.onclick=()=>form.textContent="Your details for the 3pm slot";near.onclick=()=>here.textContent="Shown beside the button"</script></body></html>

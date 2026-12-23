@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Control edge breaker</title>
+<style>body{margin:20px;font:16px/1.5 sans-serif;background:#fff;color:#111}input{font:inherit;padding:8px;border:0;background:none;outline-offset:0}div.w{margin:10px 0}.mui{position:relative;display:inline-flex}.mui fieldset{position:absolute;inset:-5px 0 0;margin:0;border:1px solid #666;pointer-events:none}.ul{position:relative;display:inline-flex}.ul::after{content:"";position:absolute;left:0;right:0;bottom:0;border-bottom:1px solid #555}</style><body>
+<div class=w><input id=K1-ring-shadow style="box-shadow:0 0 0 1px #666" placeholder=a data-want=ok></div>
+<div class=w><input id=K2-inset-shadow style="box-shadow:inset 0 0 0 1px #666" placeholder=a data-want=ok></div>
+<div class=w><span style="display:inline-flex;border:1px solid #666;border-radius:6px"><i style="width:20px"></i><input id=K3-wrapper-border placeholder=a data-want=ok></span></div>
+<div class=w><span class=mui><input id=K4-mui-fieldset placeholder=a data-want=ok><fieldset aria-hidden=true></fieldset></span></div>
+<div class=w><span class=ul><input id=K5-pseudo-underline placeholder=a data-want=ok></span></div>
+<div class=w><input id=K6-no-edge placeholder=a data-want=fail></div>
+<div class=w><input id=K7-faint-border style="border:1px solid #ddd" placeholder=a data-want=fail></div>
+<div class=w><input id=K8-faint-ring style="box-shadow:0 0 0 1px #ddd" placeholder=a data-want=fail></div>
+<div class=w><input id=K9-soft-shadow style="box-shadow:0 1px 3px 0 rgba(0,0,0,.3)" placeholder=a data-want=fail></div>
+<div class=w><input type=submit id=K10-submit-tint value=Send style="background:#eee" data-want=advisory></div>
+<div class=w style="border:1px solid #444;padding:40px"><input id=K11-in-big-card placeholder=a data-want=fail> <input id=K12-in-big-card placeholder=b data-want=fail></div>
+<div class=w><input id=K13-outline style="outline:1px solid #555" placeholder=a data-want=ok></div>
+</body></html>
