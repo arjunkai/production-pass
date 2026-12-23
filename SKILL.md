@@ -91,8 +91,8 @@ The README says what each of the others finds.
 6. **Keep the page's calm.** A pass finishes the page that is there; it does not redesign it. Its layout, spacing, row heights, text sizes and
    character stay unless one of them is the fault. **Never pack more in:** no shorter rows, no tighter gaps, no smaller text, no figure, label,
    badge or box without a job to do, no label over a control that already says it. More room is welcome: a wider column, a larger picture. In a blind
-   test the owner put the calmer page first on all three, over versions of this skill that had fixed more faults. (Not a law: a fuller support inbox once
-   won, because what it added was needed to work through the queue.)
+   test the owner put the calmer page first on all three, over versions of this skill that had fixed more faults. (Not a law: a round earlier the
+   same owner put two fuller versions of a support inbox above the plain one.)
 7. **The smallest fix that works.** Try them in this order: take something out; use what the browser gives; reuse what the project has; correct a
    value; and only then add. **What is broken is always fixed. Changes to the look: ten at most on a page,** the ones that matter most; list the rest.
 8. **Recommend; ask only about taste.** Every proposed change comes with your recommendation and
