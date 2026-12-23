@@ -37,6 +37,8 @@ else:
 # Nothing from a session this was started in, and any helper agent runs on the same model.
 env = {k: v for k, v in os.environ.items() if not k.startswith(("CLAUDE", "AI_AGENT"))}
 env["CLAUDE_CODE_SUBAGENT_MODEL"] = o.model
+# A temporary folder of its own: sessions choose the same names, and one could find what another left.
+tmp = work.with_name(work.name + "-tmp") / o.name; tmp.mkdir(parents=True, exist_ok=True); env["TEMP"] = env["TMP"] = env["TMPDIR"] = str(tmp)
 text = pathlib.Path(o.prompt).read_text(encoding="utf-8")
 r = subprocess.run(cmd, input=text, cwd=here, capture_output=True, text=True, encoding="utf-8", env=env)
 logs = work.with_name(work.name + "-key") / "logs"; logs.mkdir(parents=True, exist_ok=True)
@@ -50,7 +52,8 @@ if not d:
     sys.exit(f"no result: {r.stdout[-400:]} {r.stderr[-400:]}")
 use = (d.get("modelUsage") or {}).values()
 tokens = {n: sum(m.get(k, 0) for m in use) for n, k in (("input", "inputTokens"), ("cache_written", "cacheCreationInputTokens"), ("cache_read", "cacheReadInputTokens"), ("output", "outputTokens"))}
+ends = [e for e in events if e.get("type") == "result"]  # one for each time it came back to work, such as when a helper finished
 log = {"name": o.name, "skill": bool(o.skill), "effort": o.effort, "models": sorted((d.get("modelUsage") or {})), "cost_usd": round(d.get("total_cost_usd", 0), 2),
-       "tokens": tokens, "minutes": round(d.get("duration_ms", 0) / 60000, 1), "turns": d.get("num_turns"), "ended": d.get("subtype"), "denied": len(d.get("permission_denials") or []), "denied_calls": [{"tool": x.get("tool_name"), "input": str(x.get("tool_input"))[:300]} for x in d.get("permission_denials") or []], "usage": d.get("modelUsage"), "reply": d.get("result")}
+       "tokens": tokens, "minutes": round(sum(e.get("duration_ms", 0) for e in ends) / 60000, 1), "turns": sum(e.get("num_turns") or 0 for e in ends), "ended": d.get("subtype"), "denied": len(d.get("permission_denials") or []), "denied_calls": [{"tool": x.get("tool_name"), "input": str(x.get("tool_input"))[:300]} for x in d.get("permission_denials") or []], "usage": d.get("modelUsage"), "reply": d.get("result")}
 (here / "session.json").write_text(json.dumps(log, indent=1, ensure_ascii=False), encoding="utf-8")
 print(json.dumps({k: v for k, v in log.items() if k not in ("reply", "usage", "denied_calls")}))

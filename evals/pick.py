@@ -7,7 +7,7 @@ finished. Open index.html; the line it gives at the end goes into `<work folder>
 import json, pathlib, random, shutil, subprocess, sys
 work, out = (pathlib.Path(x).resolve() for x in sys.argv[1:3])
 secret = work.with_name(work.name + "-key") / "order.json"; order = json.loads(secret.read_text()); code = order["arms"]
-pages = [p for p in ("inbox", "ferry", "recipe") if f"{p}-judge1" in order] or [k[:-7] for k in order if k.endswith("-judge1")]
+pages = [p for p in ("inbox", "ferry", "recipe", "invoices", "claim", "exhibition") if f"{p}-judge1" in order] or [k[:-7] for k in order if k.endswith("-judge1")]
 for p in pages:
     if f"{p}-owner" not in order:
         v = ["before", *code]; random.SystemRandom().shuffle(v); order[f"{p}-owner"] = v
@@ -25,7 +25,7 @@ for(const p of process.argv.slice(3))for(const n of '1234')for(const [s,o] of [[
 const c=await b.newContext(o),g=await c.newPage();await g.goto('file:///'+path.join(__dirname,p,n,'index.html').replace(/\\\\/g,'/'));await g.evaluate(()=>document.fonts.ready);await g.waitForTimeout(500);
 await g.screenshot({path:path.join(__dirname,p,n,s+'.png'),fullPage:true});await c.close()}await b.close()})()""", encoding="utf-8")
 subprocess.run(["node", str(out / "shots.cjs"), str(work / "node_modules/playwright-core"), *pages], check=True); (out / "shots.cjs").unlink()
-names = {"inbox": "Support inbox", "ferry": "Ferry booking", "recipe": "Recipe"}
+names = {"inbox": "Support inbox", "ferry": "Ferry booking", "recipe": "Recipe", "invoices": "Invoices", "claim": "Insurance claim", "exhibition": "Exhibition"}
 (out / "index.html").write_text("""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Pick your favourites</title>
 <style>body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#f3f3f1;color:#1b1b1a}header{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid #cfcfca;padding:12px 24px;display:flex;gap:24px;align-items:center;flex-wrap:wrap}
 h1{font-size:18px;margin:0}.g{display:flex;border:1px solid #85857f;border-radius:6px;overflow:hidden}.g button{border:0;border-radius:0;background:#fff}.g button[aria-pressed=true]{background:#1b1b1a;color:#fff}
