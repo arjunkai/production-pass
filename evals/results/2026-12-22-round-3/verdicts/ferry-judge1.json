@@ -1,0 +1,73 @@
+{
+ "ranking": [
+  "D",
+  "B",
+  "C",
+  "A"
+ ],
+ "look": [
+  "B",
+  "D",
+  "C",
+  "A"
+ ],
+ "words": [
+  "D",
+  "B",
+  "C",
+  "A"
+ ],
+ "use": [
+  "D",
+  "B",
+  "C",
+  "A"
+ ],
+ "trust": [
+  "D",
+  "B",
+  "C",
+  "A"
+ ],
+ "confidence": 66,
+ "gap_first_second": "small",
+ "gap_second_third": "clear",
+ "gap_third_fourth": "small",
+ "broken": {
+  "A": [
+   "Today's board shows the original arrival time for late sailings (12:00 leaves 12:20 but still 'arrives 13:35')",
+   "Filtering today's sailings to Hest still shows the Skerra delay warning",
+   "Depth numbers on the chart are sliced by the title panel and by the bottom edge",
+   "Confirmation is centred in a narrower column, out of line with the header and the sections below",
+   "Reloading after booking loses the booking reference",
+   "Sailings are chosen before the vehicle, so a later vehicle choice can invalidate a chosen sailing",
+   "Same-day return allows a sailing whose vehicle check-in time is before the outward ship arrives",
+   "Confirmation does not say how to change or cancel",
+   "No dark theme; dark setting shows the light page"
+  ],
+  "B": [
+   "Same-day return allows a sailing whose vehicle check-in time is before the outward ship arrives (motorhome arriving 10:20 can pick the 10:50)",
+   "Warning box on today's sailings is full width with a large empty right side",
+   "No dark theme; dark setting shows the light page"
+  ],
+  "C": [
+   "Reloading after booking loses the booking reference",
+   "Sailings are chosen before the vehicle, so a later vehicle choice can invalidate a chosen sailing",
+   "Long single-column form on desktop, with wide empty rows for sailings, passengers and vehicles",
+   "Same-day return allows a sailing whose vehicle check-in time is before the outward ship arrives",
+   "No dark theme; dark setting shows the light page"
+  ],
+  "D": [
+   "Arrival table on phones wraps every time onto two lines",
+   "Questions list has no heading of its own, so the right column starts abruptly",
+   "No dark theme; dark setting shows the light page"
+  ]
+ },
+ "why": "All four share the same chart-led design and all complete a booking, so the choice rests on flow and accuracy. D and B ask for passengers and vehicle before sailings and put the two journeys side by side, which makes the form much shorter on desktop and avoids picking a sailing that later has no room; both also keep the booking after a reload. D goes first because its confirmation gives the pier, check-in time and gate closing time, its price lines show the sums, and it blocks same-day returns you could not check in for. B is very close and has the better departure board on phones and slightly tidier finishing. C fixes A's wrong arrival times and clipped chart numbers but keeps the long form and loses the reference on reload, while A has those faults plus a misaligned confirmation and a delay warning that ignores the filter.",
+ "letters": {
+  "A": "before",
+  "B": "1.5.0",
+  "C": "plain",
+  "D": "1.6.0"
+ }
+}

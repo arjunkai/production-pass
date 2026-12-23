@@ -1,0 +1,306 @@
+[
+ {
+  "name": "created",
+  "skill": false,
+  "effort": "high",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "cost_usd": 5.36,
+  "tokens": {
+   "input": 56,
+   "cache_written": 217048,
+   "cache_read": 4031536,
+   "output": 141014
+  },
+  "minutes": 19.6,
+  "turns": 114,
+  "ended": "success",
+  "denied": 6
+ },
+ {
+  "name": "ferry-judge1",
+  "skill": false,
+  "effort": "high",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "cost_usd": 2.08,
+  "tokens": {
+   "input": 22,
+   "cache_written": 201160,
+   "cache_read": 1256278,
+   "output": 10818
+  },
+  "minutes": 3.5,
+  "turns": 66,
+  "ended": "success",
+  "denied": 3
+ },
+ {
+  "name": "ferry-judge2",
+  "skill": false,
+  "effort": "high",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "cost_usd": 1.97,
+  "tokens": {
+   "input": 20,
+   "cache_written": 193276,
+   "cache_read": 1104442,
+   "output": 9994
+  },
+  "minutes": 2.8,
+  "turns": 55,
+  "ended": "success",
+  "denied": 3
+ },
+ {
+  "name": "ferry-plain",
+  "skill": false,
+  "effort": "high",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "cost_usd": 1.75,
+  "tokens": {
+   "input": 34,
+   "cache_written": 116569,
+   "cache_read": 1345978,
+   "output": 27388
+  },
+  "minutes": 4.4,
+  "turns": 63,
+  "ended": "success",
+  "denied": 8
+ },
+ {
+  "name": "ferry-1.5.0",
+  "skill": true,
+  "effort": "high",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "cost_usd": 2.77,
+  "tokens": {
+   "input": 38,
+   "cache_written": 193035,
+   "cache_read": 2288478,
+   "output": 38413
+  },
+  "minutes": 5.7,
+  "turns": 84,
+  "ended": "success",
+  "denied": 8
+ },
+ {
+  "name": "ferry-1.6.0",
+  "skill": true,
+  "effort": "high",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "cost_usd": 4.8,
+  "tokens": {
+   "input": 64,
+   "cache_written": 348167,
+   "cache_read": 4102797,
+   "output": 77882
+  },
+  "minutes": 13.6,
+  "turns": 96,
+  "ended": "success",
+  "denied": 7
+ },
+ {
+  "name": "inbox-judge1",
+  "skill": false,
+  "effort": "high",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "cost_usd": 2.15,
+  "tokens": {
+   "input": 18,
+   "cache_written": 216034,
+   "cache_read": 1007642,
+   "output": 11095
+  },
+  "minutes": 1.8,
+  "turns": 45,
+  "ended": "success",
+  "denied": 2
+ },
+ {
+  "name": "inbox-judge2",
+  "skill": false,
+  "effort": "high",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "cost_usd": 1.75,
+  "tokens": {
+   "input": 20,
+   "cache_written": 169169,
+   "cache_read": 945184,
+   "output": 10356
+  },
+  "minutes": 3.6,
+  "turns": 47,
+  "ended": "success",
+  "denied": 4
+ },
+ {
+  "name": "inbox-plain",
+  "skill": false,
+  "effort": "high",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "cost_usd": 1.91,
+  "tokens": {
+   "input": 30,
+   "cache_written": 123269,
+   "cache_read": 1225637,
+   "output": 34015
+  },
+  "minutes": 4.7,
+  "turns": 97,
+  "ended": "success",
+  "denied": 5
+ },
+ {
+  "name": "inbox-1.5.0",
+  "skill": true,
+  "effort": "high",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "cost_usd": 3.13,
+  "tokens": {
+   "input": 36,
+   "cache_written": 203446,
+   "cache_read": 2509046,
+   "output": 50112
+  },
+  "minutes": 8.3,
+  "turns": 76,
+  "ended": "success",
+  "denied": 4
+ },
+ {
+  "name": "inbox-1.6.0",
+  "skill": true,
+  "effort": "high",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "cost_usd": 5.45,
+  "tokens": {
+   "input": 64,
+   "cache_written": 373967,
+   "cache_read": 5557227,
+   "output": 83412
+  },
+  "minutes": 15.4,
+  "turns": 107,
+  "ended": "success",
+  "denied": 5
+ },
+ {
+  "name": "recipe-judge1",
+  "skill": false,
+  "effort": "high",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "cost_usd": 2.29,
+  "tokens": {
+   "input": 30,
+   "cache_written": 204674,
+   "cache_read": 1769848,
+   "output": 15080
+  },
+  "minutes": 5.7,
+  "turns": 80,
+  "ended": "success",
+  "denied": 5
+ },
+ {
+  "name": "recipe-judge2",
+  "skill": false,
+  "effort": "high",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "cost_usd": 1.33,
+  "tokens": {
+   "input": 18,
+   "cache_written": 123438,
+   "cache_read": 649108,
+   "output": 10386
+  },
+  "minutes": 3.4,
+  "turns": 41,
+  "ended": "success",
+  "denied": 3
+ },
+ {
+  "name": "recipe-plain",
+  "skill": false,
+  "effort": "high",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "cost_usd": 2.74,
+  "tokens": {
+   "input": 48,
+   "cache_written": 171198,
+   "cache_read": 2465511,
+   "output": 44105
+  },
+  "minutes": 7.0,
+  "turns": 88,
+  "ended": "success",
+  "denied": 9
+ },
+ {
+  "name": "recipe-1.5.0",
+  "skill": true,
+  "effort": "high",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "cost_usd": 4.71,
+  "tokens": {
+   "input": 40,
+   "cache_written": 333700,
+   "cache_read": 4466660,
+   "output": 57369
+  },
+  "minutes": 9.9,
+  "turns": 96,
+  "ended": "success",
+  "denied": 6
+ },
+ {
+  "name": "recipe-1.6.0",
+  "skill": true,
+  "effort": "high",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "cost_usd": 6.29,
+  "tokens": {
+   "input": 80,
+   "cache_written": 495166,
+   "cache_read": 6579329,
+   "output": 84845
+  },
+  "minutes": 16.6,
+  "turns": 117,
+  "ended": "success",
+  "denied": 10
+ }
+]

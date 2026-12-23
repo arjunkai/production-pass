@@ -1,0 +1,82 @@
+{
+ "ranking": [
+  "D",
+  "A",
+  "C",
+  "B"
+ ],
+ "look": [
+  "D",
+  "C",
+  "A",
+  "B"
+ ],
+ "words": [
+  "D",
+  "A",
+  "C",
+  "B"
+ ],
+ "use": [
+  "D",
+  "A",
+  "C",
+  "B"
+ ],
+ "trust": [
+  "D",
+  "A",
+  "C",
+  "B"
+ ],
+ "confidence": 69,
+ "gap_first_second": "small",
+ "gap_second_third": "small",
+ "gap_third_fourth": "clear",
+ "broken": {
+  "A": [
+   "No dark theme: the page stays light when the system is set to dark",
+   "On a phone with two timers running, the cooking bar is untidy: 'Keep screen on' floats beside a stack of right-aligned timers and the bar covers over a quarter of the screen",
+   "At 10 servings the oil is split as '7½ tbsp' and then '38 ml', which mixes units and is hard to measure",
+   "At 6 or more servings the note says to use two trays but step 1 still says 'On a large tray'",
+   "On desktop the current step title is cut off in the bar when a timer finishes",
+   "The dal recipe uses 1 tsp of salt that its ingredients list leaves out"
+  ],
+  "B": [
+   "No dark theme: the page stays light when the system is set to dark",
+   "The nutrition table's 'Amount' heading sits over the nutrient names, not over the amounts",
+   "The button says 'Post review', but the review is only saved in this browser and nothing says so; it cannot be deleted",
+   "At 3 and 5 servings the oil in steps 1 and 2 adds up to more than the ingredients list",
+   "Once a timer starts, the step shows nothing in its place; the countdown is only in the bottom bar",
+   "The cooking bar has no close button; the only exit in it is 'Leave' on step 1",
+   "When a timer finishes on desktop, the bar wraps and Back and Next jump to the left on a second row",
+   "Step titles are cut off in the phone cooking bar",
+   "Finishing clears ticks and timers with no message and no undo",
+   "Method steps are indented from the Method heading, and the hero pot crowds the navigation",
+   "The ingredients list scrolls away and leaves an empty column beside the later steps",
+   "The daily share percentages have no explanation"
+  ],
+  "C": [
+   "No dark theme: the page stays light when the system is set to dark",
+   "When a timer finishes on desktop, the bar wraps and Back, Next and close jump to the left on a second row",
+   "Finishing, stopping a timer or removing a review cannot be undone",
+   "'Keep screen on' wraps awkwardly in the phone cooking bar",
+   "At 6 or more servings the note says to use two trays but step 1 still says 'On a large tray'",
+   "'of which saturates' wraps to two lines in the phone nutrition table",
+   "The dal recipe uses 1 tsp of salt that its ingredients list leaves out"
+  ],
+  "D": [
+   "No dark theme: the page stays light when the system is set to dark",
+   "On desktop a finished timer stacks above a running one, so the bar grows taller and the step title wraps",
+   "A running timer cannot be stopped from its own step, only from the bar",
+   "The hero facts wrap unevenly on a phone, with three on the first row and two on the second"
+  ]
+ },
+ "why": "All four share the same strong illustration, layout and recipe, so the order comes down to finish and how well each one works at the stove. D is the most complete: the hero shows cook time, servings and the review count, the phone cooking bar is the tidiest, the method switches to two trays for bigger batches, and a finished timer still shows over another open recipe. A is close behind, with undo and a stop button inside each step, but its phone bar is cluttered, its secondary buttons are fainter and it gives one odd oil measurement. C looks as crisp as D and is honest about where reviews are saved, but it has no undo and its desktop bar rearranges itself when a timer finishes. B is clearly last: it has a misplaced table heading, oil amounts that do not add up, a 'Post review' button that does not really post, and no clear way out of cooking mode.",
+ "letters": {
+  "A": "1.5.0",
+  "B": "before",
+  "C": "plain",
+  "D": "1.6.0"
+ }
+}

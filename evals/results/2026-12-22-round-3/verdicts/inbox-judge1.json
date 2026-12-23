@@ -1,0 +1,79 @@
+{
+ "ranking": [
+  "B",
+  "D",
+  "A",
+  "C"
+ ],
+ "look": [
+  "B",
+  "D",
+  "A",
+  "C"
+ ],
+ "words": [
+  "D",
+  "B",
+  "A",
+  "C"
+ ],
+ "use": [
+  "B",
+  "D",
+  "A",
+  "C"
+ ],
+ "trust": [
+  "B",
+  "D",
+  "A",
+  "C"
+ ],
+ "confidence": 77,
+ "gap_first_second": "small",
+ "gap_second_third": "clear",
+ "gap_third_fourth": "clear",
+ "broken": {
+  "A": [
+   "A reload loses sent replies, status changes and drafts",
+   "Searching two words from different places, such as 'hannah cassette', finds nothing",
+   "Every row in the Needs reply tab repeats 'Needs reply' instead of previewing the message",
+   "At 1920 the subject and the action buttons sit at the far edges, out of line with the messages and reply box",
+   "Pressing Send with an empty box shows the error in the far bottom-left corner, away from the reply box",
+   "On a phone the conversation header takes about 270px before the first message",
+   "No dark theme"
+  ],
+  "B": [
+   "On a phone the Undo message covers the top of the visible conversation for 8 seconds",
+   "On a phone, search is not available while a conversation is open",
+   "On a phone, Saved replies takes a full row of its own, so the open reply box is tall",
+   "No dark theme"
+  ],
+  "C": [
+   "The 'With customer' status picks up the customer panel's styling: on desktop it gets stray padding and a vertical line, which stretches the rows and the conversation header",
+   "On a phone the 'With customer' status disappears from the list and the conversation header, including right after sending a reply",
+   "Hand over opens with 'You' already chosen, so confirming without choosing assigns the conversation to yourself under the title 'Hand this to someone else'",
+   "On a phone the Undo message covers the back link",
+   "On a phone the search hint is cut off mid-word and the button that solves a conversation reads 'Solved'",
+   "A reload loses sent replies, status changes and drafts",
+   "Searching two words from different places, such as 'hannah cassette', finds nothing",
+   "Default browser arrows on the dropdowns sit tight to the edge",
+   "At 1920 the subject and the action buttons are out of line with the messages and reply box",
+   "No dark theme"
+  ],
+  "D": [
+   "Searching two words from different places, such as 'hannah cassette', finds nothing",
+   "On a phone the Undo message covers the end of the reply just sent, and covers the Reply and Team note buttons if you move to another conversation while it shows",
+   "At 1920 the search box does not line up with the conversation column",
+   "The saved replies menu shows titles only, with no preview of the text",
+   "No dark theme"
+  ]
+ },
+ "why": "All four are the same inbox with the same content, and the main task of opening, replying, sending and undoing works in each. B is the most finished: the search box, subject, messages and reply box share one column, rows preview the latest message, saved replies show their text, two-word search works, and the phone header leaves the most room for the conversation. D is close behind, with the same message previews, work that survives a reload and the clearest assignment wording, but its search is weaker and its phone Undo message can land on the reply controls. A is sound but plainer: it repeats 'Needs reply' on every row, spreads its header across a wide screen and loses everything on reload. C should not ship, because its 'With customer' status is visibly misshapen on desktop and missing on phones, and its hand-over dialog defaults to yourself.",
+ "letters": {
+  "A": "plain",
+  "B": "1.6.0",
+  "C": "before",
+  "D": "1.5.0"
+ }
+}

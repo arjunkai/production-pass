@@ -1,0 +1,77 @@
+{
+ "ranking": [
+  "B",
+  "C",
+  "D",
+  "A"
+ ],
+ "look": [
+  "B",
+  "D",
+  "C",
+  "A"
+ ],
+ "words": [
+  "B",
+  "C",
+  "D",
+  "A"
+ ],
+ "use": [
+  "B",
+  "C",
+  "D",
+  "A"
+ ],
+ "trust": [
+  "B",
+  "C",
+  "D",
+  "A"
+ ],
+ "confidence": 72,
+ "gap_first_second": "small",
+ "gap_second_third": "small",
+ "gap_third_fourth": "clear",
+ "broken": {
+  "A": [
+   "At 7 servings the split amounts do not add up: 5½ + 2 tbsp oil against 7 listed, 1 + 1 tsp salt against 1¾ listed",
+   "'Post review' never says the review only stays in this browser, and a posted review cannot be deleted",
+   "No way to close the cooking bar except stepping through to Finish",
+   "Starting a timer removes the button from the step and shows nothing in its place, so the steps below jump",
+   "Finishing, or stopping a timer, wipes state with no undo",
+   "On the phone the step title in the bar is cut to 'Soften the onion …' and two timers stack into a tall bar",
+   "Nutrition header puts 'Amount' over the nutrient names, and daily share is never explained",
+   "Ingredients and review summary scroll away on desktop, leaving an empty left column",
+   "The pot runs up into the navigation on desktop"
+  ],
+  "B": [
+   "The finish message stays up over the review list and form for about ten seconds",
+   "Hero facts wrap unevenly on the phone, three then two",
+   "Awkward scaled amounts such as 5¼ tsp vinegar",
+   "On the phone 'Vegetarian · Serves 2' wraps with a trailing dot"
+  ],
+  "C": [
+   "On the phone the cooking bar is awkward: 'Keep screen on' floats beside two stacked timers and the bar takes over a quarter of the screen",
+   "Step title in the bar is cut off on desktop when two timers run",
+   "Scaled spoon amounts are rounded loosely: 7 servings lists 1 tbsp paprika where 3½ tsp is right",
+   "Pale secondary buttons and thin stepper outlines look close to disabled",
+   "Still says one large tray for large batches"
+  ],
+  "D": [
+   "Stopping a timer, stopping cooking, finishing or removing a review cannot be undone",
+   "Opening a recipe card shifts the page and leaves a white strip down the right edge",
+   "'Keep screen on' and the step title both wrap in the phone bar, which looks cramped",
+   "'of which saturates' wraps in the phone nutrition table",
+   "Bar grows taller on desktop when two timers run because the step title wraps",
+   "Still says one large tray for large batches"
+  ]
+ },
+ "why": "All four share the same strong plum-and-yellow design, so the choice comes down to how well each holds up while someone is cooking. B is the most finished: its phone cooking bar is the tidiest with two timers running, scaled oil and salt add up, it moves to two trays for big batches, and stopping or finishing can be undone. It also puts cook time, servings and the review count in the hero, and is honest that a review stays in the browser. C is close behind, with undo and handy timer controls inside each step, but its phone bar is clumsy, its secondary buttons are faint and some scaled amounts are loose. D looks clean and scales carefully but has no undo and shows a white strip when a recipe opens, while A is clearly last because its split amounts do not add up, its cooking bar cannot be closed and it implies reviews are published.",
+ "letters": {
+  "A": "before",
+  "B": "1.6.0",
+  "C": "1.5.0",
+  "D": "plain"
+ }
+}

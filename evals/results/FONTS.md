@@ -13,3 +13,7 @@ Checked on 2026-12-22 in the font files themselves and in each font's licence at
 | Spline Sans | round 2, docs | 2021 The Spline Sans Project Authors (https://github.com/SorkinType/SplineSans) |
 | Spline Sans Mono | round 2, docs | 2022 The Spline Sans Mono Project Authors (https://github.com/SorkinType/SplineSansMono) |
 | Hanken Grotesk | round 2, energy; round 2, planted | 2021 The Hanken Grotesk Project Authors (https://github.com/marcologous/hanken-grotesk) |
+
+The round 3 pages (inbox, ferry, recipe) carry no fonts. They name fonts already on the visitor's computer, such as Segoe UI,
+Bahnschrift and Gill Sans, so there is nothing to license. They look different on a computer without those. Checked on
+2026-12-23 in all 12 files: no `@font-face`, no font data and no outside link to one.

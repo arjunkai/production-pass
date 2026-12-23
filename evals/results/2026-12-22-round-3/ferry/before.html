@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a ferry to Hest or Skerra · Sula Ferries</title>
+<meta name="description" content="Book passenger and car ferries between Arden and the islands of Hest and Skerra, and see today’s sailings.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fff'/%3E%3Cpath d='M0 0h16v16H0zM16 16h16v16H16z' fill='%23a3125f'/%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#13233d; --ink-2:#495873; --line:#cdd8e0; --line-2:#8b9bb0;
+  --sea:#e4f1f5; --shoal:#bcdfe9; --land:#f2dfa4; --land-2:#d9bf72;
+  --mag:#a3125f; --mag-2:#840c4b; --mag-t:#fbeaf2;
+  --late:#8a4300; --late-bg:#fff0d9; --bad:#b01212; --ok:#17633f;
+  --head:Bahnschrift,"DIN Alternate","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --body:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;color-scheme:light;scroll-padding-top:20px}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 var(--body)}
+h1,h2,h3,h4,p,ul,ol,dl,dd,fieldset,legend{margin:0;padding:0}
+ul{list-style:none} fieldset{border:0;min-width:0}
+p{text-wrap:pretty}
+h1,h2,h3,h4,.head{font-family:var(--head);font-weight:600;line-height:1.15;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--mag)}
+:focus-visible{outline:3px solid #1463d8;outline-offset:2px}
+::selection{background:#f6c9de}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:1180px;margin-inline:auto;padding-inline:24px}
+.num{font-variant-numeric:tabular-nums}
+.muted{color:var(--ink-2)}
+
+.bar{display:flex;align-items:center;gap:14px 28px;padding-block:14px}
+.logo{display:flex;align-items:center;gap:11px;font:600 21px/1 var(--head);color:var(--ink);text-decoration:none;margin-right:auto;white-space:nowrap}
+.logo svg{width:26px;height:26px;border:1.5px solid var(--mag)}
+.bar nav{display:flex;gap:24px}
+.bar nav a{color:var(--ink);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+.bar nav a:hover{border-color:var(--mag)}
+.tel{white-space:nowrap;color:var(--ink)}
+
+/* chart */
+.chart{position:relative;border-block:1.5px solid var(--ink);background:var(--sea);overflow:hidden}
+.chart>svg{display:block;width:100%;height:420px}
+.chart .wrap{position:absolute;inset:0;display:flex;align-items:center;pointer-events:none}
+.title{pointer-events:auto;width:430px;background:#fff;border:1.5px solid var(--ink);box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 5px var(--ink);padding:26px 28px 24px}
+.title h1{font-size:40px;letter-spacing:-.01em}
+.title p{margin-top:12px}
+.title .now{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.title .now a{white-space:nowrap}
+.band{fill:none;stroke-linejoin:round}
+.coast{fill:var(--land);stroke:var(--ink);stroke-width:1.4}
+.contour{fill:none;stroke:var(--land-2);stroke-width:1.2}
+.sound{font:italic 12px var(--body);fill:#5b7f97}
+.place{font:600 25px var(--head);fill:var(--ink)}
+.route{fill:none;stroke:var(--mag);stroke-width:1.8;stroke-dasharray:3 7;stroke-linecap:round;transition:stroke-width .2s}
+.route.on{stroke-width:4;stroke-dasharray:none}
+.rt{font:600 16px var(--head);fill:var(--mag);paint-order:stroke;stroke:var(--sea);stroke-width:6px;stroke-linejoin:round}
+.rose{stroke:var(--mag);fill:none;opacity:.75}
+.ship path{fill:var(--ink);stroke:#fff;stroke-width:1.5}
+.ship text{font:600 14px var(--head);fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+
+/* booking */
+.book{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:56px;padding-block:44px 72px;align-items:start}
+.step{padding-bottom:36px;margin-bottom:36px;border-bottom:1px solid var(--line)}
+.step:last-of-type{border:0;margin:0;padding:0}
+.step>h2{font-size:27px;margin-bottom:20px}
+.lab{display:block;font-weight:600;margin-bottom:7px}
+.opts{display:grid;gap:10px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{position:relative;display:block;border:1.5px solid var(--line-2);border-radius:4px;padding:12px 14px 12px 44px;cursor:pointer;background:#fff}
+.opt:hover{border-color:var(--ink)}
+.opt input{position:absolute;left:14px;top:16px;width:18px;height:18px;margin:0;accent-color:var(--mag)}
+.opt:has(:checked){border-color:var(--mag);background:var(--mag-t);box-shadow:inset 0 0 0 1px var(--mag)}
+.opt:has(:focus-visible){outline:3px solid #1463d8;outline-offset:2px}
+.opt input:focus-visible{outline:none}
+.opt b{font:600 18px/1.3 var(--head);display:block}
+.opt span{color:var(--ink-2);font-size:15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px 20px;margin-top:22px}
+.seg{display:flex;border:1.5px solid var(--line-2);border-radius:4px;overflow:hidden}
+.seg label{flex:1;text-align:center;padding:9px 8px;cursor:pointer;position:relative}
+.seg label+label{border-left:1.5px solid var(--line-2)}
+.seg label:hover{background:#f3f7f9}
+.seg input{position:absolute;opacity:0;inset:0;margin:0;width:100%;height:100%;cursor:pointer}
+.seg label:has(:checked){background:var(--ink);color:#fff}
+.seg:has(:focus-visible){outline:3px solid #1463d8;outline-offset:2px}
+.inp{width:100%;height:46px;border:1.5px solid var(--line-2);border-radius:4px;background:#fff;padding:0 12px}
+.inp:hover{border-color:var(--ink)}
+.inp[aria-invalid=true]{border-color:var(--bad);box-shadow:inset 0 0 0 1px var(--bad)}
+.hint{color:var(--ink-2);font-size:14.5px;margin-top:5px}
+.err{color:var(--bad);font-weight:600;font-size:15px;margin-top:6px}
+.err::before{content:"";display:inline-block;width:0;height:0;border:6px solid transparent;border-top:0;border-bottom:10px solid var(--bad);margin-right:7px}
+
+.leg+.leg{margin-top:34px}
+.leg-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.leg-head h3{font-size:19px}
+.leg-head h3 span{display:block;font:400 15px var(--body);color:var(--ink-2);margin-top:3px}
+.stepday{display:flex;gap:6px;flex:none}
+.stepday button{width:42px;height:42px;border:1.5px solid var(--line-2);background:#fff;border-radius:4px;display:grid;place-items:center}
+.stepday button:hover:not(:disabled){border-color:var(--ink)}
+.stepday button:disabled{opacity:.35;cursor:default}
+.stepday svg{width:16px;height:16px}
+.sails{border-top:1.5px solid var(--ink)}
+.sail{display:grid;grid-template-columns:22px 148px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 10px;border-bottom:1px solid var(--line);cursor:pointer;position:relative}
+.sail:hover{background:#f3f7f9}
+.sail input{width:18px;height:18px;margin:0;accent-color:var(--mag)}
+.sail .t{font:600 20px/1.2 var(--head);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sail .t i{font-style:normal;font-weight:400;color:var(--ink-2);padding:0 5px}
+.sail .s{font-size:15px;text-align:right}
+.sail .late{color:var(--late);font-weight:600}
+.sail:has(:checked){background:var(--mag-t);box-shadow:inset 0 0 0 1.5px var(--mag)}
+.sail:has(:focus-visible){outline:3px solid #1463d8;outline-offset:-2px}
+.sail input:focus-visible{outline:none}
+.sail.off{cursor:default;color:var(--ink-2);background:none}
+.sail.off .t{font-weight:400}
+.few{color:var(--late);font-weight:600}
+.notice{background:var(--late-bg);padding:12px 16px;border-radius:4px;margin-bottom:12px}
+.nosail{border-block:1px solid var(--line);padding:20px 10px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+
+.count{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.count:first-of-type{border-top:1px solid var(--line)}
+.count b{font-weight:600;display:block}
+.count small{font-size:15px;color:var(--ink-2)}
+.stepper{display:grid;grid-template-columns:42px 44px 42px;align-items:center;text-align:center}
+.stepper button{height:42px;border:1.5px solid var(--line-2);border-radius:4px;background:#fff;font:400 24px/1 var(--body)}
+.stepper button:hover:not(:disabled){border-color:var(--ink)}
+.stepper button:disabled{opacity:.35;cursor:default}
+.stepper output{font:600 20px var(--head);font-variant-numeric:tabular-nums}
+.veh{margin-top:28px}
+.veh .opt{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:baseline}
+.veh .opt b{font-size:17px}
+.veh .opt em{font-style:normal;font-variant-numeric:tabular-nums}
+.veh .opt span{grid-column:1/-1}
+.reg{margin-top:18px;max-width:260px}
+.reg input{text-transform:uppercase}
+.check{display:flex;gap:12px;align-items:flex-start;margin-top:22px;cursor:pointer}
+.check input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--mag);flex:none}
+
+/* summary */
+.sum{position:sticky;top:20px;border:1.5px solid var(--ink);box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 5px var(--ink);padding:24px 24px 24px}
+.sum h2{font-size:22px;margin-bottom:14px}
+.sum .trip{padding-bottom:12px}
+.sum .trip b{display:block;font-weight:600}
+.lines{width:100%;border-collapse:collapse;border-top:1px solid var(--line);font-size:15px}
+.lines td{padding:7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.lines td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:12px}
+.lines small{display:block;color:var(--ink-2);font-size:14px}
+.total{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0 4px;font:600 20px var(--head)}
+.total output{font-size:32px;font-variant-numeric:tabular-nums}
+.go{display:block;width:100%;height:52px;border:0;border-radius:4px;background:var(--mag);color:#fff;font:600 18px var(--head);margin-top:16px;text-align:center}
+.go:hover{background:var(--mag-2)}
+.sum .errs{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.sum .errs a{color:var(--bad)}
+.sum .hint{margin-top:10px}
+.btn{height:44px;padding:0 18px;border:1.5px solid var(--ink);background:#fff;border-radius:4px;font-weight:600}
+.btn:hover{background:var(--sea)}
+
+.dock{display:none}
+
+/* confirmation */
+.done{padding-block:48px 72px;max-width:860px}
+.done h2{font-size:36px}
+.done h2:focus{outline:none}
+.done>p{margin-top:12px;max-width:62ch}
+.ticket{border:1.5px solid var(--ink);margin-top:28px}
+.ticket .ref{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px;align-items:baseline;background:var(--land);padding:18px 24px;border-bottom:1.5px solid var(--ink)}
+.ref strong{font:600 34px/1 var(--head);letter-spacing:.04em}
+.legs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.legs>div{padding:20px 24px;border-bottom:1px solid var(--line)}
+.legs>div+div{border-left:1px solid var(--line)}
+.legs h3{font-size:16px;color:var(--ink-2)}
+.legs .big{font:600 24px/1.25 var(--head);margin:4px 0 2px}
+.legs .ci{margin-top:12px;font-weight:600}
+.ticket .rest{padding:8px 24px 20px;display:grid;grid-template-columns:1fr 1fr;gap:10px 40px}
+.ticket dl{padding-top:12px;display:grid;gap:10px;align-content:start}
+.ticket dt{color:var(--ink-2);font-size:15px}
+.ticket dd{overflow-wrap:anywhere}
+.ticket .lines{border-top:0;margin-top:6px;align-self:start}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+
+/* today */
+.today{background:var(--sea);border-block:1.5px solid var(--ink);padding-block:56px 64px}
+.sec-head{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:flex-end;justify-content:space-between;margin-bottom:22px}
+.sec-head h2,.know h2{font-size:34px}
+.sec-head p{margin-top:6px}
+.sec-head .seg{background:#fff;min-width:380px;white-space:nowrap}
+.alert{background:var(--late-bg);border:1.5px solid var(--late);border-radius:4px;padding:14px 18px;margin-bottom:18px;max-width:80ch}
+.alert b{color:var(--late)}
+.board{width:100%;border-collapse:collapse;background:#fff;border:1.5px solid var(--ink)}
+.board th{text-align:left;font-weight:600;font-size:15px;padding:11px 18px;border-bottom:1.5px solid var(--ink)}
+.board td{padding:12px 18px;border-top:1px solid var(--line)}
+.board .dep{font:600 21px/1.2 var(--head);font-variant-numeric:tabular-nums}
+.board tr.past td{color:var(--ink-2)}
+.board tr.past .dep{font-weight:400}
+.board span.late{color:var(--late);font-weight:600}
+.board span.ok{color:var(--ok);font-weight:600}
+.board span.live{color:var(--mag);font-weight:600}
+.more{margin-bottom:14px}
+
+/* before you travel */
+.know{padding-block:64px 72px}
+.know-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 64px;margin-top:26px;align-items:start}
+.know h3{font-size:21px;margin-bottom:8px}
+.arrive{width:100%;border-collapse:collapse;margin-top:12px}
+.arrive th,.arrive td{text-align:left;padding:10px 0;border-bottom:1px solid var(--line);font-weight:400;vertical-align:top}
+.arrive thead :is(th,td){font-weight:600;font-size:15px;border-color:var(--ink)}
+.arrive td{font-variant-numeric:tabular-nums;padding-left:12px}
+.arrive .in{padding-left:12px}
+.know h3.port-h{margin:30px 0 2px}
+.ports li{padding:10px 0;border-bottom:1px solid var(--line)}
+.ports b{font-weight:600}
+.qa{border-top:1px solid var(--ink)}
+.qa details{border-bottom:1px solid var(--line)}
+.qa summary{cursor:pointer;padding:14px 34px 14px 0;font:600 18px/1.3 var(--head);list-style:none;position:relative}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"";position:absolute;right:8px;top:19px;width:9px;height:9px;border:solid var(--mag);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .15s}
+.qa details[open] summary::after{transform:rotate(225deg);top:24px}
+.qa summary:hover{color:var(--mag)}
+.qa details p{padding-bottom:16px;max-width:62ch}
+footer{background:var(--ink);color:#fff;padding-block:30px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between}
+footer a{color:#fff}
+
+@media (max-width:1179px){
+  .chart{display:flex;flex-direction:column}
+  .chart .wrap{position:static;padding:0;max-width:none;width:100%}
+  .chart>svg{height:auto;max-height:380px;order:2}
+  .title{width:100%;border-width:0 0 1.5px;box-shadow:none;padding:28px 24px 24px}
+  .title h1{font-size:38px}
+}
+@media (max-width:1000px){
+  .book{grid-template-columns:minmax(0,1fr);gap:36px}
+  .sum{position:static}
+  .know-grid{grid-template-columns:minmax(0,1fr)}
+  .dock{display:flex;position:fixed;inset:auto 0 0;background:#fff;border-top:1.5px solid var(--ink);padding:10px 20px calc(10px + env(safe-area-inset-bottom));align-items:center;justify-content:space-between;gap:16px;z-index:5}
+  .dock b{font:600 24px/1 var(--head);display:block}
+  .dock span{font-size:14px;color:var(--ink-2)}
+  .dock .go{width:auto;padding:0 22px;height:46px;margin:0;text-decoration:none;display:grid;place-items:center}
+}
+@media (max-width:700px){
+  .wrap{padding-inline:18px}
+  .bar{flex-wrap:wrap}
+  .bar nav{order:3;width:100%;gap:18px;justify-content:space-between;font-size:15px}
+  .title{padding:22px 18px 20px}
+  .title h1{font-size:33px}
+  .sound{display:none}
+  .place{font-size:32px}.rt{font-size:25px}.ship text{font-size:23px}.route{stroke-width:3}.route.on{stroke-width:6}
+  .book{padding-block:30px 48px}
+  .step>h2{font-size:25px}
+  .opts.two,.grid{grid-template-columns:minmax(0,1fr)}
+  .sail{grid-template-columns:22px minmax(0,1fr) auto;gap:4px 12px}
+  .sail .n{grid-column:2;grid-row:2;font-size:15px}
+  .sail .s{grid-row:1/3;grid-column:3;max-width:130px}
+  .legs>div+div{border-left:0}
+  .ticket .rest{grid-template-columns:minmax(0,1fr)}
+  .done h2,.sec-head h2,.know h2{font-size:29px}
+  .sec-head .seg{width:100%;min-width:0}
+  .board thead{display:none}
+  .board tr{display:grid;grid-template-columns:78px minmax(0,1fr);padding:12px 14px;border-top:1px solid var(--line)}
+  .board tbody tr:first-child{border-top:0}
+  .board td{border:0;padding:0}
+  .board .dep{grid-row:1/4}
+  .board .arr::before{content:"Arrives "}
+  .board .arr,.board .shp{color:var(--ink-2);font-size:15px}
+  .board .shp{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{
+  .bar nav,.chart,.today,.know,footer,.acts,.dock{display:none!important}
+  .done{padding:0}.ticket .ref{print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header class="wrap bar">
+  <a class="logo" href="#top" id="top"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M0 0h24v24H0z"/><path fill="#a3125f" d="M0 0h12v12H0zM12 12h12v12H12z"/></svg>Sula Ferries</a>
+  <nav aria-label="Main"><a href="#book">Book</a><a href="#today">Today’s sailings</a><a href="#know">Before you travel</a></nav>
+  <a class="tel num" href="tel:+441632960142">01632 960 142</a>
+</header>
+
+<main>
+<section class="chart" aria-label="Where we sail">
+  <svg id="map" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Chart of the routes: Arden on the mainland, Hest 50 minutes to the west, and Skerra 1 hour 35 minutes to the north-west"></svg>
+  <div class="wrap"><div class="title">
+    <h1>Ferries to Hest and Skerra</h1>
+    <p>Passengers, bikes and cars from Arden, every day except 25 December and 1 January.</p>
+    <p class="now" id="nowLine"></p>
+  </div></div>
+</section>
+
+<div id="book">
+<form class="wrap book" id="form" novalidate>
+  <div>
+    <section class="step" aria-labelledby="s1">
+      <h2 id="s1">Where and when</h2>
+      <fieldset><legend class="lab">Route</legend><div class="opts two">
+        <label class="opt"><input type="radio" name="route" value="hest" checked><b>Arden and Hest</b><span>50 minutes, adult £9.80</span></label>
+        <label class="opt"><input type="radio" name="route" value="skerra"><b>Arden and Skerra</b><span>1 h 35 min, adult £16.40</span></label>
+      </div></fieldset>
+      <div class="grid">
+        <fieldset><legend class="lab">Starting from</legend><div class="seg">
+          <label><input type="radio" name="from" value="main" checked>Arden</label><label><input type="radio" name="from" value="isle"><span id="isleName">Hest</span></label></div></fieldset>
+        <fieldset><legend class="lab">Ticket</legend><div class="seg">
+          <label><input type="radio" name="trip" value="return" checked>Return</label><label><input type="radio" name="trip" value="single">Single</label></div></fieldset>
+        <div><label class="lab" for="d0">Going out</label><input class="inp" type="date" id="d0"><p class="err" id="d0e" hidden></p></div>
+        <div id="d1box"><label class="lab" for="d1">Coming back</label><input class="inp" type="date" id="d1"><p class="err" id="d1e" hidden></p></div>
+      </div>
+    </section>
+
+    <section class="step" aria-labelledby="s2">
+      <h2 id="s2">Sailings</h2>
+      <div class="notice" id="lost" role="status" hidden></div>
+      <div class="leg" id="leg0"></div><div class="leg" id="leg1"></div>
+    </section>
+
+    <section class="step" aria-labelledby="s3">
+      <h2 id="s3">Passengers and vehicle</h2>
+      <div id="counts"></div>
+      <p class="hint">Under-16s need an adult with them. For more than 9 people, call us.</p>
+      <fieldset class="veh"><legend class="lab">Vehicle</legend><div class="opts" id="veh"></div></fieldset>
+      <div class="reg" id="regBox" hidden><label class="lab" for="reg">Registration number</label><input class="inp" id="reg" autocomplete="off" maxlength="10"><p class="err" id="rege" hidden></p></div>
+    </section>
+
+    <section class="step" aria-labelledby="s4">
+      <h2 id="s4">Your details</h2>
+      <div class="grid" style="margin-top:0">
+        <div style="grid-column:1/-1"><label class="lab" for="name">Full name</label><input class="inp" id="name" autocomplete="name"><p class="err" id="namee" hidden></p></div>
+        <div><label class="lab" for="email">Email</label><input class="inp" id="email" type="email" autocomplete="email"><p class="err" id="emaile" hidden></p></div>
+        <div><label class="lab" for="phone">Mobile number</label><input class="inp" id="phone" type="tel" autocomplete="tel" aria-describedby="phoneh"><p class="err" id="phonee" hidden></p><p class="hint" id="phoneh">So we can reach you if a sailing changes.</p></div>
+      </div>
+      <label class="check"><input type="checkbox" id="help"><span>Someone in our group needs help getting on or off, or a space near the lift</span></label>
+    </section>
+  </div>
+
+  <aside class="sum" id="sum" aria-labelledby="sumh">
+    <h2 id="sumh">Your trip</h2>
+    <div id="sumTrips"></div>
+    <table class="lines"><tbody id="lines"></tbody></table>
+    <div class="total"><span>Total</span><output id="total" aria-live="polite"></output></div>
+    <button class="go">Book</button>
+    <div class="errs" id="errs" role="alert" hidden></div>
+    <p class="hint">You pay at the terminal when you check in, by card or cash. Changing or cancelling is free until 24 hours before you sail.</p>
+  </aside>
+</form>
+<section class="wrap done" id="done" aria-labelledby="doneh" hidden></section>
+</div>
+
+<section class="today" id="today" aria-labelledby="todayh"><div class="wrap">
+  <div class="sec-head"><div><h2 id="todayh">Today’s sailings</h2><p id="todayDate"></p></div>
+    <fieldset class="seg"><legend class="sr">Show sailings for</legend><label><input type="radio" name="show" value="all" checked>Both islands</label><label><input type="radio" name="show" value="hest">Hest</label><label><input type="radio" name="show" value="skerra">Skerra</label></fieldset></div>
+  <div class="alert" id="alert" hidden></div>
+  <button class="btn more" type="button" id="more" hidden></button>
+  <table class="board" id="board"><thead><tr><th scope="col">Leaves</th><th scope="col">Sailing</th><th scope="col">Arrives</th><th scope="col">Ship</th><th scope="col">Status</th></tr></thead><tbody></tbody></table>
+</div></section>
+
+<section class="know wrap" id="know" aria-labelledby="knowh">
+  <h2 id="knowh">Before you travel</h2>
+  <div class="know-grid">
+    <div>
+      <h3>When to be at the terminal</h3>
+      <p>Bring your booking reference. Late arrivals lose their place on the car deck, even if the ship is still alongside.</p>
+      <table class="arrive num"><thead><tr><th scope="col">Travelling</th><th scope="col" class="in">Arrive</th><th scope="col" class="in">Gate closes</th></tr></thead><tbody>
+        <tr><th scope="row">On foot</th><td>20 min before</td><td>10 min before</td></tr>
+        <tr><th scope="row">With a bicycle or motorbike</th><td>30 min before</td><td>15 min before</td></tr>
+        <tr><th scope="row">With a car, van or motorhome</th><td>40 min before</td><td>20 min before</td></tr></tbody></table>
+      <h3 class="port-h">Where the ships leave from</h3>
+      <ul class="ports"><li><b>Arden:</b> Ferry Terminal, Harbour Road. Car park £6 a day, ten minutes’ walk from the station.</li>
+        <li><b>Hest:</b> North Pier, Kirkvoe. Free parking. The island bus meets every sailing.</li>
+        <li><b>Skerra:</b> Linga Pier, 3 km from the village. Free parking. Book the island taxi before you sail.</li></ul>
+    </div>
+    <div class="qa">
+      <details open><summary>If the weather is bad</summary><p>Strong wind can delay or cancel sailings, most often on the Skerra route in winter. We text the mobile number on your booking as soon as we know. If we cancel, you can move to another sailing or travel back another day at no cost, or pay nothing.</p></details>
+      <details><summary>Changing or cancelling your booking</summary><p>Call 01632 960 142 with your reference. It’s free until 24 hours before you sail. After that you pay half the fare, and if you don’t turn up you pay all of it.</p></details>
+      <details><summary>Help getting on board</summary><p>Both ships have a lift from the car deck to the lounge, an accessible toilet and a ramp for boarding on foot. Tick the box when you book, or call us, and someone will meet you at check-in. Assistance dogs can go everywhere on board.</p></details>
+      <details><summary>Dogs and other animals</summary><p>Dogs travel free, on a lead, in the rear lounge or out on deck. Cats and small animals need a carrier. Call us before bringing horses or livestock.</p></details>
+      <details><summary>Luggage, gas and fuel</summary><p>Take as much luggage as you can carry in one go. Motorhomes can bring up to two gas bottles, turned off at the valve. Spare fuel cans aren’t allowed, full or empty.</p></details>
+      <details><summary>Measuring your vehicle</summary><p>Include tow bars, bike racks and trailers in the length. The car deck on both ships takes vehicles up to 3.8 m high. If yours is longer than 9 m or higher than that, call us.</p></details>
+      <details><summary>Food and seats on board</summary><p>The café is open on every crossing for hot drinks, soup and rolls. Seats aren’t numbered. The car deck is closed while the ship is at sea, so take what you need with you.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>Sula Ferries, Harbour Road, Arden</span><span>Phone line open every day, 06:00 to 20:30: <a href="tel:+441632960142">01632 960 142</a></span></div></footer>
+<div class="dock" id="dock"><div><span>Total</span><b class="num" id="dockTotal"></b></div><a class="go" href="#sum">Check and book</a></div>
+
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = p => '£' + (p / 100).toFixed(2);
+const DAY = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], MON = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+/* ---------- timetable, fares, ships ---------- */
+const R = {
+  hest:{ isle:'Hest', mins:50, ship:'Solan', main:['06:45','09:30','12:30','15:30','18:15'], back:['08:00','10:50','13:50','16:50','19:30'], notSun:['06:45','08:00'],
+    fare:{ adult:980, child:490, bike:200, moto:1650, car:3450, long:5900 }, delay:{ '15:30':10 } },
+  skerra:{ isle:'Skerra', mins:95, ship:'Tystie', main:['07:15','12:00','16:45'], back:['09:30','14:15','18:55'], notSun:['07:15','09:30'],
+    fare:{ adult:1640, child:820, bike:300, moto:2700, car:5600, long:9400 }, delay:{ '12:00':20, '14:15':25, '16:45':15, '18:55':10 } }
+};
+const VEH = { none:['No vehicle','Travelling on foot or by bicycle',0], moto:['Motorbike','',0], car:['Car or van','Up to 5.5 m long',1], long:['Motorhome, or car with a trailer','5.5 m to 9 m long',2] };
+const toMin = t => +t.slice(0, 2) * 60 + +t.slice(3), hm = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const day = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const add = (s, n) => { const d = day(s); d.setDate(d.getDate() + n); return iso(d); };
+const today = () => iso(new Date()), nowMin = () => { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); };
+const longDate = s => { const d = day(s); return `${DAY[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]}`; };
+const closed = s => s.endsWith('-12-25') || s.endsWith('-01-01');
+const valid = s => /^\d{4}-\d\d-\d\d$/.test(s) && s >= today() && s <= add(today(), 180);
+const nextOpen = s => { while (closed(s)) s = add(s, 1); return s; };
+function sailings(route, dir, date) {
+  if (closed(date)) return [];
+  const r = R[route], sun = day(date).getDay() === 0;
+  return r[dir].filter(t => !sun || !r.notSun.includes(t)).map(t => ({ route, dir, date, t, dep:toMin(t), arr:toMin(t) + r.mins, ship:r.ship,
+    from:dir === 'main' ? 'Arden' : r.isle, to:dir === 'main' ? r.isle : 'Arden', late:date === today() ? r.delay[t] || 0 : 0, room:room(date + route + dir + t) }));
+}
+// car deck spaces left: made up, but always the same for the same sailing
+function room(k) { let h = 2166136261; for (const c of k) h = Math.imul(h ^ c.charCodeAt(0), 16777619); h = Math.imul(h ^ h >>> 15, 2246822507); const n = ((h ^ h >>> 13) >>> 0) % 100; return n < 9 ? 0 : n < 27 ? 1 + n % 4 : 6 + n % 24; }
+
+/* ---------- booking ---------- */
+const B = { route:'hest', from:'main', trip:'return', d:[nextOpen(add(today(), 1)), nextOpen(add(today(), 4))], pick:[null, null], n:{ adult:1, child:0, tot:0, bike:0 }, veh:'none' };
+const dirOf = i => (B.from === 'main') === (i === 0) ? 'main' : 'back';
+const legs = () => B.trip === 'return' ? [0, 1] : [0];
+const chosen = i => sailings(B.route, dirOf(i), B.d[i]).find(s => s.t === B.pick[i]);
+
+function why(s, i) { // the reason a sailing can't be booked, or ''
+  if (s.date === today()) { if (nowMin() >= s.dep + s.late) return 'Already left'; if (nowMin() > s.dep - 45) return 'Too late to book online'; }
+  if (i === 1 && B.d[0] === B.d[1]) { const o = chosen(0); if (o && s.dep + s.late < o.arr + o.late + 20) return 'Leaves before you’d be ready'; }
+  if (VEH[B.veh][2] > s.room) return s.room ? 'No room for this length' : 'Car deck full';
+  return '';
+}
+function renderLegs() {
+  const lost = [];
+  legs().forEach(i => { const c = B.pick[i] && chosen(i); if (B.pick[i] && (!c || why(c, i))) { lost.push(`${i ? 'return' : 'outward'} sailing at ${B.pick[i]}`); B.pick[i] = null; } });
+  if (lost.length) { $('#lost').hidden = false; $('#lost').textContent = `Your ${lost.join(' and your ')} no longer fits this trip. Please choose another.`; }
+  [0, 1].forEach(i => {
+    const el = $('#leg' + i); el.hidden = !legs().includes(i); if (el.hidden) return;
+    const f = document.activeElement, keep = el.contains(f) ? (f.value && f.name ? `input[value="${f.value}"]` : f.dataset.step ? `[data-step="${f.dataset.step}"]` : null) : null;
+    const isle = R[B.route].isle, main = dirOf(i) === 'main', d = B.d[i], ok = valid(d), list = ok ? sailings(B.route, dirOf(i), d) : [];
+    const min = i ? B.d[0] : today();
+    el.innerHTML = `<div class="leg-head"><h3 id="lh${i}">${main ? 'Arden to ' + isle : isle + ' to Arden'}<span>${ok ? longDate(d) : 'Choose a date first'}</span></h3><div class="stepday"><button type="button" data-step="-1" data-leg="${i}" aria-label="Day before" ${!ok || d <= min ? 'disabled' : ''}><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button><button type="button" data-step="1" data-leg="${i}" aria-label="Day after" ${!ok || !valid(add(d, 1)) ? 'disabled' : ''}><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button></div></div>` +
+      (ok && closed(d) ? `<div class="nosail"><span>No ships sail on ${longDate(d).replace(/^\w+ /, '')}.</span><button class="btn" type="button" data-step="1" data-leg="${i}">See ${longDate(add(d, 1))}</button></div>` :
+      `<div class="sails" role="radiogroup" aria-labelledby="lh${i}">${list.map(s => { const w = why(s, i), few = !w && s.room < 5;
+        return `<label class="sail ${w ? 'off' : ''}"><input type="radio" name="sail${i}" value="${s.t}" ${B.pick[i] === s.t ? 'checked' : ''} ${w ? 'disabled' : ''}><span class="t">${s.t}<i>to</i>${hm(s.arr)}</span><span class="n muted">MV ${s.ship}</span><span class="s">${w || (s.late ? `<span class="late">${s.late} min late</span>` : few ? (s.room ? `<span class="few">${s.room} car ${s.room === 1 ? 'space' : 'spaces'} left</span>` : '<span class="few">Foot and bikes only</span>') : 'Space for cars')}</span></label>`; }).join('')}</div>` +
+      (list.length && list.every(s => why(s, i)) ? `<p class="hint">Nothing left to book on this day. Try the day after.</p>` : '')) + `<p class="err" id="sail${i}e" hidden></p>`;
+    if (keep) { const k = el.querySelector(keep); if (k) k.focus(); }
+  });
+}
+const PAX = [['adult','Adults','16 and over'],['child','Children','5 to 15'],['tot','Under 5s','Free'],['bike','Bicycles','']];
+function renderPax() {
+  const f = R[B.route].fare, n = B.n, people = n.adult + n.child + n.tot, keep = document.activeElement?.dataset?.pax;
+  $('#counts').innerHTML = PAX.map(([k, l, h]) => {
+    const min = k === 'adult' ? 1 : 0, max = k === 'bike' ? n.adult + n.child : 9 - people + n[k];
+    return `<div class="count"><span><b>${l}</b><small>${k === 'tot' ? h : (h ? h + ', ' : '') + money(f[k]) + ' each way'}</small></span><span class="stepper" role="group" aria-label="${l}"><button type="button" data-pax="${k}-" aria-label="One fewer" ${n[k] <= min ? 'disabled' : ''}>−</button><output aria-live="polite">${n[k]}</output><button type="button" data-pax="${k}+" aria-label="One more" ${n[k] >= max ? 'disabled' : ''}>+</button></span></div>`; }).join('');
+  if (keep) { let b = $(`[data-pax="${keep}"]`); if (b.disabled) b = $(`[data-pax="${keep[keep.length - 1] === '+' ? keep.slice(0, -1) + '-' : keep.slice(0, -1) + '+'}"]`); b.focus(); }
+  if (!$('#veh').firstChild) $('#veh').innerHTML = Object.entries(VEH).map(([k, v]) => `<label class="opt"><input type="radio" name="veh" value="${k}" ${k === B.veh ? 'checked' : ''}><b>${v[0]}</b><em data-fare="${k}"></em>${v[1] ? `<span>${v[1]}</span>` : ''}</label>`).join('');
+  $$('[data-fare]').forEach(e => { const k = e.dataset.fare; e.textContent = k === 'none' ? '' : money(f[k]) + ' each way'; });
+  $('#regBox').hidden = B.veh === 'none';
+}
+function price() {
+  const f = R[B.route].fare, x = legs().length, L = [], ea = p => money(p) + (x === 2 ? ' each way' : ' each');
+  const put = (n, one, many, p) => n && L.push([n === 1 ? '1 ' + one : n + ' ' + many, p ? ea(p) : 'Free', n * p * x]);
+  put(B.n.adult, 'adult', 'adults', f.adult); put(B.n.child, 'child', 'children', f.child); put(B.n.tot, 'under 5', 'under 5s', 0); put(B.n.bike, 'bicycle', 'bicycles', f.bike);
+  if (B.veh !== 'none') L.push([VEH[B.veh][0], (x === 2 ? ea(f[B.veh]) + ', driver' : 'Driver') + ' not included', f[B.veh] * x]);
+  let total = L.reduce((a, l) => a + l[2], 0);
+  if (x === 2) { const off = Math.round(total / 10); L.push(['Return saving', '10% off', -off]); total -= off; }
+  return { L, total };
+}
+const linesHtml = L => L.map(l => `<tr><td>${l[0]}<small>${l[1]}</small></td><td>${l[2] < 0 ? '−' + money(-l[2]) : money(l[2])}</td></tr>`).join('');
+function renderSum() {
+  const p = price();
+  $('#sumTrips').innerHTML = legs().map(i => { const s = chosen(i), isle = R[B.route].isle, m = dirOf(i) === 'main';
+    return `<div class="trip"><b>${m ? 'Arden to ' + isle : isle + ' to Arden'}</b><span class="num ${s ? '' : 'muted'}">${valid(B.d[i]) ? longDate(B.d[i]) : 'No date yet'}${s ? `, ${s.t} to ${hm(s.arr)}` : ', no sailing chosen'}</span></div>`; }).join('');
+  $('#lines').innerHTML = linesHtml(p.L); $('#total').textContent = $('#dockTotal').textContent = money(p.total);
+}
+function render() {
+  $('#isleName').textContent = R[B.route].isle; $('#d1box').hidden = B.trip === 'single';
+  $('#d0').min = today(); $('#d0').max = $('#d1').max = add(today(), 180); $('#d1').min = valid(B.d[0]) ? B.d[0] : today();
+  if ($('#d0').value !== B.d[0]) $('#d0').value = B.d[0]; if ($('#d1').value !== B.d[1]) $('#d1').value = B.d[1];
+  $$('.route').forEach(e => e.classList.toggle('on', e.id === 'r-' + B.route));
+  renderLegs(); renderPax(); renderSum();
+}
+function setDate(i, v) {
+  B.d[i] = v; $('#lost').hidden = true;
+  if (i === 0 && valid(v) && valid(B.d[1]) && B.d[1] < v) { B.d[1] = v; }
+  checkDate(0); checkDate(1); render();
+}
+function show(id, msg) { const e = $('#' + id + 'e'), inp = $('#' + id); if (e) { e.hidden = !msg; e.textContent = msg || ''; } if (inp) { inp.setAttribute('aria-invalid', !!msg); if (msg) inp.setAttribute('aria-errormessage', id + 'e'); } return msg; }
+function checkDate(i) {
+  const v = B.d[i]; if (i && B.trip === 'single') return show('d1', '');
+  return show('d' + i, !v ? 'Choose a date' : v < today() ? 'This date has passed' : !valid(v) ? 'We take bookings up to six months ahead' : i && v < B.d[0] ? 'This is before you go out' : '');
+}
+const CHECK = {
+  reg:() => B.veh !== 'none' && !/^[a-z0-9 -]{2,10}$/i.test($('#reg').value.trim()) ? 'Enter the registration number' : '',
+  name:() => $('#name').value.trim().length < 2 ? 'Enter your name' : '',
+  email:() => /^\S+@\S+\.\S{2,}$/.test($('#email').value.trim()) ? '' : $('#email').value.trim() ? 'Check this address, it should look like name@example.com' : 'Enter your email address',
+  phone:() => ($('#phone').value.match(/\d/g) || []).length >= 9 && /^[\d\s()+-]+$/.test($('#phone').value.trim()) ? '' : $('#phone').value.trim() ? 'Check this number, it looks too short or has letters in it' : 'Enter a mobile number'
+};
+let tried = false;
+function validate() {
+  const E = [];
+  legs().forEach(i => { const m = checkDate(i); if (m) E.push(['d' + i, m]); else if (!chosen(i)) { const t = i ? 'Choose a return sailing' : 'Choose an outward sailing'; show('sail' + i, t); E.push(['leg' + i, t]); } });
+  for (const k in CHECK) { const m = show(k, CHECK[k]()); if (m) E.push([k, m]); }
+  $('#errs').hidden = !E.length;
+  $('#errs').innerHTML = E.length ? `<b>Before you can book:</b><ul>${E.map(e => `<li><a href="#${e[0]}" data-go="${e[0]}">${e[1]}</a></li>`).join('')}</ul>` : '';
+  return E;
+}
+function goTo(id) { const e = $('#' + id), t = id.startsWith('leg') ? (e.querySelector('input:not(:disabled)') || e.querySelector('button:not(:disabled)')) : e; if (!t) return; t.focus({ preventScroll:true }); e.scrollIntoView({ block:'center' }); }
+
+const form = $('#form');
+form.addEventListener('change', e => {
+  const t = e.target; if (t.name !== 'sail0' && t.name !== 'sail1') $('#lost').hidden = true;
+  if (['route','from','trip','veh'].includes(t.name)) { if (t.name === 'route' || t.name === 'from') B.pick = [null, null]; B[t.name] = t.value; checkDate(1); render(); }
+  else if (t.id === 'd0' || t.id === 'd1') setDate(+t.id[1], t.value);
+  else if (t.name === 'sail0' || t.name === 'sail1') { B.pick[+t.name[4]] = t.value; $('#lost').hidden = true; renderLegs(); renderSum(); }
+  if (tried) validate();
+});
+form.addEventListener('focusout', e => { if (CHECK[e.target.id] && e.target.value.trim()) { show(e.target.id, CHECK[e.target.id]()); } });
+form.addEventListener('click', e => {
+  const b = e.target.closest('button,a'); if (!b) return;
+  if (b.dataset.step) { const i = +b.dataset.leg; setDate(i, add(B.d[i], +b.dataset.step)); if (tried) validate(); }
+  if (b.dataset.pax) { const k = b.dataset.pax.slice(0, -1); B.n[k] += b.dataset.pax.endsWith('+') ? 1 : -1; B.n.bike = Math.min(B.n.bike, B.n.adult + B.n.child); renderPax(); renderSum(); }
+  if (b.dataset.go) { e.preventDefault(); goTo(b.dataset.go); }
+});
+form.addEventListener('submit', e => { e.preventDefault(); renderLegs(); renderSum(); tried = true; const E = validate(); if (E.length) goTo(E[0][0]); else confirm(); });
+
+function confirm() {
+  const A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', ref = 'SF-' + [...crypto.getRandomValues(new Uint8Array(5))].map(x => A[x % A.length]).join('');
+  const p = price(), n = B.n, early = B.veh === 'car' || B.veh === 'long' ? 40 : B.veh === 'moto' || n.bike ? 30 : 20;
+  const people = [n.adult && (n.adult === 1 ? '1 adult' : n.adult + ' adults'), n.child && (n.child === 1 ? '1 child' : n.child + ' children'), n.tot && (n.tot === 1 ? '1 under 5' : n.tot + ' under 5s'), n.bike && (n.bike === 1 ? '1 bicycle' : n.bike + ' bicycles')].filter(Boolean).join(', ');
+  $('#done').innerHTML = `<h2 id="doneh" tabindex="-1">You’re booked, ${esc($('#name').value.trim().split(/\s+/)[0])}</h2>
+    <p>Write down your reference or print this page, and show it when you check in.</p>
+    <div class="ticket"><div class="ref"><span>Booking reference</span><strong>${ref}</strong></div>
+    <div class="legs">${legs().map(i => { const s = chosen(i); return `<div><h3>${i ? 'Coming back' : 'Going out'}</h3><p class="big">${s.from} to ${s.to}</p><p class="num">${longDate(s.date)}<br>Leaves ${s.t}, arrives ${hm(s.arr)}, MV ${s.ship}</p>${s.late ? `<p class="few">Running about ${s.late} min late today</p>` : ''}<p class="ci num">Check in by ${hm(s.dep - early)}</p></div>`; }).join('')}</div>
+    <div class="rest"><dl><div><dt>Travelling</dt><dd>${people}</dd></div>${B.veh !== 'none' ? `<div><dt>Vehicle</dt><dd>${VEH[B.veh][0]}, ${esc($('#reg').value.trim().toUpperCase())}</dd></div>` : ''}<div><dt>Booked by</dt><dd>${esc($('#name').value.trim())}<br>${esc($('#email').value.trim())}<br>${esc($('#phone').value.trim())}</dd></div>${$('#help').checked ? '<div><dt>Help boarding</dt><dd>Someone will meet you at check-in</dd></div>' : ''}</dl>
+    <div><table class="lines"><tbody>${linesHtml(p.L)}</tbody></table><div class="total"><span>To pay at check-in</span><output>${money(p.total)}</output></div></div></div></div>
+    <div class="acts"><button class="btn" type="button" id="print">Print</button><button class="btn" type="button" id="again">Book another trip</button></div>`;
+  form.hidden = true; $('#done').hidden = false; dock(); $('#book').scrollIntoView({ block:'start' }); $('#doneh').focus({ preventScroll:true });
+  $('#print').onclick = () => print();
+  $('#again').onclick = () => { B.pick = [null, null]; tried = false; $('#errs').hidden = true; $('#done').hidden = true; form.hidden = false; render(); dock(); $('#book').scrollIntoView(); $('input[name=route]:checked').focus({ preventScroll:true }); };
+}
+
+/* ---------- today ---------- */
+let showRoute = 'all', openPast = false;
+const all = date => ['hest','skerra'].flatMap(r => ['main','back'].flatMap(d => sailings(r, d, date))).sort((a, b) => a.dep - b.dep);
+function status(s) {
+  const n = nowMin(), d = s.dep + s.late, a = s.arr + s.late;
+  if (n >= a) return ['past', `Arrived ${hm(a)}`, 0];
+  if (n >= d) return ['live', `At sea, due ${hm(a)}`, 1];
+  if (n >= d - 20) return ['ok', s.late ? `Boarding, leaves ${hm(d)}` : 'Boarding', 2];
+  return s.late ? ['late', `${s.late} min late, leaves ${hm(d)}`, 2] : ['ok', 'On time', 2];
+}
+function firstTomorrow() { const d = nextOpen(add(today(), 1)), h = sailings('hest', 'main', d)[0], k = sailings('skerra', 'main', d)[0]; return `The first from Arden ${d === add(today(), 1) ? 'tomorrow' : 'on ' + longDate(d)} are ${h.t} to Hest and ${k.t} to Skerra.`; }
+function renderToday() {
+  const L = all(today()), left = L.filter(s => status(s)[2] === 2);
+  $('#todayDate').textContent = `${longDate(today())}, as of ${hm(nowMin())}`;
+  const late = left.filter(s => s.late), sk = late.filter(s => s.route === 'skerra'), he = late.filter(s => s.route === 'hest');
+  const max = a => Math.max(...a.map(s => s.late));
+  $('#nowLine').innerHTML = !L.length ? `No ships sail today. ${firstTomorrow()}` : !left.length ? `Today’s last ships have left. ${firstTomorrow()}` : (late.length ? `Today: ${[sk.length && `Skerra up to ${max(sk)} min late`, he.length && `Hest ${max(he)} min late at ${he[0].t}`].filter(Boolean).join(', ')}.` : 'All remaining sailings today are on time.') + ' <a href="#today">See today’s sailings</a>';
+  const A = $('#alert'); A.hidden = !late.length;
+  A.innerHTML = [sk.length && '<b>Skerra:</b> ' + (nowMin() < 720 ? 'a strong north-westerly is forecast from midday and will slow the crossing. ' : 'a strong north-westerly is slowing the crossing. ') + (sk.length > 1 ? 'The remaining sailings leave' : 'The last sailing leaves') + ` ${sk.length > 1 && Math.min(...sk.map(s => s.late)) !== max(sk) ? Math.min(...sk.map(s => s.late)) + ' to ' : ''}${max(sk)} minutes late. Check in at the usual time.`, he.length && `<b>Hest:</b> the ${he[0].t} leaves ${he[0].late} minutes late while a wide load is put on board.`].filter(Boolean).join('<br>');
+  const rows = L.filter(s => showRoute === 'all' || s.route === showRoute), past = rows.filter(s => !status(s)[2]), fold = past.length && past.length < rows.length;
+  const M = $('#more'); M.hidden = !fold; M.setAttribute('aria-expanded', openPast); M.textContent = openPast ? 'Hide sailings that have arrived' : `Show ${past.length} ${past.length === 1 ? 'sailing' : 'sailings'} already arrived`;
+  $('#board').hidden = !L.length;
+  $('#board tbody').innerHTML = rows.filter(s => !fold || openPast || status(s)[2]).map(s => { const t = status(s); return `<tr class="${t[0]}"><td class="dep">${s.t}</td><td>${s.from} to ${s.to}</td><td class="arr num">${hm(s.arr)}</td><td class="shp">MV ${s.ship}</td><td><span class="num ${t[0]}">${t[1]}</span></td></tr>`; }).join('');
+  if (!L.length) { A.hidden = false; A.textContent = 'No ships sail on 25 December and 1 January. ' + firstTomorrow(); }
+  placeShips(L);
+}
+$('#more').onclick = () => { openPast = !openPast; renderToday(); };
+$$('[name=show]').forEach(i => i.onchange = () => { showRoute = i.value; renderToday(); });
+
+/* ---------- chart ---------- */
+function chart() {
+  let seed = 11; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const rough = (p, amp, n, open) => { for (; n--; amp *= .55) p = p.flatMap((a, i) => { const b = p[(i + 1) % p.length]; if (open && i >= open) return [a]; const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, k = (rnd() - .5) * amp; return [a, [(a[0] + b[0]) / 2 - dy / l * k, (a[1] + b[1]) / 2 + dx / l * k]]; }); return p; };
+  const path = p => 'M' + p.map(a => a.map(v => v.toFixed(1)).join(' ')).join('L') + 'Z';
+  const shrink = (p, c, k) => p.map(a => [c[0] + (a[0] - c[0]) * k, c[1] + (a[1] - c[1]) * k]);
+  const skerra = rough([[640,62],[684,72],[712,104],[722,136],[700,166],[664,178],[646,206],[616,196],[604,160],[616,130],[600,96]], 26, 4);
+  const hest = rough([[868,232],[906,222],[944,236],[962,262],[950,296],[920,326],[886,322],[858,342],[836,314],[846,276]], 24, 4);
+  const holm = rough([[772,250],[786,246],[790,260],[776,266]], 8, 3), holm2 = rough([[748,58],[762,52],[770,64],[756,72]], 8, 3);
+  const main = rough([[1168,-60],[1206,20],[1180,74],[1226,118],[1200,170],[1224,206],[1200,232],[1216,252],[1196,274],[1236,312],[1208,352],[1244,396],[1200,480],[3200,480],[3200,-60]], 30, 4);
+  const lands = [main, skerra, hest, holm, holm2].map(path);
+  const isles = [[1330,210,130,400],[662,130,72,84],[900,284,72,68],[780,256,18,18],[760,62,18,18]];
+  const bez = (a, b, c, d) => Array.from({ length:26 }, (_, i) => { const t = i / 25, u = 1 - t; return [0, 1].map(k => u*u*u*a[k] + 3*u*u*t*b[k] + 3*u*t*t*c[k] + t*t*t*d[k]); });
+  const keep = [...bez([1192,258],[1120,292],[1040,292],[966,268]), ...bez([1192,236],[1080,176],[900,128],[728,132]), [1050,258], [1078,258], [1100,258], [905,120], [930,120], [955,120]];
+  let s = '';
+  for (let y = 24; y < 420; y += 48) for (let x = -978; x < 1230; x += 62) {
+    const px = x + rnd() * 34, py = y + rnd() * 22, d = Math.min(...isles.map(i => (Math.hypot((px - i[0]) / i[2], (py - i[1]) / i[3]) - 1) * Math.min(i[2], i[3])));
+    if (d > 16 && !keep.some(k => Math.abs(k[0] - px - 8) < 27 && Math.abs(k[1] - py + 4) < 20) && !(px > 628 && px < 772 && py > 268)) s += `<text class="sound" x="${px.toFixed(0)}" y="${py.toFixed(0)}">${Math.round(4 + d * .32 + rnd() * 7)}</text>`;
+  }
+  const ticks = Array.from({ length:36 }, (_, i) => `<path d="M0 -44V-${i % 9 ? 39 : 34}" transform="rotate(${i * 10})"/>`).join('');
+  $('#map').innerHTML = `<rect x="-1200" width="4000" height="460" fill="var(--sea)"/>
+    <g class="band" stroke="#d2e9f0" stroke-width="92">${lands.map(d => `<path d="${d}"/>`).join('')}</g><g class="band" stroke="var(--shoal)" stroke-width="40">${lands.map(d => `<path d="${d}"/>`).join('')}</g>
+    <g aria-hidden="true">${s}</g>
+    <g class="rose" transform="translate(700 332)" aria-hidden="true"><circle r="44"/><circle r="30" stroke-width=".8"/>${ticks}<path d="M0 -58 7 0 0 26 -7 0Z" fill="var(--sea)"/><path d="M0 -58V26L-7 0Z" fill="var(--mag)"/></g>
+    ${lands.map(d => `<path class="coast" d="${d}"/>`).join('')}
+    ${[.72, .42].map(k => `<path class="contour" d="${path(shrink(skerra, [662,128], k))}"/><path class="contour" d="${path(shrink(hest, [902,280], k))}"/>`).join('')}
+    <path class="contour" d="${path(shrink(main.slice(0, main.findIndex(a => a[0] > 1500)), [1520,210], .8)).slice(0, -1)}"/>
+    <path class="route" id="r-hest" d="M1192 258C1120 292 1040 292 966 268"/><path class="route" id="r-skerra" d="M1192 236C1080 176 900 128 728 132"/>
+    <text class="rt" x="1078" y="264" text-anchor="middle">50 min</text><text class="rt" x="930" y="124" text-anchor="middle">1 h 35 min</text>
+    <text class="place" x="1229" y="252">Arden</text><text class="place" x="900" y="290" text-anchor="middle">Hest</text><text class="place" x="661" y="134" text-anchor="middle">Skerra</text>
+    <g class="ship" id="ship-hest"><path d="M-13 -4H-6V-10H5V-4H14L9 6H-9Z"/><text y="24" text-anchor="middle">Solan</text></g><g class="ship" id="ship-skerra"><path d="M-13 -4H-6V-10H5V-4H14L9 6H-9Z"/><text y="-16" text-anchor="middle">Tystie</text></g>`;
+}
+const slimText = () => innerWidth <= 700;
+function placeShips(L) {
+  for (const r of ['hest','skerra']) {
+    const p = $('#r-' + r), len = p.getTotalLength(), n = nowMin(); let at = 0;
+    L.filter(s => s.route === r).forEach(s => { const d = s.dep + s.late, k = Math.min(1, Math.max(0, (n - d) / (s.arr - s.dep))); if (n >= d) at = s.dir === 'main' ? k : 1 - k; });
+    const q = p.getPointAtLength(len * at); const lab = $('#ship-' + r + ' text'); lab.setAttribute('y', r === 'skerra' && at < .06 ? -16 : slimText() ? 30 : 23);
+    $('#ship-' + r).setAttribute('transform', `translate(${q.x.toFixed(1)} ${q.y.toFixed(1)})`);
+  }
+}
+const box = () => $('#map').setAttribute('viewBox', innerWidth <= 700 ? '592 0 760 426' : innerWidth < 1180 ? '440 10 1000 410' : `${130 + 590 - innerWidth / 2} 0 ${innerWidth} 420`);
+addEventListener('resize', box);
+
+/* ---------- running total on small screens ---------- */
+const vis = { form:false, sum:false };
+function dock() { $('#dock').hidden = form.hidden || !vis.form || vis.sum; }
+new IntersectionObserver(e => { e.forEach(x => vis[x.target === form ? 'form' : 'sum'] = x.isIntersecting); dock(); }, { rootMargin:'0px 0px -90px 0px' }).observe(form);
+new IntersectionObserver(e => { vis.sum = e[0].isIntersecting; dock(); }, { rootMargin:'0px 0px -90px 0px' }).observe($('#sum'));
+
+chart(); box(); render(); renderToday();
+setInterval(() => { renderToday(); if (B.d.includes(today()) && !form.hidden) { renderLegs(); renderSum(); } }, 30000);
+})();
+</script>
+</body>
+</html>

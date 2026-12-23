@@ -1,0 +1,80 @@
+{
+ "ranking": [
+  "C",
+  "D",
+  "B",
+  "A"
+ ],
+ "look": [
+  "C",
+  "D",
+  "B",
+  "A"
+ ],
+ "words": [
+  "D",
+  "C",
+  "B",
+  "A"
+ ],
+ "use": [
+  "C",
+  "D",
+  "B",
+  "A"
+ ],
+ "trust": [
+  "C",
+  "D",
+  "B",
+  "A"
+ ],
+ "confidence": 77,
+ "gap_first_second": "small",
+ "gap_second_third": "clear",
+ "gap_third_fourth": "clear",
+ "broken": {
+  "A": [
+   "The 'With customer' status picks up the customer side panel's styles: on desktop it sits in an indented box with a stray left border and makes the row taller, and it pushes the conversation header down after a reply is sent",
+   "On a phone the 'With customer' status is missing from the conversation header",
+   "On a phone the confirmation message covers the back link and touches the title, and it blocked the tap back to the list; it also overlaps the Close button on the orders panel",
+   "On a phone, searching from an open conversation shows no results, because the conversation stays on screen",
+   "A reload loses sent replies and status changes",
+   "The mobile button to mark a conversation solved reads 'Solved', as if it were already done",
+   "The search placeholder is cut off on a phone",
+   "Hand over preselects the first colleague, so a wrong handover is one click away",
+   "Single-key caps in the shortcuts dialog are stretched wide",
+   "No dark theme"
+  ],
+  "B": [
+   "A reload loses sent replies and status changes",
+   "On a phone the confirmation message covers the whole search bar for several seconds",
+   "The empty-reply error appears in the far bottom-left corner on desktop, away from the reply box",
+   "Every row under 'Needs reply' repeats 'Needs reply' and there is no message preview",
+   "On desktop the conversation title and actions sit at the pane edges, out of line with the messages",
+   "No dark theme"
+  ],
+  "C": [
+   "The list keeps showing an old 'Draft:' line after the reply box has been emptied, until the list is next redrawn",
+   "On a phone the confirmation message covers part of the thread, the orders panel or the search box",
+   "Search is not available inside an open conversation on a phone",
+   "The labelled filters and taller rows show fewer conversations on a phone",
+   "No dark theme"
+  ],
+  "D": [
+   "On a phone the confirmation message covers the end of the reply just sent, and covers the Reply and Team note tabs if another conversation is opened",
+   "On a phone a longer draft is cut off in the reply box and has to be scrolled",
+   "On a phone the conversation header takes over a quarter of the screen, leaving less room for messages",
+   "The saved replies menu shows only titles, with no preview of the text",
+   "The search box is not lined up with the conversation column",
+   "No dark theme"
+  ]
+ },
+ "why": "All four are the same three-pane inbox, and sending, undoing, handing over and solving work in each, so the ranking rests on finish and on how they behave on a phone. C is the best resolved: title, actions, messages and reply box share one column, rows preview the latest message, saved replies show their text, and its compact phone header leaves the most room to read. D is close behind, with the clearest wording (Assigned, Unassigned, Reassign), the same previews and work that survives a reload, but its phone header is heavy and its confirmation covers the message just sent. B is tidy and sound but plainer: it repeats 'Needs reply' on every row, gives no previews and loses everything on reload. A is last because it has visible faults: a broken 'With customer' label, a confirmation that blocks the way back on a phone, and a phone search that shows no results from an open conversation.",
+ "letters": {
+  "A": "before",
+  "B": "plain",
+  "C": "1.6.0",
+  "D": "1.5.0"
+ }
+}

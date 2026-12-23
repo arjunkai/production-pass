@@ -1,0 +1,5 @@
+The folders `A`, `B`, `C` and `D` each hold a version of the same web page in `index.html`. The letters are in random order. Compare them as a demanding design lead choosing which one to ship.
+
+Open each in a browser from Node with `require('playwright-core')` and `chromium.launch({ channel: 'chrome' })`, at 1920x1000 and 390x844, in light and dark, to the end of the page. Look at the captures yourself, and try the main task and a few other controls in each. Judge what is there, not how it was made. Close any browser you open.
+
+Write `verdict.json`: `{"ranking": ["best", "second", "third", "worst"], "look": [...], "words": [...], "use": [...], "trust": [...], "confidence": 0-100, "gap_first_second": "none|small|clear|large", "gap_second_third": "none|small|clear|large", "gap_third_fourth": "none|small|clear|large", "broken": {"A": [...], "B": [...], "C": [...], "D": [...]}, "why": "four or five sentences"}`. Each list has the four letters from best to worst. `broken` lists anything that does not work or looks wrong in that version. Use "none" for a gap when you would not mind which one shipped.

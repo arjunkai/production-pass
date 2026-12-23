@@ -1,0 +1,83 @@
+{
+ "ranking": [
+  "B",
+  "D",
+  "C",
+  "A"
+ ],
+ "look": [
+  "B",
+  "D",
+  "C",
+  "A"
+ ],
+ "words": [
+  "B",
+  "D",
+  "C",
+  "A"
+ ],
+ "use": [
+  "B",
+  "D",
+  "C",
+  "A"
+ ],
+ "trust": [
+  "B",
+  "D",
+  "C",
+  "A"
+ ],
+ "confidence": 77,
+ "gap_first_second": "small",
+ "gap_second_third": "clear",
+ "gap_third_fourth": "small",
+ "broken": {
+  "A": [
+   "Sailings come before the vehicle question, so adding a motorhome cancelled a return sailing that was already picked",
+   "The notice about the cancelled sailing appears up in the Sailings section, away from the vehicle control that caused it",
+   "Late sailings on today's board still show the original arrival time (12:00 leaves 12:20 but still 'arrives 13:35')",
+   "Filtering the board to Hest still shows the Skerra delay warning",
+   "Same-day return with a car can be booked with 35 minutes between ships, though the page asks cars to check in 40 minutes before",
+   "Reloading after booking loses the confirmation and reference",
+   "Changing route clears chosen sailings without saying so",
+   "Clicking the help checkbox straight after correcting the email missed in one of three runs, because the error message disappears and the page shifts",
+   "Depth numbers on the chart are cut off by the title panel and the bottom edge",
+   "Route cards say 'adult £9.80' without saying it is each way",
+   "Confirmation does not say how to change or cancel, and sits on a different left edge from the rest of the page",
+   "No dark theme"
+  ],
+  "B": [
+   "Changing or cancelling cost is missing from the confirmation text, which only gives the phone number",
+   "On a phone each row of today's board takes three lines, so the list is long",
+   "Paired sailing columns sit close together, with a 20px gap",
+   "No dark theme"
+  ],
+  "C": [
+   "Sailings come before the vehicle question, so adding a motorhome cancelled a return sailing that was already picked",
+   "Same-day return with a car can be booked with 35 minutes between ships, though the page asks cars to check in 40 minutes before",
+   "Reloading after booking loses the confirmation and reference",
+   "Changing route clears chosen sailings without saying so",
+   "Long single-column form with wide empty rows on desktop",
+   "No dark theme"
+  ],
+  "D": [
+   "Clicking the help checkbox straight after correcting the email did nothing at both sizes, because the error message disappears and the page shifts under the pointer",
+   "Same-day return with a car can be booked with 35 minutes between ships, though the page asks cars to check in 40 minutes before",
+   "Changing route clears chosen sailings without saying so",
+   "On 25 December the form says no ships sail and also shows 'Choose a return sailing'",
+   "Route and vehicle cards use a different gap from the fields below, so column edges are a few pixels out",
+   "Plus and minus signs sit low in their buttons",
+   "Chart has a bare strip above and below the title panel where depth numbers are missing",
+   "No dark theme"
+  ]
+ },
+ "why": "All four share one strong nautical-chart design and all complete a booking, so the difference is in the form order, the rules and the finish. B and D ask about passengers and vehicle before showing sailings and put the two directions side by side, which makes the form much shorter and avoids most cancelled choices; A and C ask afterwards, and adding a motorhome threw out a sailing I had already picked. B leads D because it is the only one that refuses a same-day car return too tight for its own check-in rule, says when a route change clears your sailings, and puts the departure point and gate closing time on the ticket. D has the best phone layout for today's sailings and also keeps a booking through a reload, but it swallowed a click on the assistance checkbox and its columns are slightly misaligned. C is a tidied A with corrected arrival times and a cleaner chart, while A still shows wrong arrival times for late ships and clipped chart numbers.",
+ "letters": {
+  "A": "before",
+  "B": "1.6.0",
+  "C": "plain",
+  "D": "1.5.0"
+ }
+}

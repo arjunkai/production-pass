@@ -41,12 +41,17 @@ asking and it fixes as it goes and reports after.
 
 ## Does it help?
 
-In blind tests on three new pages, the version improved with this skill (1.5.0) was preferred to the same model
-asked plainly to do the job in 6 of 6 judgements, and to the original page in 6 of 6. An earlier version (1.4.0)
-won only 2 of 6 against the plain request, which is what led to 1.5.0. The current version, 1.6.0, has not been
-through these tests yet. For only finding faults it did no better
-than a plain request. The tests are small and the judges were AI: [evals/](evals/README.md) has every page,
-verdict, prompt and limit.
+Yes against a plain request, by AI judges. By a person, less clearly. In the latest blind test, on three new pages:
+
+- **AI judges** put the page improved with this version (1.6.0) above the same model asked plainly to do the job in 6 of 6
+  judgements, and above the previous version (1.5.0) in 6 of 6, by a small gap each time.
+- **The owner,** picking without knowing which was which, put 1.6.0 above the plain version on two pages of three and
+  above 1.5.0 on only one. All the improved versions beat the original.
+- **It costs more:** 3.2 times the tokens of a plain request, and 1.7 times those of 1.5.0.
+- **It skipped steps:** the record it must fill in and its table of choices did not appear on any page.
+
+For only finding faults, earlier versions did no better than a plain request. The tests are small:
+[evals/](evals/README.md) has every page, verdict, prompt and limit.
 
 ## Contents
 
