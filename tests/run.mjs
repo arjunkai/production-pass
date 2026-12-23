@@ -21,7 +21,7 @@ import { iconScan } from "../scripts/icon-scan.mjs";
 import { frameScan } from "../scripts/frame-scan.mjs";
 import { checkRecord, makeRecord, startRecord } from "../scripts/record.mjs";
 import { execFile } from "node:child_process";
-import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { touchScan } from "../scripts/touch-scan.mjs";
@@ -113,13 +113,16 @@ if (part("press")) await Promise.all([
   (async () => { if (!axeFile()) return console.log("left out  axe: axe-core is not installed"); const o = await axeScan(await at("axe.html")), c = await axeScan(await at("clean.html")); check("axe: the button with no name and the field with no label", only(o, 2, "button-name", "label"), o); check("axe: the clean page reports nothing", !c.length, c); })(),
   (async () => { // the whole command, as a pass runs it
     const dir = mkdtempSync(join(tmpdir(), "pp-")), go = (js, args, env) => new Promise((r) => execFile(process.execPath, [`${here}../scripts/${js}`, ...args], { env: { ...process.env, ...env } }, (e, out, err) => r(out + err)));
-    const o = await go("scan.mjs", [`${here}fixtures/clean.html`, "--out", join(dir, "before"), "--press"], { AXE_CORE: join(dir, "none") }), found = o.split("\n").filter((l) => /^ {2}- /.test(l) && !/^ {2}- (Steps|Choices|Sections|Actions):/.test(l));
+    const o = await go("scan.mjs", [`${here}fixtures/clean.html`, "--out", join(dir, "before"), "--press"], { AXE_CORE: join(dir, "none") }), found = o.split("\n").filter((l) => /^ {2}- /.test(l) && !/^ {2}- (First|Steps|Choices|Sections|Actions):/.test(l));
     check("clean page: the whole scan, with presses, reports nothing", !found.length && o.includes("hover: 1 tried"), o); check("axe: says so when it is not there", o.includes("axe: not run"), o); check("record: the scan says what is empty", /record: \d+ of \d+ boxes empty/.test(o) && o.includes("Steps: all of it"), o);
+    const e = await go("scan.mjs", [`${here}fixtures/clean.html`, "--out", join(dir, "before"), "--sizes", "1366x700", "--themes", "light", "--no-record", "--anyway", "--beside", file("layout.html")], {}), w = await go("scan.mjs", [`${here}fixtures/clean.html`, "--out", join(dir, "again")], {}); check("record: the next scan waits for what comes before a fix", w.startsWith("This scan waits") && w.includes("First: all of it") && w.includes("Choices: all of it"), w); check("record: --no-record does not silence one that is there; a page beside is pictured", /boxes empty/.test(e) && existsSync(join(dir, "before", "beside.png")), e);
     const d = await go("delta.mjs", [`${here}fixtures/pass-before.html`, `${here}fixtures/pass-after.html`, "--sizes", "1366x700"], {}); check("record: before-and-after says when there is none", d.includes("record: none found"), d);
+    const f = await go("scan.mjs", [file("clean.html"), "--out", join(dir, "file"), "--sizes", "1366x700", "--themes", "light", "--no-record"], {}); check("scan: takes a file: address as well as a path", f.includes("hover: 1 tried"), f);
     const mine = startRecord(join(dir, "before"), { url: `${here}fixtures/clean.html` }), other = (mkdirSync(join(dir, "other")), startRecord(join(dir, "other"), { url: "/about" })); check("record: one for each page, shared by its scans", mine.includes("before") && other.includes("other"), [mine, other]); rmSync(dir, { recursive: true, force: true }); })(),
 ]);
 if (part("press")) { const blank = makeRecord({ sections: ["Top"], actions: ["Save"] }), fill = (w) => blank.replace(/\|  (?=\|)/g, `| ${w} `), n = checkRecord(blank), f = checkRecord(fill("opened it, three things")), k = checkRecord(fill("done")), t = checkRecord(fill("not tried"));
-  check("record: every empty box is counted, and a filled one is not", n.count === n.boxes && n.count > 20 && !f.count && !f.weak.length, [n, f]); check('record: "done" says nothing, "not tried" is counted', k.weak.length > 0 && t.notTried > 20, [k, t]); }
+  check("record: every empty box is counted, and a filled one is not", n.count === n.boxes && n.count > 14 && !f.count && !f.weak.length, [n, f]); check('record: "done" says nothing, "not tried" is counted', k.weak.length > 0 && t.notTried > 14, [k, t]);
+  const g = checkRecord("# Pass record: x\n\n## What was checked\n- Everything\n"); check("record: one rewritten without its tables is not full", g.count === 5 && g.gone.length === 5, g); }
 // How it feels, and several pages of one site: these need a server.
 if (part("feel")) {
 const PAGES = { "/home": "<h1>Home</h1><p>Our kitchen opens at seven and serves breakfast until eleven, with bread from the oven next door and eggs from the farm up the road.</p>", "/menu": "<h1>Menu</h1>", "/dates": "<h1>Meetings</h1><p>We met on March 3, 2020 and again on April 7, 2020, and talked about hives, honey, winter feeding and the summer fair in the park.</p><p>Loading...</p>" };

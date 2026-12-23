@@ -60,7 +60,8 @@ a reason, or it gets fixed.
 **One command runs every scan and takes the pictures:** `node scripts/scan.mjs <url> --out <folder>`. It prints one
 short list. For more pages of the same site, or lessons and tabs with their own address, add `--also "#lesson-2,/about"`:
 it scans them too and pictures them side by side, so there is no need to write capture code. Add `--press` when the data is
-test data, and `--site` for a public website. The scans it runs also work by themselves:
+test data, `--site` for a public website, and `--beside <address>` to picture a well-made page of the same kind next to yours. No need
+to read the scripts: these are the options, with `--sizes 1920x1000,390x844` and `--themes light`. The scans it runs also work by themselves:
 
 | Script | Finds |
 |---|---|
@@ -72,9 +73,9 @@ test data, and `--site` for a public website. The scans it runs also work by the
 | [press-scan.mjs](scripts/press-scan.mjs) | with `--press`: a press that shows nothing, a choice that cannot be told from pointing, lost focus, double presses, Escape too soon, Back with a dialog open |
 | [field-scan.mjs](scripts/field-scan.mjs) | with `--press`: a field that changes what was typed and says nothing (3.5 became 35) |
 | [view-scan.mjs](scripts/view-scan.mjs), [icon-scan.mjs](scripts/icon-scan.mjs) | the page's own breakpoints; a new view that opens half way down; tab icon, share image |
-| [axe-scan.mjs](scripts/axe-scan.mjs) | axe-core, when it is installed. The scan says so when it is not |
-| [frame-scan.mjs](scripts/frame-scan.mjs) | one animation, stopped at six moments. Run by itself |
-| [record.mjs](scripts/record.mjs) | the boxes of the record that are still empty |
+| [axe-scan.mjs](scripts/axe-scan.mjs) | axe-core, when it is installed |
+| [frame-scan.mjs](scripts/frame-scan.mjs) | one animation, stopped at six moments |
+| [record.mjs](scripts/record.mjs) | which boxes of the record are empty |
 | [table-scan.js](scripts/table-scan.js) | blank columns, unaligned numbers, headings that scroll away |
 | [site-scan.mjs](scripts/site-scan.mjs) | several pages of one site: hollow pages, dead or hijacked links, dates gone by |
 | [delta.mjs](scripts/delta.mjs) | before against after: what the pass made worse, and whether the page really changed |
@@ -163,16 +164,17 @@ test data, and `--site` for a public website. The scans it runs also work by the
 
 ## The loop, for each page
 
-**Fill the record as you go: `pass-record.md`, beside the scan's pictures.** The first scan writes it, with a box for each step,
-choice, section and action it saw. Write what each step produced, not that it was done. "not run: why" is an answer; an
-empty box is a step you skipped. In a blind test this record was missing from three passes of three, and none of them said so.
+**Fill the record as you go: `pass-record.md`, beside the scan's pictures.** The first scan writes it. **"First" and "Choices" come before
+any fix** (sections 0 and 12): the next scan of the page waits for them, because a comparison made afterwards changes nothing. A
+few words in each box, on what the step produced. "not run: why" is an answer; an empty box is a step you skipped. Keep its
+tables, and add notes below.
 
-So every scan, and `delta.mjs`, ends by printing the empty boxes. **Copy those lines into the report as they stand.** Nothing with
-an empty or untried box is called checked.
+Every scan, and `delta.mjs`, ends by printing the empty boxes. **The last thing before the report: run `record.mjs`, fill what you
+can, and copy its lines into the report.** Nothing with an empty or untried box is called checked.
 
 **The actions table asks what can go wrong with each action.** A screen can look right and its action still fail. Add what the
-code has and the first screen does not show (its routes, its server actions). For each: what it needs (a key, a service, money, another record), then
-try it with that broken, with it missing, pressed twice, from a second window, with Back in the middle, and undone.
+code has and the first screen does not show (its routes, its server actions). For each: what it needs (a key, a service, money,
+another record), with that broken or missing; pressed twice, and in two windows; Back in the middle, and undone.
 
 **Spend on looking, not on reading twice.** Make the fixes in one or two batches, not one at a time. Between batches scan
 only the owner's size and the phone (`--sizes`), and look only at the pictures that changed. Run everything once more at the end.
@@ -190,7 +192,7 @@ Do this before looking for faults. A page can have every small fault fixed and b
    - **Density:** rows and cards that take far more height than their content; on a phone, facts about
      one thing kept together on one or two lines.
    - **Weight:** one thing leads; the rest is quieter.
-3. **Open one well-made page of the same kind at the same size.** Write three things its first screen does better,
+3. **Open one well-made page of the same kind at the same size** (`--beside`). Write three things its first screen does better,
    and test your three changes against them. The rest of the pass compares the page with its own past, which
    cannot show what it never had.
 4. Plan these first, because they move everything else. **Then do section 12,** and after it 1 to 11.
@@ -391,7 +393,7 @@ touch.
 
 ### 10. Four people
 
-Walk the page's main task once as each of these, and write what stopped them:
+Walk the page's main task once as each, and write what stopped them:
 
 - **A newcomer**, who has never seen the app: what is this page for, and what do I do first?
 - **A regular in a hurry**, on the keyboard: can the task be done without the mouse, in few
@@ -402,9 +404,8 @@ Walk the page's main task once as each of these, and write what stopped them:
   a double press, Back in the middle of a flow.
 
 At each decision on the way, count the options the person must weigh at once (not a list they
-scan): more than about four is a finding unless the page helps them choose. Working memory holds
-about four things at a time (Cowan 2001). This is a cognitive walkthrough (Wharton et al. 1994)
-from four points of view; it does not replace watching real users.
+scan): more than about four is a finding unless the page helps them choose (Cowan 2001). This is a cognitive
+walkthrough (Wharton et al. 1994); it does not replace watching real users.
 
 ### 11. Colour and readability, in every theme
 
@@ -484,12 +485,10 @@ If every row is something a rule in this skill already names, you have not done 
 - **Then a fresh reader, before the user looks.** Give a new agent the captures, the page and rubric.md, never your
   findings, and ask for faults as well as scores. Fix what it finds and run delta.mjs again. No other single step
   has found more.
-- **Clean scans are not a look.** Never tell the user a page is finished because the checks pass.
 - **Side by side, at a glance.** Put the first capture and the last one next to each other at the owner's
   size. If a stranger could not say at once which is better, the pass fixed faults but did not improve the
   page: go back to section 0.
-- **Three tries, then ask.** If a fix takes more than three attempts, stop and describe the
-  problem to the owner instead of churning.
+- **Three tries, then ask.** After three attempts at one fix, stop and describe the problem to the owner.
 
 ## The ledger
 

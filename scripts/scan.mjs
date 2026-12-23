@@ -1,6 +1,6 @@
 // scan.mjs, part of the production-pass skill (MIT). Every scan and capture for a page in one command:
 //
-//   node scan.mjs <url or file> [--out folder] [--sizes 2560x1300,1366x700,390x844] [--themes light,dark] [--press] [--theme-js "js run with THEME"] [--also "#lesson-2,#lesson-3,/about"] [--site] [--no-record]
+//   node scan.mjs <url or file> [--out folder] [--sizes 2560x1300,1366x700,390x844] [--themes light,dark] [--press] [--theme-js "js run with THEME"] [--also "#lesson-2,#lesson-3,/about"] [--site] [--beside "https://a well-made page of the same kind"] [--no-record]
 //
 // Prints one short merged list: each finding once, with the sizes and themes it shows at. Full results go to
 // <out>/scan.json. `--also` takes more pages or parts of the same site: each gets the layout and contrast scans, and
@@ -9,7 +9,7 @@
 //
 // `--press` presses every kind of button and types odd values into every field: test data only. `--site` also asks for what a public
 // website needs (a share image, a home-screen icon). It starts pass-record.md, with a box for each section and action it
-// saw, and ends by saying which are still empty; `--no-record` for a job that is not a pass.
+// saw, and ends by saying which are still empty; `--no-record` starts none, for a job that is not a pass. `--beside` pictures another page's first screen next to yours.
 import { createRequire } from "node:module";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -23,12 +23,14 @@ import { fieldScan } from "./field-scan.mjs";
 import { pressScan } from "./press-scan.mjs";
 import { viewScan } from "./view-scan.mjs";
 import { iconScan } from "./icon-scan.mjs";
-import { sayRecord, startRecord } from "./record.mjs";
+import { findRecord, sayRecord, startRecord, waitsFor } from "./record.mjs";
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_CORE || "playwright-core");
 const arg = (n, d) => { const i = process.argv.indexOf(`--${n}`); return i < 0 ? d : process.argv[i + 1]; };
-const url = /^https?:/.test(process.argv[2]) ? process.argv[2] : pathToFileURL(resolve(process.argv[2])).href;
+const url = /^(https?|file):/.test(process.argv[2]) ? process.argv[2] : pathToFileURL(resolve(process.argv[2])).href;
 const out = resolve(arg("out", "scan-out")), sizes = arg("sizes", "2560x1300,1366x700,390x844").split(","), themes = arg("themes", "light,dark").split(",");
 const js = (n) => readFileSync(new URL(n, import.meta.url), "utf8");
+const begun = findRecord(out, process.argv[2]), waits = begun && !process.argv.includes("--anyway") ? waitsFor(begun) : "";
+if (waits) { console.log(waits); process.exit(2); }
 mkdirSync(out, { recursive: true });
 const firsts = {}, all = {}, seen = new Map(), t0 = Date.now(), pressing = process.argv.includes("--press"); let pictures = 0, axe = false;
 const add = (kind, text, where, key = text) => { const k = `${kind}|${key}`; if (!seen.has(k)) seen.set(k, { kind, text, where: new Set(), n: 0 }); const s = seen.get(k); s.where.add(where); s.n++; };
@@ -133,6 +135,17 @@ try {
     for (const [k, x] of Object.entries(p || {})) if (Array.isArray(x)) for (const y of x) add(k, y, "");
     for (const [k, x] of Object.entries(f || {})) if (Array.isArray(x)) for (const y of x) add(`field, ${k}`, y, "");
   }
+  // A page of the same kind, beside this one at the same size.
+  if (arg("beside")) {
+    const [bw, bh] = sizes[0].split("x").map(Number), c = await browser.newContext({ viewport: { width: bw, height: bh }, colorScheme: themes[0] }), p = await c.newPage();
+    try {
+      await p.goto(arg("beside"), { waitUntil: "domcontentloaded", timeout: 30000 }); await p.waitForTimeout(4000);
+      const words = await p.evaluate(() => document.body.innerText.length), pic = (await p.screenshot()).toString("base64"), sheet = await browser.newPage({ viewport: { width: 1928, height: 60 } });
+      await sheet.setContent(`<body style="margin:0;display:flex;gap:8px;background:#f0f">${[firsts[sizes[0]], pic].map((b) => `<img style="width:960px;align-self:start" src="data:image/png;base64,${b}">`).join("")}`); await shot(sheet, "beside", { fullPage: true }); await sheet.close();
+      all.beside = words < 300 ? `${arg("beside")} showed almost nothing: it may have refused a script, so try another` : `beside.png: this page on the left, ${arg("beside")} on the right. Write three things it does better`;
+    } catch (e) { all.beside = `${arg("beside")} did not open (${String(e).split("\n")[0].slice(0, 80)}): try another`; }
+    await c.close();
+  }
 } finally { await browser.close(); }
 writeFileSync(`${out}/scan.json`, JSON.stringify(all, null, 1));
 const by = {}; for (const s of seen.values()) (by[s.kind] ||= []).push(s);
@@ -144,4 +157,7 @@ const st = all[`${sizes[0]} ${themes[0]}`].state; console.log(`sections: ${all.s
 console.log(`hover: ${st.checked} tried of ${st.checked + st.left}, ${st.kinds} kinds. ${pictures} pictures in ${out}. ${((Date.now() - t0) / 1000).toFixed(0)} s`);
 if (!axe) console.log("axe: not run (axe-core is not installed)");
 if (!pressing) console.log("buttons and fields: not tried (--press, with test data)");
-if (!process.argv.includes("--no-record")) console.log(sayRecord(startRecord(out, { url: process.argv[2], sections: all.sections.map((s) => s.section), actions: all.actions })));
+if (all.beside) console.log(`beside: ${all.beside}`);
+const about = { url: process.argv[2], sections: all.sections.map((s) => s.section), actions: all.actions }, record = process.argv.includes("--no-record") ? findRecord(out, about.url) : startRecord(out, about);
+if (record) console.log(sayRecord(record));
+if (record && !begun) console.log(`Now, before any fix: fill "First" and "Choices" in that file (--beside <address> pictures a page next to this one; add --anyway to run it now). The next scan of this page waits for them.`);
