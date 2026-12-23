@@ -9,7 +9,7 @@ work = pathlib.Path(sys.argv[1]).resolve(); key = work.with_name(work.name + "-k
 out = (pathlib.Path(sys.argv[sys.argv.index("--to") + 1]) if "--to" in sys.argv else pathlib.Path(__file__).parent / "results") / sys.argv[2]
 order = json.loads((key / "order.json" if (key / "order.json").exists() else work / "order.json").read_text())
 code = order.pop("arms", {"plain": "plain", "skill": "skill"}); arms = list(code)
-pages = [k[:-7] for k in order if k.endswith("-judge1")]
+pages = order.pop("pages", None) or [k[:-7] for k in order if k.endswith("-judge1")]
 def text(src, dst):
     t = src.read_text(encoding="utf-8")
     t = re.sub(r"(?i)(file:/+)?[a-z]:[\\/]+[^\s\"'`)]*?(evals\d?|scratchpad|" + re.escape(work.name) + r")[\\/]+", "", t)  # no paths from the test computer
@@ -44,7 +44,7 @@ if (key / "picks.json").exists():
     for p, nums in picks.items():
         m = dict(zip("1234", order[f"{p}-owner"])); rank = [m[str(n)] for n in nums]; count(everyone, rank); shown[p] = {"numbers": m, "order": rank}
         lines.append(f"| {p}, owner | {' > '.join(rank)}{'' if len(rank) > len(arms) else ' > the rest'} |" + " |" * (len(gaps) + 1))
-    (out / "verdicts/owner.json").write_text(json.dumps(shown, indent=1), encoding="utf-8")
+    (out / "verdicts").mkdir(parents=True, exist_ok=True); (out / "verdicts/owner.json").write_text(json.dumps(shown, indent=1), encoding="utf-8")
 log, spent = [], collections.defaultdict(list)
 real = {f"{p}-{code[v]}": f"{p}-{v}" for p in pages for v in arms}
 for f in sorted(work.glob("*/session.json")):
