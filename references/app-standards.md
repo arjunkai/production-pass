@@ -124,6 +124,10 @@ the items into groups and name them (a card sort): it shows how users think the 
 together, and a tree test then checks the result [NN/g card sorting]. Write every move in the
 pass record, with the method that settled it.
 
+**A gap in a summary leads to where it is filled.** "Choose a sailing", as a link, not "No sailing chosen". It takes the person to the field and
+puts the keyboard there. The same for an empty address in a checkout or a missing detail in a profile. (Case: of four versions of a booking
+page, the owner's favourite was the one that did this.)
+
 ## 4. Behaviour: controls and patterns
 
 **Buttons.**
@@ -199,6 +203,17 @@ pass record, with the method that settled it.
   table scrolls. For figures, verdicts and statistics, see data-display.md.
 - A row that opens something shows a hover fill and a pointer over its whole width.
 
+**Notices and status.** A thing's own state goes on its own row or card, where people look for that thing: a small symbol, the new fact
+first ("10 min late, leaves 15:40"), in words as well as colour. Gatwick's flight board has a status on every row; CalMac puts a coloured
+strip on each route's card.
+- A bar across the whole content is only for what affects everything. One line: a symbol, a few bold words, a link to the detail
+  (CalMac, BC Ferries). It is as wide as what it sits on (layout-scan.js, `notices`).
+- The point comes first and the reason after it. Never a paragraph in a box. (Case: a delay was told in three sentences, in a box that
+  stopped two thirds of the way across the timetable it was about; "10 to 25 minutes" was in the second sentence.)
+- When all is well, say little. (Opened 2026-12-23. No airline's own page could be read.)
+
+**Ratings.** A star, the score and the count together, linked to the reviews: "★ 4.5 (8 reviews)", beside the name or the author.
+
 **Feedback and loading.**
 - Under about 0.1 s: no indicator. Up to about 1 s: none, or a subtle one. Longer: a spinner
   or skeleton. Over about 10 s: progress and a way to cancel [NN/g response times].
@@ -218,6 +233,8 @@ these, and capture them.
 - **Loading.** A skeleton for content that has a known shape, a spinner for a short action,
   progress with a way to cancel for a long one [NN/g skeleton screens, NN/g progress
   indicators]. Nothing jumps when the data arrives.
+- **A long job shows itself on every page:** what is running, how far, what it waits for, and Stop. Its end is said there too.
+- **A choice made again and again is remembered.** (Case: the same boxes had to be unticked on every visit.)
 - **Error.** Errors appear next to their cause (a field, a row, a panel), say what happened and
   what to do, and keep what the user typed [NN/g form errors]. Test with the network off and the
   server stopped.

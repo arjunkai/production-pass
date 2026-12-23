@@ -18,7 +18,7 @@
 // Of controls that look alike it tries three (`each: Infinity` tries all), up to `max` in all, and says how many it left. A finding is a candidate: look at
 // it before changing anything.
 
-const setUp = (each) => {
+export const setUp = (each) => {
   const every = [], walk = (root) => { for (const e of root.querySelectorAll("*")) { every.push(e); if (e.shadowRoot) walk(e.shadowRoot); } };
   walk(document.body);
   const up = (e) => e.assignedSlot || e.parentElement || e.getRootNode().host || null;

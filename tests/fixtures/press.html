@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Press fixture</title>
+<!-- Planted, one to a control. Each button's name says what is wrong with it. -->
+<style>body{margin:20px;font:16px/1.5 sans-serif}button,.go{display:block;margin:8px 0;padding:8px 14px;border:1px solid #777;background:#eee;color:#111;cursor:pointer;width:max-content}button:hover{background:#ddd}
+.tabs{display:flex;gap:8px}.t:hover,.t.on{background:#cde}.u:hover{background:#cde}.dlg{position:fixed;inset:0;background:#0006;opacity:0;visibility:hidden}.dlg.open{opacity:1;visibility:visible}.dlg div{margin:200px auto;width:300px;padding:20px;background:#fff}
+#veil{position:fixed;inset:0;opacity:0;pointer-events:none}#veil.stuck{pointer-events:auto}</style>
+<body><p id="above">A line above</p><nav><a href="#one">One</a></nav>
+<button class="b1">Does nothing</button>
+<button class="b2" onclick="this.remove();document.body.append('Gone')">Removes itself</button>
+<button class="b3" onclick="document.getElementById('above').style.paddingTop='30px'">Pushes the line above</button>
+<button class="b4" onclick="list.insertAdjacentHTML('beforeend','<li>Order</li>')">Orders twice</button>
+<div class="tabs"><button class="t" aria-pressed="false">Same as hover</button><button class="u" aria-pressed="false">Choice is lost</button></div><p id="detail">Nothing chosen</p>
+<button class="b5" id="openA">Slow to listen</button><button class="b6" id="openB">Leaves a veil</button>
+<div class="go" onclick="location.hash='#/orders'">Should be a link</div>
+<ul id="list"><li>First</li></ul>
+<div class="dlg" id="A" role="dialog" aria-label="A"><div>Hello</div></div><div id="veil"></div>
+<script>const $=(s)=>document.querySelector(s);
+$('.t').onclick=(e)=>{e.target.classList.add('on');e.target.setAttribute('aria-pressed',true);detail.textContent='First one'};
+$('.u').onclick=(e)=>{e.target.setAttribute('aria-pressed',true);detail.textContent='Second one'};
+let ready=false,since=0;const box=$('#A'),veil=$('#veil');
+$('#openA').onclick=()=>{box.classList.add('open');setTimeout(()=>{ready=true},300)};
+$('#openB').onclick=()=>{box.classList.add('open');since=Date.now();ready=true};
+addEventListener('keydown',(e)=>{if(e.key!=='Escape'||!ready)return;if(since&&Date.now()-since<200)veil.className='stuck';box.classList.remove('open');ready=false})</script></body></html>

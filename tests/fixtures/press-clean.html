@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Press fixture, nothing wrong</title>
+<!-- Traps that must stay quiet: an accordion that pushes what is below it, a button that prints, a slow one that says so, a total in the next column that grows. -->
+<style>body{margin:20px;font:16px/1.5 sans-serif}button{display:block;margin:8px 0;padding:8px 14px;border:1px solid #777;background:#eee;color:#111;cursor:pointer}button:hover{background:#ddd}
+.tabs{display:flex;gap:8px}.tabs button[aria-pressed=true]{background:#123;color:#fff}.more{display:none}.more.open{display:block}</style>
+<body><nav><a href="#one">One</a> <a href="#/orders">Orders</a></nav><p>A line above</p>
+<button class="a" aria-expanded="false">More</button><p class="more">Here it is, under the button.</p>
+<button class="b">Place order</button><button class="d">Open a dialog</button><button class="p" onclick="print()">Print</button><button class="s">Slow, and says so</button>
+<div class="tabs"><button aria-pressed="false">Day</button><button aria-pressed="false">Week</button></div><p id="detail">Nothing chosen</p><ul id="list"><li>First</li></ul>
+<div style="display:flex;gap:300px;align-items:flex-end"><button class="q" style="order:1">Add one</button><div style="width:120px"><div id="sum">1 adult</div><b>Total</b></div></div>
+<dialog id="dl" aria-label="Hello">Hello <button onclick="dl.close()">Close</button></dialog>
+<script>const $=(s)=>document.querySelector(s),all=[...document.querySelectorAll('.tabs button')];
+$('.a').onclick=(e)=>e.target.setAttribute('aria-expanded',$('.more').classList.toggle('open'));
+$('.b').onclick=(e)=>{if(e.target.getAttribute('aria-disabled'))return;e.target.setAttribute('aria-disabled',true);list.insertAdjacentHTML('beforeend','<li>Order</li>');e.target.textContent='Ordered'};
+$('.d').onclick=()=>dl.showModal();addEventListener('popstate',()=>dl.open&&dl.close());
+$('.q').onclick=()=>{sum.insertAdjacentHTML('beforeend','<br>1 more')};$('.s').onclick=(e)=>{e.target.textContent='Working…';setTimeout(()=>{e.target.textContent='Done'},900)};
+for(const b of all)b.onclick=()=>{for(const x of all)x.setAttribute('aria-pressed',x===b);detail.textContent=b.textContent}</script></body></html>

@@ -35,6 +35,14 @@ the worst-case values in gstack's QA skill; MDN, `Intl`; W3C Internationalizatio
 5. **Unsaved work is asked about on leaving**: "Save your changes?" with Save, Discard changes and
    Keep editing (focused), and the browser's own prompt on closing the window.
 
+**5c. One choice at a time.** Open a form, choose one thing, then another: nothing of the first stays open, and a box that asks for a reason names
+its action. (Case: a reason box left over from "Reject" rejected something that had just been approved.)
+
+**5d. Undo reaches everywhere.** Undo, then look at every place the thing appeared: lists, counts, totals, badges, pictures.
+
+**5e. Saved means saved.** After saving, leave the page: it does not ask to save again. Reload, touch nothing, leave: the same. (Case:
+a saved setting showed as empty after a reload, and answering "Save" to the question wiped it.)
+
 **5b. Cancelling is a decision, so its buttons say which way is which.** "Cancel" beside "OK" on "Cancel your booking?" can be
 read both ways. Name both: "Cancel the booking" and "Keep it". The dialog says what is lost, what is kept, any charge or
 refund, and when it takes effect. Afterwards the page shows the new state where the old one was, not only in a message that
@@ -67,6 +75,9 @@ selected on page 1 could be deleted from page 2, where nothing was ticked and th
    Case: a "Show estimate" button took seconds and showed nothing, so it was pressed again and
    again. Fix: the button turns busy with a spinner and "Estimating…" and ignores presses until the
    answer is in. When the answer arrives it replaces the empty state in place.
+**7a. The same form in two windows.** Change one field in each and save both. Each save keeps the other's change, or says it cannot.
+(Case: saving one field put back three old ones.)
+
 8. **A disabled control is solid and quiet, never dashed or faded past reading**, and the reason it
    is disabled is next to it in words, or the control stays enabled and explains on press.
 9. **Save is disabled until something changed** (Vercel, GitHub settings), and enabled the moment
@@ -77,7 +88,10 @@ selected on page 1 could be deleted from page 2, where nothing was ticked and th
 10. **Every field refuses what would break it, with a sentence that says how to fix it**: length,
     characters, range; a pasted value with spaces or line breaks.
     **Type the wrong thing into every number and date field:** letters, a minus sign, a plus sign, a
-    comma, an impossible date, a number far too large, nothing at all. Case: in a budgeting app, letters
+    comma, a decimal with a point and with a comma, an impossible date, a number far too large, nothing at all.
+    field-scan.mjs does this. **What a field shows is what was typed, or a sentence says why not.** A person who types 3.5 or 3,5 hours
+    means three and a half: read both. If only whole numbers will do, keep what they typed and say "Use whole hours, such as 3". Never
+    drop the point and save 35. Case: in a budgeting app, letters
     typed into an amount set it to 0.00 without a word, and an impossible date became today's. The old
     value stays until the new one is valid.
 11. **A secret is write-only.** A key, token or password is typed in a masked field with Show,
@@ -101,6 +115,21 @@ requests: when to try again. Gone: what happened to it, and a way on. Force each
 
 **13c. A thousand of them.** Fill the longest list with 1,000 rows and the longest menu with 50 options: it still scrolls smoothly,
 can be searched or filtered, and says how many there are.
+
+**13d. Every outside service, slow, failing, empty and rude.** Breaking the network is not enough: what answers can also be late, cut
+off, empty, far too long or nonsense, above all when an AI model wrote it. Put a stand-in in front of each service, or catch its
+requests, and give each kind for a few minutes while you use the app: a 30-second wait; 429, 502, 503 and a dropped line; an empty
+answer; half an answer; 5,000 characters where a sentence was expected. Look for:
+- raw error text or field names on the page, and the same failure line after line instead of once with a count;
+- finished work that hides how much of it failed;
+- a wait with no reason and no way to stop;
+- **once the service is back: does the missed work run again? If not, is there a button for it where its absence shows?**
+
+**13e. Some of several sources answered.** The result names the ones that gave nothing.
+
+**13f. An app that hands one text to an AI to judge another.** Test its filter both ways. Give the same hidden instruction plainly, in
+invisible characters, in look-alike letters, spaced out, with digits for letters, in base64, in another language and as an official
+notice; then ten ordinary sentences that share its words. Write both counts: caught, and wrongly caught. (Only for apps of this kind.)
 
 14. **Long and odd text**: a 120-character name; an email or address with no break points;
     emoji, including joined ones (a family, a flag) and letters with their accent typed as a
@@ -140,6 +169,11 @@ next press works without a reload.
     paste in every field, passwords and codes included [WCAG 3.3.8]. A form's submit button is
     not disabled before anything is tried: pressed, it says what is missing. (Save on a settings
     page, item 9, is different: until something changes there is nothing to send.)
+**19a. Enter does not send what the person did not mean to send.** In a form that locks or spends something, press Enter in every field. In
+an optional field it does nothing final. (Case: Enter in an optional field locked a record for good.)
+
+**19b. Nothing half-typed is sent unseen.** Text left in a folded part opens the fold, and is named beside the button that will send it.
+
 20. **Don't ask twice.** What the user already gave in the same flow is filled in or offered
     [WCAG 3.3.7], and help (contact, docs) sits in the same place on every page [WCAG 3.2.6].
 

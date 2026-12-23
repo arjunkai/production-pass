@@ -11,7 +11,7 @@ than about five pages, start with the ones people use most and list the rest.
 
 ## quick
 
-1. Run `node scripts/scan.mjs <url>`; on a website, site-scan.mjs over its main pages.
+1. Run `node scripts/scan.mjs <url> --no-record`; on a website, add `--site`, and site-scan.mjs over its main pages.
 2. Look at the first screen of each page at those sizes.
 3. Report the five things most worth fixing. Say plainly that this was not a full pass.
 
@@ -40,14 +40,30 @@ wording.md. Every string, including the ones that appear only in a state. Give e
 
 ## accessibility
 
-app-standards.md section 5 and 6, and SKILL.md section 11. Keyboard only, the contrast scan, an automated scan
-(axe-core), names and roles, 200% zoom, 320 px wide, forced colours, reduced motion. Name the WCAG rule
+app-standards.md section 5 and 6, and SKILL.md section 11. Keyboard only, the contrast scan, axe-core (scan.mjs runs it if it is
+installed, and says "not run" if not; in forced colours leave out its colour rule: axe-scan.mjs, `forced`), names and roles, 200% zoom, 320 px wide, forced colours, reduced motion. Name the WCAG rule
 behind each failure. Add smooth-scan.mjs for focus rings and touch-scan.mjs for touch and 200% text. Say that this is not a conformance audit.
 
 ## stress
 
-hardening.md. Try each state for real, with test data only. On a site that is not the owner's, look and
-do not submit.
+hardening.md, with `scan.mjs --press`, which presses every kind of button and types odd values into every field. Give every outside
+service each kind of bad answer (13d). Fill the actions table of the record. Try each state for real, with test data only. On a site that
+is not the owner's, look, and do not press or submit.
+
+## play
+
+People who use a thing find what a pass cannot: in one test, a pass found 23 of the 45 most serious problems, and 14 of the 32 it missed had
+a rule that was not followed. **Only when asked for,** before a release or when a pass finds little: say first that each player costs about as much as a full pass.
+
+1. Four agents, each with a browser, test data and a short brief, and nothing about the skill or what you found: **a newcomer** who follows only the
+   screen; **a heavy user** with years of data and a long job; **a careless one** with two windows; **one by keyboard,** then at 200% zoom, then on a phone.
+2. Give them trouble: the bad services of hardening.md 13d, changed every few minutes.
+3. Each keeps a diary (tried, expected, got, where they were lost), then lists the problems.
+4. **Check every claim yourself.** Some will be wrong, and many come from the test set-up. Text that a stand-in wrote looks like a fault of
+   the app: list those apart.
+
+So that it does not mislead: compare the test data's settings and size with the owner's before calling anything slow or odd. Check in
+each log that its pictures arrived. Measure speed alone, afterwards. Check a failed measure a second way.
 
 ## compare
 

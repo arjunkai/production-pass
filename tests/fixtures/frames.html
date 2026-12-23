@@ -1,0 +1,4 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Frames fixture</title>
+<!-- Planted: "Flashes" goes from grey to blue by way of white. "Fades" goes straight there. -->
+<style>body{margin:20px;font:16px/1.5 sans-serif}button{padding:10px 16px;border:1px solid #777;background:#999;color:#111}#a.on{animation:f .4s forwards}@keyframes f{50%{background:#fff}100%{background:#246}}#b{transition:background .4s}#b.on{background:#246}</style>
+<body><button id="a" onclick="this.classList.add('on')">Flashes</button> <button id="b" onclick="this.classList.add('on')">Fades</button></body></html>

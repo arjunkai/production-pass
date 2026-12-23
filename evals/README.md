@@ -122,6 +122,11 @@ return that a car cannot check in for in time.
 
 **What the owner said about these picks,** after seeing the results: most turned on small things, spacing and ease of use.
 
+- **The ferry pick counts for less.** The owner said afterwards that they had not looked at those four closely, and that better
+  ones were probably there. The pick stays as given, since a new one would not be blind. On the other two pages they put 1.6.0
+  above plain both times, and above 1.5.0 once.
+- **Later, seeing the timetable they had skipped,** the owner liked 1.5.0's "a lot better": the new time stands on the row of each late
+  sailing. That was after the names were known, so it is not counted.
 - *Ferry:* in the plain version's summary, "Choose a sailing" is a link to the place where it is chosen. In 1.5.0 and 1.6.0
   the same spot is dead text ("No sailing chosen").
 - *Recipe:* 1.6.0's rating, a star with the score and the count beside the author, "looks professional".
@@ -147,12 +152,16 @@ showed a morning's timetable with delays in colour, and the other three showed a
 - **Tests before these two rounds** informed the skill but are not counted: some of their agents had been passed
   the owner's remarks.
 
+**Version 1.7.0 has not been tested this way.** It makes the skipped record hard to skip: the scan writes it, and every scan ends
+by printing the empty boxes. Whether that works, and whether it costs less, is the first thing to test.
+
 ## Rules for later rounds
 
 - **Measure how hard a planted fault is; do not guess.** "Made harder" still gave 23 of 24 to a plain request. Give the
   page to plain sessions first, keep the faults at least one of them misses, then compare on fresh sessions. Using the
   same sessions again would favour the skill. Report the full set as well as the hard one.
 - **Include a page that is already good.** Finding faults is only half of it: count the ones a review makes up.
+- **Check in the log that pictures reached the agent.** A screenshot saved under a name may never have been shown to it.
 - **Do not test on pages the skill's rules came from,** and do not write the answer key from the skill's own report.
 
 ## Run them yourself

@@ -1,0 +1,4 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Home</title>
+<style>body{margin:0;font:16px/1.5 sans-serif}main{height:3000px;padding:20px}#row{width:200px;height:20px;background:#ccc}@media (min-width:700px){#row{width:400px}}</style>
+<body><header><a href="#/orders">Orders</a> <a href="#place">Down this page</a></header><main><h1 tabindex="-1" id="h">Home</h1><p id="p">The first view, with some words of its own.</p><div id="row"></div></main>
+<script>onhashchange=()=>{if(location.hash==='#/orders'){h.textContent=document.title='Orders';p.textContent='A second view, with quite different words in it.';scrollTo(0,0);h.focus()}}</script></body></html>

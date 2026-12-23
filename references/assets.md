@@ -17,7 +17,8 @@ before shipping, and keep a note of each asset's licence in the repository.
 2. Type
 3. Illustration and imagery
 4. Component libraries
-5. Sources
+5. The logo
+6. Sources
 
 ## 1. Icons
 
@@ -108,7 +109,25 @@ To make a library yours:
 - Delete the components you do not use, and the demo content (placeholder avatars, "John Doe",
   lorem ipsum) that came with the template.
 
-## 5. Sources
+## 5. The logo
+
+**Check it on every site and app.** icon-scan.mjs does the parts that can be measured.
+- The name or logo is at the top left and leads home. In a test with 128 people on four sites, logos at the top left were remembered far
+  more often than ones on the right (NN/g).
+- Tab icon: square, larger than 48 px for Google's results, and still clear at 16 px on a light and a dark tab. Google's page lists BMP, GIF,
+  ICO, PNG, JPEG, PPM and TIFF, so put one of those beside an SVG. Home screen: 180 px. An Android "maskable" icon keeps the mark inside the
+  middle circle, with a radius of 40% of the width. A shared link has a picture.
+- The same mark everywhere, sharp at 3x, few details, and words only if they are the brand (Apple). Not a stock icon or an emoji.
+
+**No logo, or a weak one, is a finding, never a silent new logo.** Until the owner decides, use the name set in the site's own font.
+
+**Making one: only when the owner asks.** Ask what the name must say and what they dislike. Make at least three different ideas, not one in three
+colours. Show each at 16, 32 and 180 px, on light and dark, and in the site's real top bar. The owner picks. Finish as clean SVG with the letters
+as outlines, and the icon files. An image model may give ideas; redraw the chosen one as SVG. Then say two things: search for similar
+marks before using it (likeness to a registered mark is among the commonest reasons for refusal, USPTO), and in the US prompts alone give no
+copyright, though a person's own changes can (Copyright Office, 2025). Not tested by this skill: how good such logos are.
+
+## 6. Sources
 
 - Lucide, https://lucide.dev/license; Phosphor, https://phosphoricons.com/; Heroicons,
   https://heroicons.com/; Material Symbols, https://fonts.google.com/icons; Tabler Icons,

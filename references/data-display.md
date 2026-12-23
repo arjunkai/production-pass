@@ -62,6 +62,7 @@ The cell got longer, and the page became one users could believe and check.
    ink and says so ("About the same: within the range"). Red and green for good and bad adds a
    judgement the figure may not support and fails many colour-blind users. [NN/g preattentive
    attributes; WCAG 1.4.1; Analysis Function wording for "not statistically significant"]
+   **A setting or a filter that changes which data a page counts says so on that page.** (Case: a history seemed to have been deleted.)
 7. **No unlabelled mini charts.** A dot, bar or sparkline in a cell with no scale, no ends and no
    number is decoration that looks like data. A single value in a cell reads better as text; use
    a small chart only for a series or a comparison, and label its ends or reference line. [Few,

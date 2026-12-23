@@ -41,14 +41,16 @@ asking and it fixes as it goes and reports after.
 
 ## Does it help?
 
-Yes against a plain request, by AI judges. By a person, less clearly. In the latest blind test, on three new pages:
+**This version, 1.7.0, has not been blind-tested.** It is built from what went wrong with 1.6.0 and from a test in which four players used
+an app. In the latest blind test, 1.6.0 on three new pages:
 
-- **AI judges** put the page improved with this version (1.6.0) above the same model asked plainly to do the job in 6 of 6
-  judgements, and above the previous version (1.5.0) in 6 of 6, by a small gap each time.
+- **AI judges** put the page improved with 1.6.0 above the same model asked plainly to do the job in 6 of 6
+  judgements, and above 1.5.0 in 6 of 6, by a small gap each time.
 - **The owner,** picking without knowing which was which, put 1.6.0 above the plain version on two pages of three and
-  above 1.5.0 on only one. All the improved versions beat the original.
+  above 1.5.0 on only one. All the improved versions beat the original. (On one page they had not looked closely.)
 - **It costs more:** 3.2 times the tokens of a plain request, and 1.7 times those of 1.5.0.
-- **It skipped steps:** the record it must fill in and its table of choices did not appear on any page.
+- **It skipped steps:** the record it must fill in and its table of choices did not appear on any page. In 1.7.0 the
+  scripts write that record and print what is still empty.
 
 For only finding faults, earlier versions did no better than a plain request. The tests are small:
 [evals/](evals/README.md) has every page, verdict, prompt and limit.
@@ -83,6 +85,13 @@ production-pass/
     ├── contrast-scan.js         WCAG AA contrast; also works alone, pasted into the browser console
     ├── contrast-pixels.mjs      contrast of text over pictures and gradients
     ├── state-scan.mjs           flashing, jumping, covered and unresponsive controls
+    ├── press-scan.mjs           what a press leaves behind: nothing shown, focus lost, two of something, a dialog after Back
+    ├── field-scan.mjs           odd values typed into every field: what changed without a word
+    ├── view-scan.mjs            the page's own breakpoints, and what a new view forgets
+    ├── icon-scan.mjs            tab icon, home-screen icon, share image
+    ├── axe-scan.mjs             runs axe-core if you have it
+    ├── frame-scan.mjs           one animation, stopped at six moments
+    ├── record.mjs               the record of a pass, and which of its boxes are empty
     ├── smooth-scan.mjs          focus rings and highlights cut off, flickering hover, content that moves
     ├── touch-scan.mjs           what only a phone user meets
     ├── table-scan.js            blank columns, unaligned numbers, headings that scroll away
@@ -125,6 +134,7 @@ One command, with a word after it for the job:
 | `/production-pass stress` | Empty, slow, broken and odd cases; forms |
 | `/production-pass compare` | Your page beside its real alternatives |
 | `/production-pass readme` | The repository's front page |
+| `/production-pass play` | Four people-like players use it, on bad services. Each costs about as much as a full pass |
 | `/production-pass fix 1 3 5` | Makes those findings, then rechecks |
 | `/production-pass recheck` | Every earlier finding tested again, and a new grade |
 | `/production-pass learn` | Turns something it missed into a proposed check with a test |
@@ -133,7 +143,8 @@ One command, with a word after it for the job:
 Add what to look at: `/production-pass look the pricing page`. Or ask for it in plain words: "do a production pass on the dashboard", "make the settings pages
 look like a real app", "check every page in light and dark mode".
 
-`node scripts/scan.mjs <url>` runs every scan and takes the pictures (it needs `playwright-core` and Chrome). The scripts
+`node scripts/scan.mjs <url>` runs every scan and takes the pictures (it needs `playwright-core` and Chrome, and uses `axe-core` if it
+is there). With `--press` it also presses buttons and types into fields: test data only. The scripts
 read the page you point them at and write only to the folder you name; they send nothing anywhere. site-scan.mjs also
 opens the page's outside links, to see whether they still work.
 

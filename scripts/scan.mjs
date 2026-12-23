@@ -1,11 +1,15 @@
 // scan.mjs, part of the production-pass skill (MIT). Every scan and capture for a page in one command:
 //
-//   node scan.mjs <url or file> [--out folder] [--sizes 2560x1300,1366x700,390x844] [--themes light,dark] [--press] [--theme-js "js run with THEME"] [--also "#lesson-2,#lesson-3,/about"]
+//   node scan.mjs <url or file> [--out folder] [--sizes 2560x1300,1366x700,390x844] [--themes light,dark] [--press] [--theme-js "js run with THEME"] [--also "#lesson-2,#lesson-3,/about"] [--site] [--no-record]
 //
 // Prints one short merged list: each finding once, with the sizes and themes it shows at. Full results go to
 // <out>/scan.json. `--also` takes more pages or parts of the same site: each gets the layout and contrast scans, and
 // they are pictured side by side, three to a sheet, wide and on a phone. Nothing but the browser is needed for that. Pictures: the first screen at each size and theme, the page to its
 // end at every size and theme (cut where sections start; the phone four screens side by side, at full scale). PLAYWRIGHT_CORE can point at a copy.
+//
+// `--press` presses every kind of button and types odd values into every field: test data only. `--site` also asks for what a public
+// website needs (a share image, a home-screen icon). It starts pass-record.md, with a box for each section and action it
+// saw, and ends by saying which are still empty; `--no-record` for a job that is not a pass.
 import { createRequire } from "node:module";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -14,13 +18,19 @@ import { stateScan } from "./state-scan.mjs";
 import { smoothScan } from "./smooth-scan.mjs";
 import { touchScan } from "./touch-scan.mjs";
 import { contrastPixels } from "./contrast-pixels.mjs";
+import { axeScan } from "./axe-scan.mjs";
+import { fieldScan } from "./field-scan.mjs";
+import { pressScan } from "./press-scan.mjs";
+import { viewScan } from "./view-scan.mjs";
+import { iconScan } from "./icon-scan.mjs";
+import { sayRecord, startRecord } from "./record.mjs";
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_CORE || "playwright-core");
 const arg = (n, d) => { const i = process.argv.indexOf(`--${n}`); return i < 0 ? d : process.argv[i + 1]; };
 const url = /^https?:/.test(process.argv[2]) ? process.argv[2] : pathToFileURL(resolve(process.argv[2])).href;
 const out = resolve(arg("out", "scan-out")), sizes = arg("sizes", "2560x1300,1366x700,390x844").split(","), themes = arg("themes", "light,dark").split(",");
 const js = (n) => readFileSync(new URL(n, import.meta.url), "utf8");
 mkdirSync(out, { recursive: true });
-const firsts = {}, all = {}, seen = new Map(), t0 = Date.now(); let pictures = 0;
+const firsts = {}, all = {}, seen = new Map(), t0 = Date.now(), pressing = process.argv.includes("--press"); let pictures = 0, axe = false;
 const add = (kind, text, where, key = text) => { const k = `${kind}|${key}`; if (!seen.has(k)) seen.set(k, { kind, text, where: new Set(), n: 0 }); const s = seen.get(k); s.where.add(where); s.n++; };
 const settle = (p) => p.evaluate(async () => { await document.fonts.ready; await Promise.race([new Promise((r) => setTimeout(r, 1500)), Promise.all(document.getAnimations().filter((a) => a.effect?.getComputedTiming().endTime !== Infinity).map((a) => a.finished.catch(() => {})))]); });
 const shot = async (p, name, opt = {}) => { pictures++; await p.screenshot({ path: `${out}/${name}.png`, ...opt }); };
@@ -43,17 +53,22 @@ try {
     for (const t of c.text) if (t.ratio < t.needs) add("contrast", `${t.ratio}:1 needs ${t.needs}, ${t.fg} on ${t.bg}, ${t.size}, ${t.element} "${t.text}"`, where, t.element + t.fg + t.bg + t.note);
     for (const t of c.controls.filter((x) => x.needs.includes("required"))) add("control edge", `${t.ratio}:1 ${t.element} "${t.text}"`, where, t.element + t.fill + t.behind);
     for (const t of c.small) add("under 12px", `${t.size} ${t.element} "${t.text}"`, where, t.size + t.element);
+    const a = await axeScan(page).catch((e) => [{ id: "axe", help: `did not finish: ${String(e).slice(0, 80)}`, n: 0, first: "" }]);
+    if (a) { axe = true; res.axe = a; for (const v of a) if (v.id !== "color-contrast") add("axe", `${v.id}: ${v.help}, ${v.n} element(s), first ${v.first}`, where, v.id); } // contrast is measured above
     const pic = (await page.screenshot({ path: `${out}/first-${size}-${theme}.png` })).toString("base64"); pictures++;
     if (first) firsts[size] = pic; else if (firsts[size] === pic) { add("theme", `${theme} looks the same as ${themes[0]}: no ${theme} theme, or it is switched in the page (--theme-js)`, where, "same"); await page.close(); break; }
     if (first) { // sizes and shapes do not change with the theme: measured once
       const l = (res.layout = await page.evaluate(js("layout-scan.js")));
-      for (const k of ["misaligned", "cramped", "uneven", "blurry", "broken", "empty", "cut", "longLines", "parted", "headless", "fields", "pictures", "outside"]) for (const x of l[k]) add(k, x, where, x.replace(/[-+]?\d+(\.\d+)?/g, "#"));
+      for (const k of ["misaligned", "cramped", "uneven", "blurry", "broken", "empty", "cut", "longLines", "parted", "headless", "fields", "pictures", "outside", "notices"]) for (const x of l[k]) add(k, x, where, x.replace(/[-+]?\d+(\.\d+)?/g, "#"));
       for (const x of l.accentLines.onNonLinks) add("coloured line, not a link", x, where);
       if (size === sizes[0]) {
         all.sections = l.sections;
+        all.actions = await page.evaluate(() => { // one of each kind of button: a list of forty rows is one action
+          const kinds = new Map(); for (const e of document.querySelectorAll("button,[role=button],input[type=submit]")) { const t = (e.getAttribute("aria-label") || e.innerText || e.value || "").trim().replace(/\s+/g, " "); if (!t || !e.checkVisibility()) continue; const k = `${e.className}|${e.parentElement?.className}|${e.parentElement?.tagName}`; kinds.set(k, [...(kinds.get(k) || []), t]); }
+          return [...new Set([...kinds.values()].flatMap((v) => (v.length > 4 ? [`${v[0].slice(0, 30)} (and ${v.length - 1} like it)`] : v)))]; });
         await page.evaluate(js("wiring-snapshot.js")).catch(() => {}); all.wiring = await page.evaluate(() => window.wiringSnapshot?.items);
       }
-      if (size === sizes[0] || (width < 600 && process.argv.includes("--press"))) { const s = (res.state = await stateScan(page, { press: process.argv.includes("--press") }));
+      if (size === sizes[0] || (width < 600 && process.argv.includes("--press"))) { const s = (res.state = await stateScan(page, { press: pressing }));
         for (const k of ["flashes", "shifts", "silent", "jumps", "covered"]) for (const x of s[k]) add(k, x, where); }
       for (const t of (res.tables = await page.evaluate(js("table-scan.js")))) for (const x of t.found) add("table", `${t.table}: ${x}`, where);
       if (process.argv.includes("--press")) { await page.goto(url, { waitUntil: "load" }); await page.evaluate(() => { try { localStorage.clear(); } catch {} }); await page.reload(); await settle(page); } // pressing changed the page: picture it as a visitor finds it
@@ -107,12 +122,26 @@ try {
   for (const k of ["rings", "outlines", "covered", "flickers", "motion", "oddOnes", "bars"]) for (const x of s[k] || []) add(k, x, sizes[0]);
   for (const k of ["load", "scroll"]) { const m = s.shifts?.[k]; if (m && (m.score > 0.1 || m.jumps.length)) for (const x of m.jumps.length ? m.jumps : [`score ${m.score}`]) add(`moves on ${k} (score ${m.score}; real only if a second run shows it)`, x, sizes[0]); }
   for (const [k, x] of Object.entries(t)) if (Array.isArray(x)) for (const y of x) add(`phone, ${k}`, y, "phone");
+  // What fixed sizes and a look miss: the page's own breakpoints, other views, the icons; then, with --press, what a press and a wrong value do.
+  const no = (n) => (e) => { add("not run", `${n}: ${String(e).slice(0, 160)}`, ""); return null; };
+  const [v, icons] = await Promise.all([viewScan(browser, url).catch(no("view-scan")), iconScan(browser, url, { site: process.argv.includes("--site") }).catch(no("icon-scan"))]);
+  all.views = v; all.icons = icons;
+  for (const x of v?.breaks || []) add("breakpoint", x, ""); for (const x of v?.views || []) add("after changing view", x, ""); for (const x of icons || []) add("icons", x, "");
+  if (pressing) {
+    const [p, f] = await Promise.all([pressScan(browser, url, { lanes: 3 }).catch(no("press-scan")), fieldScan(browser, url, { lanes: 3 }).catch(no("field-scan"))]);
+    all.press = p; all.fields = f;
+    for (const [k, x] of Object.entries(p || {})) if (Array.isArray(x)) for (const y of x) add(k, y, "");
+    for (const [k, x] of Object.entries(f || {})) if (Array.isArray(x)) for (const y of x) add(`field, ${k}`, y, "");
+  }
 } finally { await browser.close(); }
 writeFileSync(`${out}/scan.json`, JSON.stringify(all, null, 1));
 const by = {}; for (const s of seen.values()) (by[s.kind] ||= []).push(s);
-const everywhere = sizes.length * themes.length, SAY = { silent: "no answer to hover", parted: "number torn from its unit", headless: "table headings scroll away", pictures: "drawings with parts to press", cut: "outline cut off by its drawing", covered: "covered" };
+const everywhere = sizes.length * themes.length, SAY = { silent: "no answer to hover", parted: "number torn from its unit", headless: "table headings scroll away", pictures: "drawings with parts to press", cut: "outline cut off by its drawing", covered: "covered", notices: "a message narrower than what it sits on", noAnswer: "pressed, and nothing changed", likeHover: "chosen looks like pointed at", lost: "the choice cannot be seen", focusLost: "the keyboard is nowhere", moved: "moves what it should not", twice: "pressed twice", early: "closed before it had opened", backOpen: "still open after Back", notLinks: "opens an address and is not a link", "field, changed": "field changed a value and said nothing", "field, lost": "field lost a good value", "field, limits": "field ignores its own limits", "field, short": "field cuts long text", "field, html": "field puts typed tags in the page", "field, wide": "field makes the page too wide" };
 for (const [k, rows] of Object.entries(by)) { console.log(`${SAY[k] || k}: ${rows.length}`);
   for (const r of rows.slice(0, 10)) console.log(`  - ${r.text}${r.n > r.where.size ? ` (x${r.n})` : ""}${r.where.size === everywhere || ![...r.where].join("") ? "" : ` [${[...r.where].join(", ")}]`}`);
   if (rows.length > 10) console.log(`  - and ${rows.length - 10} more in scan.json`); }
 const st = all[`${sizes[0]} ${themes[0]}`].state; console.log(`sections: ${all.sections.map((s) => `${s.section} (${s.height}px)`).join("; ").slice(0, 900)}`);
 console.log(`hover: ${st.checked} tried of ${st.checked + st.left}, ${st.kinds} kinds. ${pictures} pictures in ${out}. ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+if (!axe) console.log("axe: not run (axe-core is not installed)");
+if (!pressing) console.log("buttons and fields: not tried (--press, with test data)");
+if (!process.argv.includes("--no-record")) console.log(sayRecord(startRecord(out, { url: process.argv[2], sections: all.sections.map((s) => s.section), actions: all.actions })));

@@ -1,5 +1,8 @@
 // Runs the bundled scripts on pages with planted faults and checks they find them, and nothing else.
-// Needs playwright-core and Chrome:  npm i --no-save playwright-core && node tests/run.mjs
+// Needs playwright-core and Chrome:  npm i --no-save playwright-core axe-core && node tests/run.mjs
+// One part by itself: look, press or feel. The three can run at the same time; if a hover check then fails,
+// run look alone before believing it: those are timed, and a busy computer upsets them.
+// axe-core is optional: without it one check is left out, and the run says so.
 // PLAYWRIGHT_CORE can point at an existing copy; CHROME at a browser other than the installed one.
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -10,11 +13,23 @@ import { contrastPixels } from "../scripts/contrast-pixels.mjs";
 import { delta } from "../scripts/delta.mjs";
 import { siteScan } from "../scripts/site-scan.mjs";
 import { smoothScan } from "../scripts/smooth-scan.mjs";
+import { axeFile, axeScan } from "../scripts/axe-scan.mjs";
+import { fieldScan } from "../scripts/field-scan.mjs";
+import { pressScan } from "../scripts/press-scan.mjs";
+import { breakScan, changeScan } from "../scripts/view-scan.mjs";
+import { iconScan } from "../scripts/icon-scan.mjs";
+import { frameScan } from "../scripts/frame-scan.mjs";
+import { checkRecord, makeRecord, startRecord } from "../scripts/record.mjs";
+import { execFile } from "node:child_process";
+import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { touchScan } from "../scripts/touch-scan.mjs";
 const here = fileURLToPath(new URL(".", import.meta.url));
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_CORE || "playwright-core");
 const script = (n) => readFileSync(`${here}../scripts/${n}`, "utf8");
 const browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : { channel: "chrome" });
+const part = (n) => !process.argv[2] || process.argv[2] === n;
 let failed = 0;
 const check = (name, ok, got) => { if (!ok) failed++; console.log(`${ok ? "pass" : "FAIL"}  ${name}${ok ? "" : `\n      got ${JSON.stringify(got)}`}`); };
 const run = async (file, js, width = 1366) => {
@@ -25,6 +40,7 @@ const run = async (file, js, width = 1366) => {
   await page.close();
   return out;
 };
+if (part("look")) {
 const svg = await run("svg-text.html", "contrast-scan.js");
 check("contrast: finds the paragraph and the SVG label", svg.text.length === 2 && svg.text.some((t) => t.text === "Low contrast"), svg.text);
 check("contrast: finds SVG text that draws under 12px", svg.small.length === 1 && svg.small[0].text === "Draws tiny", svg.small);
@@ -49,10 +65,11 @@ check("states: finds the large area that flashes", st.flashes.length === 1 && st
 check("states: finds the hover that moves things", st.shifts.length === 1 && st.shifts[0].includes("Pushes"), st.shifts);
 check("states: finds the button that ignores hover", st.silent.length === 1 && st.silent[0].includes("Silent"), st.silent);
 check("states: finds the row that jumps when pressed", st.jumps.some((j) => j.includes("Second row")), st.jumps);
+}
 // The harder pages: each block or control says what it wants, and most are traps that must stay quiet.
 const at = async (file, size = { width: 1366, height: 900 }) => { const p = await browser.newPage({ viewport: size }); await p.goto(pathToFileURL(`${here}fixtures/${file}`).href); await p.waitForTimeout(350); return p; };
 const has = (list, ...words) => words.every((w) => (list || []).some((x) => JSON.stringify(x).includes(w))), only = (list, n, ...words) => list.length === n && has(list, ...words);
-await Promise.all([
+if (part("look")) await Promise.all([
   (async () => { // contrast: 44 cases
     const p = await at("hard-contrast.html"), o = await p.evaluate(script("contrast-scan.js")), want = await p.evaluate(() => [...document.querySelectorAll("[data-want]")].map((e) => [(e.dataset.id || e.id || e.textContent).trim().split(" ")[0], e.dataset.want]));
     let right = 0; for (const [id, w] of want) { const m = (x) => JSON.stringify(x).includes(id + " ") || JSON.stringify(x).includes(id + '"'), got = o.eye.some(m) ? "eye" : o.text.some(m) ? "fail" : o.small.some(m) ? "small" : "ok"; if (got === w) right++; }
@@ -78,7 +95,33 @@ await Promise.all([
     for (const [k, n, w] of [["viewport", 1, "zoom"], ["cutOff", 1, "Scheduled"], ["split", 1, "1,268"], ["fields", 2, "14px"], ["tall", 1, ".hero"], ["phones", 1, "0123"], ["small", 2, "Up"], ["bars", 1, "on its side"], ["hoverOnly", 1, "3 May"], ["unseen", 1, "3pm"]]) check(`phone: ${k}`, only(t[k], n, w), t[k]);
     check("phone: the clean page reports nothing", Object.values(c).every((x) => !Array.isArray(x) || !x.length), c); })(),
 ]);
+// 1.7.0: what a press, a wrong value, a new view and a breakpoint do; the icons; an animation half way; the record.
+const file = (f) => pathToFileURL(`${here}fixtures/${f}`).href, quiet = (o) => Object.values(o).every((x) => !Array.isArray(x) || !x.length);
+if (part("press")) await Promise.all([
+  (async () => { const o = await pressScan(browser, file("press.html"), { lanes: 3 }), c = await pressScan(browser, file("press-clean.html"), { lanes: 2 });
+    for (const [k, n, ...w] of [["noAnswer", 1, "Does nothing"], ["likeHover", 1, "Same as hover"], ["lost", 1, "Choice is lost"], ["focusLost", 1, "Removes itself"], ["moved", 1, "line above"], ["twice", 1, "Orders twice"], ["early", 2, "ignored", "veil"], ["backOpen", 2, "Slow to listen", "Leaves a veil"], ["notLinks", 1, "Should be a link"]]) check(`press: ${k}`, only(o[k], n, ...w), o[k]);
+    check("press: the page with nothing wrong is quiet", quiet(c), c); })(),
+  (async () => { const o = await fieldScan(browser, file("fields.html"), { lanes: 3 }), all = Object.values(o).filter(Array.isArray).flat();
+    check("fields: 3.5 became 35, and a comma too", o.changed.includes('"Hours": "3.5" became "35"') && o.changed.includes('"Hours": "3,5" became "35"'), o.changed); check("fields: letters wipe a good amount", has(o.lost, "Amount"), o.lost); check("fields: limits nothing enforces", has(o.limits, "Seats"), o.limits);
+    check("fields: long text cut, tags in the page, the page too wide", only(o.short, 1, "Nickname") && only(o.html, 1, "Title") && only(o.wide, 1, "Title"), o); check("fields: the good ones are quiet", !all.some((x) => x.includes("Good")), all); })(),
+  (async () => { const [b, g, v, w] = await Promise.all([breakScan(browser, file("views.html")), breakScan(browser, file("views-good.html")), changeScan(browser, file("views.html")), changeScan(browser, file("views-good.html"))]);
+    check("breakpoints: too wide at its own 700px, and only there", only(b.found, 1, "700px") && !g.found.length && g.widths.length === 1, [b, g]); check("views: opens part way down, same title, focus lost", only(v.found, 3, "600px down", "tab still says", "keyboard is nowhere"), v); check("views: the good one is quiet, and was tried", !w.found.length && w.views === 1, w); })(),
+  (async () => { const [n, d, g, a] = await Promise.all([iconScan(browser, file("icons-none.html")), iconScan(browser, file("icons-dark.html")), iconScan(browser, file("icons-good.html")), iconScan(browser, file("icons-none.html"), { site: false })]);
+    check("icons: none, no home-screen icon, a broken share image", only(n, 3, "no tab icon", "no home-screen", "does not load"), n); check("icons: a dark mark on a dark tab", only(d, 1, "dark tab"), d); check("icons: the good one is quiet; an app is not asked for a share image", !g.length && a.length === 1, [g, a]); })(),
+  (async () => { const f = await frameScan(browser, file("frames.html"), { press: "Flashes" }), g = await frameScan(browser, file("frames.html"), { press: "Fades" }); check("frames: the flash half way, and not the plain fade", only(f.flash, 1, "background") && !g.flash.length && g.ms === 400, [f, g]); })(),
+  (async () => { const p = await at("notice.html"), o = await p.evaluate(script("layout-scan.js")); check("notices: the one that stops short, and only that", only(o.notices, 1, "Short one"), o.notices); })(),
+  (async () => { if (!axeFile()) return console.log("left out  axe: axe-core is not installed"); const o = await axeScan(await at("axe.html")), c = await axeScan(await at("clean.html")); check("axe: the button with no name and the field with no label", only(o, 2, "button-name", "label"), o); check("axe: the clean page reports nothing", !c.length, c); })(),
+  (async () => { // the whole command, as a pass runs it
+    const dir = mkdtempSync(join(tmpdir(), "pp-")), go = (js, args, env) => new Promise((r) => execFile(process.execPath, [`${here}../scripts/${js}`, ...args], { env: { ...process.env, ...env } }, (e, out, err) => r(out + err)));
+    const o = await go("scan.mjs", [`${here}fixtures/clean.html`, "--out", join(dir, "before"), "--press"], { AXE_CORE: join(dir, "none") }), found = o.split("\n").filter((l) => /^ {2}- /.test(l) && !/^ {2}- (Steps|Choices|Sections|Actions):/.test(l));
+    check("clean page: the whole scan, with presses, reports nothing", !found.length && o.includes("hover: 1 tried"), o); check("axe: says so when it is not there", o.includes("axe: not run"), o); check("record: the scan says what is empty", /record: \d+ of \d+ boxes empty/.test(o) && o.includes("Steps: all of it"), o);
+    const d = await go("delta.mjs", [`${here}fixtures/pass-before.html`, `${here}fixtures/pass-after.html`, "--sizes", "1366x700"], {}); check("record: before-and-after says when there is none", d.includes("record: none found"), d);
+    const mine = startRecord(join(dir, "before"), { url: `${here}fixtures/clean.html` }), other = (mkdirSync(join(dir, "other")), startRecord(join(dir, "other"), { url: "/about" })); check("record: one for each page, shared by its scans", mine.includes("before") && other.includes("other"), [mine, other]); rmSync(dir, { recursive: true, force: true }); })(),
+]);
+if (part("press")) { const blank = makeRecord({ sections: ["Top"], actions: ["Save"] }), fill = (w) => blank.replace(/\|  (?=\|)/g, `| ${w} `), n = checkRecord(blank), f = checkRecord(fill("opened it, three things")), k = checkRecord(fill("done")), t = checkRecord(fill("not tried"));
+  check("record: every empty box is counted, and a filled one is not", n.count === n.boxes && n.count > 20 && !f.count && !f.weak.length, [n, f]); check('record: "done" says nothing, "not tried" is counted', k.weak.length > 0 && t.notTried > 20, [k, t]); }
 // How it feels, and several pages of one site: these need a server.
+if (part("feel")) {
 const PAGES = { "/home": "<h1>Home</h1><p>Our kitchen opens at seven and serves breakfast until eleven, with bread from the oven next door and eggs from the farm up the road.</p>", "/menu": "<h1>Menu</h1>", "/dates": "<h1>Meetings</h1><p>We met on March 3, 2020 and again on April 7, 2020, and talked about hives, honey, winter feeding and the summer fair in the park.</p><p>Loading...</p>" };
 const server = createServer((q, r) => { const f = q.url.split(/[?#]/)[0]; try { r.setHeader("content-type", f.endsWith("svg") ? "image/svg+xml" : "text/html"); r.end(PAGES[f] ? `<!DOCTYPE html><meta name="viewport" content="width=device-width"><header>The Corner Table, open every day</header>${PAGES[f]}<footer>12 Mill Lane, telephone 0123</footer>` : readFileSync(`${here}fixtures${f}`)); } catch { r.statusCode = 404; r.end(); } });
 await new Promise((r) => server.listen(0, r)); const base = `http://127.0.0.1:${server.address().port}`;
@@ -92,6 +135,7 @@ for (const f of ["steady", "bars-good"]) { const r = await feel(f); check(`feel:
 { const c = await browser.newContext(), o = await siteScan(c, ["/home", "/menu", "/dates"].map((x) => base + x), { settle: 300, links: false }), by = (x) => o.report.find((p) => p.url.endsWith(x));
   check("site: the hollow page, dates gone by, loading that never ends; the good page is quiet", by("menu").hollow && by("dates").allPast && by("dates").stuck.length === 1 && !by("home").hollow && !by("home").allPast, o.report); }
 server.close();
+}
 await browser.close();
 console.log(failed ? `${failed} failed` : "all passed");
 process.exit(failed ? 1 : 0);

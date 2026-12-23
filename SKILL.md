@@ -4,7 +4,7 @@ description: Takes a working web app's or website's interface to the standard of
 license: MIT
 compatibility: Needs a browser the agent can drive (Playwright, Chrome DevTools or similar) and the app's source. Written for Claude Code; works with any agent that reads Agent Skills.
 metadata:
-  version: "1.6.0"
+  version: "1.7.0"
 ---
 
 # Production pass
@@ -32,6 +32,7 @@ The words after the skill's name choose the job: `/production-pass look the pric
 | `words` | Every string a reader sees | no |
 | `accessibility` | Keyboard, contrast, screen reader names, zoom, forced colours, motion | no |
 | `stress` | Empty, slow, broken, odd and doubled input; forms; actions that lose work | no |
+| `play` | Four people with only a browser use it, on bad services: only when asked for, each costs about a full pass | no |
 | `compare` | The page beside its real alternatives: what they cover, what is different here | no |
 | `readme` | The repository's front page | no |
 | `fix` | Makes the findings named by number, then rechecks | yes |
@@ -58,7 +59,8 @@ a reason, or it gets fixed.
 
 **One command runs every scan and takes the pictures:** `node scripts/scan.mjs <url> --out <folder>`. It prints one
 short list. For more pages of the same site, or lessons and tabs with their own address, add `--also "#lesson-2,/about"`:
-it scans them too and pictures them side by side, so there is no need to write capture code. The scans it runs also work by themselves:
+it scans them too and pictures them side by side, so there is no need to write capture code. Add `--press` when the data is
+test data, and `--site` for a public website. The scans it runs also work by themselves:
 
 | Script | Finds |
 |---|---|
@@ -67,6 +69,12 @@ it scans them too and pictures them side by side, so there is no need to write c
 | [state-scan.mjs](scripts/state-scan.mjs) | controls that flash, shift, jump, do nothing or are covered |
 | [smooth-scan.mjs](scripts/smooth-scan.mjs) | focus rings and highlights cut off or covered, hover that flickers, bars that jump, content that moves while loading |
 | [touch-scan.mjs](scripts/touch-scan.mjs) | what only a phone user meets |
+| [press-scan.mjs](scripts/press-scan.mjs) | with `--press`: a press that shows nothing, a choice that cannot be told from pointing, lost focus, double presses, Escape too soon, Back with a dialog open |
+| [field-scan.mjs](scripts/field-scan.mjs) | with `--press`: a field that changes what was typed and says nothing (3.5 became 35) |
+| [view-scan.mjs](scripts/view-scan.mjs), [icon-scan.mjs](scripts/icon-scan.mjs) | the page's own breakpoints; a new view that opens half way down; tab icon, share image |
+| [axe-scan.mjs](scripts/axe-scan.mjs) | axe-core, when it is installed. The scan says so when it is not |
+| [frame-scan.mjs](scripts/frame-scan.mjs) | one animation, stopped at six moments. Run by itself |
+| [record.mjs](scripts/record.mjs) | the boxes of the record that are still empty |
 | [table-scan.js](scripts/table-scan.js) | blank columns, unaligned numbers, headings that scroll away |
 | [site-scan.mjs](scripts/site-scan.mjs) | several pages of one site: hollow pages, dead or hijacked links, dates gone by |
 | [delta.mjs](scripts/delta.mjs) | before against after: what the pass made worse, and whether the page really changed |
@@ -90,8 +98,8 @@ it scans them too and pictures them side by side, so there is no need to write c
    even if a rule here disagrees. Ask before touching it.
 5. **Match production apps, and name them.** For each control, name the apps or design systems
    whose pattern it follows. If you cannot, research it before changing it.
-6. **Don't add bulk.** No explanatory text, helper buttons or badges a user does not need. A pass
-   usually removes more than it adds.
+6. **Don't add bulk.** No explanatory text, helper buttons or badges a user does not need, and no label over a control that
+   already says it ("Sort by" over "Longest wait"): give it to screen readers only. A pass usually removes more than it adds.
 7. **Recommend; ask only about taste.** Every proposed change comes with your recommendation and
    its reason, so the user can approve a list rather than answer questions. Brand colour, density,
    a choice between two patterns that production apps both use, removing something the owner
@@ -155,24 +163,19 @@ it scans them too and pictures them side by side, so there is no need to write c
 
 ## The loop, for each page
 
-Fill this record for each page. **Write what each step produced, not that it was done.** A step with nothing to
-show is written "not run", with the reason, and the whole table goes in the report. Most faults this skill has
-missed were rules it had and did not follow, and nobody could tell.
+**Fill the record as you go: `pass-record.md`, beside the scan's pictures.** The first scan writes it, with a box for each step,
+choice, section and action it saw. Write what each step produced, not that it was done. "not run: why" is an answer; an
+empty box is a step you skipped. In a blind test this record was missing from three passes of three, and none of them said so.
 
-| Step | Write down |
-|---|---|
-| Scans | how many lines `scan.mjs` gave, and each one: fixed, or why it is fine |
-| 0. Whole page | what the page is for; the well-made page opened beside it; the three biggest changes |
-| 12. Choices, done second | the table of choices, best alternatives and verdicts |
-| 3. Sections | one line for every section on the scan's list, after looking at its picture |
-| 2, 4, 5. Baseline | names, places, states and behaviour that differ, with the app or guide each follows |
-| 6. Words | each string changed, now and proposed; nothing said twice |
-| 7. Figures | each figure worked out again; each fact opened at its source |
-| 8, 9. In use | what you pressed, dragged and typed, by pointer, by keyboard and by touch, and what happened |
-| 10. Four people | where each one stopped |
-| 11. Colour | the contrast lists for each theme |
-| Hardening | each action that loses something, and what protects it |
-| After the fixes | every finding closed by number; what `delta.mjs` printed; what the fresh reader found |
+So every scan, and `delta.mjs`, ends by printing the empty boxes. **Copy those lines into the report as they stand.** Nothing with
+an empty or untried box is called checked.
+
+**The actions table asks what can go wrong with each action.** A screen can look right and its action still fail. Add what the
+code has and the first screen does not show (its routes, its server actions). For each: what it needs (a key, a service, money, another record), then
+try it with that broken, with it missing, pressed twice, from a second window, with Back in the middle, and undone.
+
+**Spend on looking, not on reading twice.** Make the fixes in one or two batches, not one at a time. Between batches scan
+only the owner's size and the phone (`--sizes`), and look only at the pictures that changed. Run everything once more at the end.
 
 ### 0. The whole page first
 
@@ -207,35 +210,12 @@ Run `node scripts/scan.mjs <url>` first: every size, every theme, the phone, and
 Read its list, then look at its pictures. On a website, run site-scan.mjs over its main pages too. If the window
 does not scroll, the page scrolls inside a panel: scroll that.
 
-- **One viewport per screenshot.** Scroll a window-sized step at a time to the end of the page.
-  A single full-page image shrinks every detail, breaks sticky and fixed parts, and hides what
-  the user sees on the first screen.
-- **Every size in every theme.** Light at each size, then dark at each size. Don't assume the
-  second theme is fine because the first one is; the theme the owner uses least is usually the
-  one that is broken.
 - **Capture states, not just rest.** Hover a row, focus a field with the keyboard, open each menu
   and select, select a filter, show an empty list, force an error, paste a long name.
-- **Wait for the page to settle before judging.** Fonts, data and transitions arrive late. In the
-  browser:
-
-  ```js
-  await document.fonts.ready;
-  await Promise.all(document.getAnimations()
-    .filter(a => a.effect?.getTiming().iterations !== Infinity)
-    .map(a => a.finished.catch(() => {})));
-  ```
-
-- **Record the console and the network.** Note each page's console errors and warnings and any
-  request that failed or returned an error, at load and after each interaction. They are
-  findings of their own, and the same record taken after a fix must show no new ones.
-- **Record what the page does before changing it.** Run
-  [scripts/wiring-snapshot.js](scripts/wiring-snapshot.js) on the page before any fix: it
-  records its links, controls, fields, headings, landmarks and test ids. Run it again after the
-  fix; anything it lists as gone that the approved change did not mean to remove is a regression
-  to put back before the fix counts.
-- **Check a suspicious capture before calling it a bug.** Reload and capture again. A dev server
-  that restarted, a page caught mid-transition, a dropped connection, or a capture taken while
-  data loaded all look like bugs. Reproduce it twice, or by hand, before you fix or report it.
+- **The console and the network are findings of their own.** The scan lists errors at load; watch both while you use the page.
+- **After a fix, nothing is gone that was not meant to go.** `scan.json` keeps the page's links, controls and fields (`wiring`).
+- **Check a suspicious capture before calling it a bug.** A page caught mid-transition or while data loaded looks like
+  one. Reproduce it twice, or by hand, first.
 
 ### 2. Baseline
 
@@ -256,9 +236,8 @@ Go through the page against [references/app-standards.md](references/app-standar
   emulation); by keyboard alone; with unsaved changes; and check reload, Back and a shared link
   land in the same place. The states nobody designed are where a working app most often looks
   unfinished.
-- **An automated accessibility scan is a floor.** Run one (axe-core, or the browser tool's own
-  audit) on each page in each theme. It finds part of the problems and none of the judgement
-  calls: a clean scan is a start, never a pass.
+- **An automated accessibility scan is a floor.** scan.mjs runs axe-core if it is installed; if it says "not run", so does the
+  report. A clean result is a start, never a pass.
 
 ### 3. Look
 
@@ -352,7 +331,7 @@ figure beside it; every figure has its name, unit, range and the count it rests 
 below a minimum count; a folded "How is this calculated?" gives each formula in one plain line;
 significance shows by weight and words, never by red and green; no unlabelled mini charts and no
 overall score that hides its parts. **Work every figure out again** from what is on the page: totals, and
-above all averages and rates (what were they divided by?). Two cards about the same thing must agree, or
+above all averages and rates (what were they divided by?). Two cards or two pages about the same thing read it from one place and agree, or
 say why not. Charts set side by side share a scale. A colour that means "worst" is not put on a value
 because it was chosen.
 
@@ -361,8 +340,7 @@ because it was chosen.
 Check every control, not only the ones that look wrong: is it in the category and place a user
 would look for it? Run the three methods in app-standards.md section 3 ("Checking placement"):
 an inventory of every control and its home, a quick tree test of the navigation written as plain
-text, and a "where would you look for X?" walk-through on the running app. Graphics, motion and
-sound in a View menu, or a queue under an unrelated panel, are the kind of thing these find.
+text, and a "where would you look for X?" walk-through on the running app.
 
 - Preferences a user sets once live in Settings. View commands live in a View menu or the view's
   toolbar. Related controls sit together: the filter beside its list, the action beside its
@@ -371,6 +349,9 @@ sound in a View menu, or a queue under an unrelated panel, are the kind of thing
   show controls for a mode the user is not in.
 - Each menu opens under its own trigger, aligned to it. A row of look-alike triggers that open
   menus in different places reads as broken: group them into a menu bar or make them distinct.
+- **"Not chosen yet" is a link to where it is chosen.** So is any gap a summary names (app-standards.md, section 3).
+- **Bad news sits on the thing it is about:** the late sailing's own row. A bar across the top is for what affects everything
+  (app-standards.md, section 4).
 - The nav item, the page title and the breadcrumb use the same words.
 - One way to reach each thing from the navigation; search, shortcuts and links in context may add
   a second.
@@ -399,6 +380,10 @@ touch.
   lists.
 - **Linked parts.** When a picture, map or chart has a list or legend, pointing at either side marks the
   same thing on both, in the same style. Details open on the thing pressed, or right beside it.
+- **Rest, pointed at, pressed and chosen each look different.** A press answers at once with one short movement, under half a
+  second, and then holds still. The choice stays marked when the pointer leaves.
+- **An animation is judged half way, not from its last frame:** `frame-scan.mjs`. What is leaving fades in its own colour, and
+  what is arriving never disappears first.
 - **Feedback.** Each action shows it worked. A slow action shows progress. A destructive action
   offers undo or names what will be lost.
 - **Motion.** Transitions are short and purposeful, and `prefers-reduced-motion` turns the large
@@ -520,16 +505,13 @@ Which features need research behind them is in ledger.md, section 3.
 
 ## Finishing
 
-End with the short report in ledger.md section 6: the app's grade from rubric.md section 6 (a
-table by dimension, the share of surfaces at production standard, the weakest dimension, and
-how many reviewers); surfaces passed against the total, and the ones never checked; features backed against unbacked, naming the unbacked
-ones that matter; what was tested by hand, in which themes and sizes; and what is left: taste
-calls with options and your recommendation, blocked items, and the next surfaces. Then close any
-browsers, dev servers or test windows you started.
+End with the short report in ledger.md section 6: the grade (rubric.md, section 6), surfaces passed and never checked, features
+with nothing behind them, what was tested by hand and at which sizes, and what is left, with your recommendation. Then
+close any browsers, dev servers or test windows you started.
 
 Three habits for the report:
 
-- **Say what was not checked, and why.** One line for each: a theme, a size, a source you could not read.
+- **Say what was not checked, and why:** the lines `record.mjs` prints, then a theme, a size or a source you could not read.
 - **Report the fresh reader's score beside yours,** and where they differ. It is the same kind of reviewer, so it
   does not count as the independent evaluators the rubric asks for (rubric.md, section 8).
 - **Say how each figure was got.** Every number in the report says whether it was measured on the

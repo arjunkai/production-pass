@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Fields fixture</title>
+<!-- Planted: "Hours" drops everything but digits; "Amount" goes blank on letters; "Seats" has limits nothing enforces; "Nickname" cuts long text;
+     "Title" writes what was typed into the page as HTML, in a box that grows. The last block is right: a real number field in a form, one that explains, one that goes back. -->
+<style>body{margin:20px;font:16px/1.5 sans-serif}label{display:block;margin:8px 0}p{margin:0}#echo{white-space:nowrap}</style>
+<body><h1>Odd values</h1>
+<label>Hours <input id="h" value="8"></label>
+<label>Amount <input id="a" inputmode="decimal" value="20"></label>
+<label>Seats <input id="s" type="number" min="1" max="9" value="2"></label>
+<label>Nickname <input maxlength="20"></label>
+<label>Title <input id="t"></label><p id="echo"></p>
+<form><label>Good number <input type="number" min="0" max="50" step="any" value="4"></label>
+<div><label>Good weight <input id="w" inputmode="decimal" value="70" aria-describedby="we"></label><p id="we"></p></div>
+<label>Good count <input id="c" inputmode="numeric" value="3"></label><label>Good note <textarea></textarea></label><label>Good day <input type="date"></label></form>
+<script>const $=(i)=>document.getElementById(i);
+h.onblur=()=>{h.value=h.value.replace(/\D/g,'')};a.onblur=()=>{if(!/^-?[\d.,]*(e\d+)?$/.test(a.value.trim()))a.value=''};t.oninput=()=>{echo.innerHTML=t.value};
+w.onblur=()=>{const ok=/^\d{1,3}(\.\d+)?$/.test(w.value.trim());we.textContent=ok?'':'Type a weight from 0 to 999, such as 70.5'};
+let last='3';c.onblur=()=>{if(/^\d{1,3}$/.test(c.value.trim()))last=c.value.trim();c.value=last}</script></body></html>

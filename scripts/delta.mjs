@@ -9,6 +9,7 @@
 //
 // Limits, said plainly: it sees the page as it loads, so a fault that needs a press is missed. PLAYWRIGHT_CORE can
 // point at a copy of playwright-core, CHROME at a browser.
+import { findRecord, sayRecord } from "./record.mjs";
 import { createRequire } from "node:module";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -70,5 +71,6 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
     console.log(d.worse.length ? `New in the second version, ${d.worse.length}:\n${d.worse.map((x) => `  - ${x}`).join("\n")}` : "Nothing new to put back.");
     const say = (n, [x, y, p]) => `${n} ${x} to ${y}px (${p > 0 ? "+" : ""}${p}%)`;
     console.log(`Frame at ${d.frame.size}: ${say("content width", d.frame.width)}, ${say("page height", d.frame.height)}.${d.still ? " It hardly moved: do section 0 again, or write why the frame was already right." : ""}`);
+    const rec = findRecord(resolve(process.argv[2])) || findRecord(resolve("x")); console.log(rec ? sayRecord(rec) : "record: none found. scan.mjs writes one; without it nobody can tell what was skipped.");
   } finally { await browser.close(); }
 }
