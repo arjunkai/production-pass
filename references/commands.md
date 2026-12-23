@@ -46,7 +46,8 @@ behind each failure. Add smooth-scan.mjs for focus rings and touch-scan.mjs for 
 
 ## stress
 
-hardening.md, with `scan.mjs --press`, which presses every kind of button and types odd values into every field. Give every outside
+hardening.md, with `scan.mjs --press --save`: it presses every kind of button, types odd values into every field, and saves each form, in two windows
+too. Without test data, neither. Before a release, 13h. Give every outside
 service each kind of bad answer (13d). Fill the actions table of the record. Try each state for real, with test data only. On a site that
 is not the owner's, look, and do not press or submit.
 
@@ -55,12 +56,17 @@ is not the owner's, look, and do not press or submit.
 People who use a thing find what a pass cannot: in one test, a pass found 23 of the 45 most serious problems, and 14 of the 32 it missed had
 a rule that was not followed. **Only when asked for,** before a release or when a pass finds little: say first that each player costs about as much as a full pass.
 
-1. Four agents, each with a browser, test data and a short brief, and nothing about the skill or what you found: **a newcomer** who follows only the
+1. Four agents, each with a browser, test data, **their own copy of the app** and a short brief, and nothing about the skill or what you found: **a newcomer** who follows only the
    screen; **a heavy user** with years of data and a long job; **a careless one** with two windows; **one by keyboard,** then at 200% zoom, then on a phone.
 2. Give them trouble: the bad services of hardening.md 13d, changed every few minutes.
 3. Each keeps a diary (tried, expected, got, where they were lost), then lists the problems.
 4. **Check every claim yourself.** Some will be wrong, and many come from the test set-up. Text that a stand-in wrote looks like a fault of
    the app: list those apart.
+5. **After the fixes, again with new agents who are told nothing about the first round.** The first list does not show what it missed: in one app the
+   second round found 90 more points, and seven of them lost work.
+
+**Read how far each one got before trusting a short list:** one was short because the app had been built again under it and was gone, not
+because the app was good.
 
 So that it does not mislead: compare the test data's settings and size with the owner's before calling anything slow or odd. Check in
 each log that its pictures arrived. Measure speed alone, afterwards. Check a failed measure a second way.

@@ -25,28 +25,44 @@ const STEPS = [
   ["Four people", "where each one stopped"],
   ["Fresh reader", "what they found, and what was done about it"],
 ];
-const TRIES = ["What it needs, and that broken or missing", "Pressed twice, and in two windows", "Back in the middle, and undone"];
-const PARTS = ["First", "Choices", "Steps", "Sections", "Actions"];
+const TRIES = ["What it needs, and that broken or missing", "Pressed twice, and in two windows", "Back in the middle, and undone", "Changed or ended under you, and changed your mind"];
+const PARTS = ["First", "Features", "Choices", "Jobs", "Steps", "Sections", "Actions"];
+const BEFORE = /^(First|Features|Choices):/; // what is read after the fixes changes nothing
 const cell = (s) => String(s).replace(/\s+/g, " ").replace(/\|/g, "/").trim().slice(0, 48);
 const table = (head, rows) => [`| ${head.join(" | ")} |`, `|${"---|".repeat(head.length)}`, ...rows.map((r) => `| ${head.map((_, i) => r[i] ?? "").join(" | ")} |`)].join("\n");
 
-export function makeRecord({ url = "", sections = [], actions = [] } = {}) {
+export function makeRecord({ url = "", sections = [], actions = [], stands = [], main = "" } = {}) {
+  const once = main && `None: the whole app's are in the record of ${main}`;
   return `# Pass record: ${url}
 
-Fill each box with what the step produced, in a few words. "not run: why" is an answer; "done" and "ok" are not. Keep the four tables as they
+Fill each box with what the step produced, in a few words. "not run: why" is an answer; "done" and "ok" are not. Keep the tables as they
 are and add notes below them: scan.mjs and delta.mjs read them, and say what is still empty.
 
 ## First
 
-Before any fix. The next scan of this page waits for this table and the one after it.
+Before any fix. The next scan of this page waits for this table and the two after it.
 
 ${table(["Look", "What you saw"], FIRST.map(([a, b]) => [`${a} (${b})`]))}
+
+## Features
+
+The whole app's, in order of what matters most to the person using it, not of what stands out now. The first rows are what stands out on this
+page: put them where they belong, and add what is used often and sits in a menu, in Settings or on another page. Ask the owner to correct the order.
+
+${once || table(["Feature", "How often, how much it matters, and how you know (usage data, the owner, a guess)", "How it stands now: presses to reach it, and how much it stands out", "Raise, lower or keep, and why"], [...stands.slice(0, 3).map((s) => [cell(s.name), "", s.how]), ["(used often, not on the first screen)"], ["(rarely used, and stands out)"]])}
 
 ## Choices
 
 What the page chose for its reader: a recommendation, a default, an order, a statement of fact. The costliest first, three at least.
 
 ${table(["Choice", "Compared with (two, opened)", "Best for this person? Keep or change, and why"], [[], [], []])}
+
+## Jobs
+
+Three to five whole jobs, from arriving to finished, across every page they touch. A fresh agent that has not read the code says where it would look
+first, then does it with a browser and nothing else.
+
+${once || table(["The job, in the user's words", "Where it looked first, and whether that was right", "Presses, wrong turns, stops, and what fixes them"], [[], [], []])}
 
 ## Steps
 
@@ -76,7 +92,7 @@ export function checkRecord(text) {
     if (!PARTS.includes(name)) continue;
     if (!rows.length && name !== "Sections" && !/^None: *\w/m.test(part)) { out.boxes++; out.count = (out.count || 0) + 1; gaps.push("no rows"); }
     rows.forEach((l, n) => {
-      const c = l.trim().replace(/^\||\|$/g, "").split("|").map((s) => s.trim()), who = c[0].replace(/ \(.*/, "") || `row ${n + 1}`, boxes = name === "Choices" ? c : c.slice(1), none = boxes.filter((b) => !b).length;
+      const c = l.trim().replace(/^\||\|$/g, "").split("|").map((s) => s.trim()), who = c[0].replace(/ \(.*/, "") || `row ${n + 1}`, boxes = ["Choices", "Jobs"].includes(name) ? c : c.slice(1), none = boxes.filter((b) => !b).length;
       out.boxes += boxes.length; out.notTried += boxes.filter((b) => /^not tried/i.test(b)).length; out.notRun += boxes.filter((b) => /^not run\W+\w/i.test(b)).length;
       if (none) gaps.push(none === boxes.length ? who : `${who} (${none})`);
       const weak = boxes.filter((b) => WEAK.test(b)); if (weak.length) out.weak.push(`${name}, ${who}: "${weak[0]}"`);
@@ -90,18 +106,29 @@ export function checkRecord(text) {
 
 // What has to be there before anything is changed: read afterwards, it changes nothing.
 export function waitsFor(file) {
-  const r = checkRecord(readFileSync(file, "utf8")), open = [...(r.gone || []).map((g) => `${g}: taken out`), ...r.empty].filter((e) => /^(First|Choices):/.test(e));
-  return open.length ? `This scan waits. Fill these in ${file} first, a few words each:\n${open.map((e) => `  - ${e}`).join("\n")}\nA comparison made after the fixes changes nothing. "not run: why" is an answer. (--anyway scans without them.)` : "";
+  const r = checkRecord(readFileSync(file, "utf8")), open = [...(r.gone || []).map((g) => `${g}: taken out`), ...r.empty].filter((e) => BEFORE.test(e));
+  return open.length ? `This scan waits. Fill these in ${file} first, a few words each:\n${open.map((e) => `  - ${e}`).join("\n")}\nA comparison made after the fixes changes nothing. "not run: why" is an answer. (--anyway "the reason" scans without them, and the reason goes in the record and the report.)` : "";
+}
+
+// Going on without them is allowed, and is never quiet: in a blind test a pass went round the wait, left all 26 boxes empty and did not say so.
+export function goAnyway(file, why) {
+  const reason = String(why || "").replace(/\s+/g, " ").trim();
+  if (reason.length < 8 || reason.startsWith("--") || WEAK.test(reason)) return `--anyway needs a reason, such as --anyway "the page will not open beside another". It goes in the record and the report.`;
+  const text = readFileSync(file, "utf8").trimEnd();
+  writeFileSync(file, `${text}${/^## Went ahead without$/m.test(text) ? "" : "\n\n## Went ahead without\n"}\n- ${reason.slice(0, 200)}\n`);
+  return "";
 }
 
 export function sayRecord(file) {
-  const r = checkRecord(readFileSync(file, "utf8")), lines = [];
+  const text = readFileSync(file, "utf8"), r = checkRecord(text), lines = [];
   lines.push(r.count ? `record: ${r.count} of ${r.boxes} boxes empty in ${file}` : `record: every box filled in ${file}`);
   if (r.gone) lines.push(`  - table taken out: ${r.gone.join(", ")}. Put it back: without it nobody can see what was skipped`);
   if (r.empty.length) lines.push(`  - ${r.empty.join("; ")}`);
   if (r.weak.length) lines.push(`  - says nothing: ${r.weak.slice(0, 6).join("; ")}`);
+  const past = text.split(/^## Went ahead without$/m)[1]?.split(/^## /m)[0].split("\n").filter((l) => l.startsWith("- ")) || [];
+  if (past.length) lines.push(`  - scanned ${past.length} time(s) without the tables that come first: "${past.map((l) => l.slice(2)).join('"; "')}"`);
   if (r.notTried || r.notRun) lines.push(`  - ${r.notTried} "not tried", ${r.notRun} "not run"`);
-  lines.push(r.count || r.weak.length || r.notTried || r.notRun ? "  Nothing with an empty or untried box is called checked. The report repeats these lines." : "  The report says so.");
+  lines.push(r.count || r.weak.length || r.notTried || r.notRun || past.length ? "  Nothing with an empty or untried box is called checked. The report repeats these lines." : "  The report says so.");
   return lines.join("\n");
 }
 
@@ -114,7 +141,9 @@ export function findRecord(near, about) {
 }
 export function startRecord(out, about) {
   const had = findRecord(out, about.url || ""); if (had) return had;
-  const file = join(out, NAME); writeFileSync(file, makeRecord(about)); return file;
+  // The features and the jobs belong to the whole app: one table of each, in the record of the first page.
+  const other = findRecord(out), main = other && readFileSync(other, "utf8").match(/^# Pass record: (.*)/)?.[1];
+  const file = join(out, NAME); writeFileSync(file, makeRecord({ ...about, main })); return file;
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {

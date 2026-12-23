@@ -124,6 +124,25 @@ the items into groups and name them (a card sort): it shows how users think the 
 together, and a tree test then checks the result [NN/g card sorting]. Write every move in the
 pass record, with the method that settled it.
 
+### What matters most is easiest to reach
+
+The checks above ask whether each thing is where people look. This asks whether the right things are easy. Once for the whole app, before any fix, fill
+the record's "Features" table:
+
+1. **List the main features,** the ones in menus and Settings too. For each: how often it is used, by whom, and what it costs them if it is missed. Usage data settles
+   this if there is any; then the owner; otherwise it is a guess, and says so. Show the owner the order and ask them to correct it.
+2. **Say how each one stands now:** presses from the page people arrive at, and how much it draws the eye. The scan's `stands out most` line gives the
+   loudest controls; a fill, size and place on the first screen are measured, pictures and movement are not.
+3. **Compare the two orders.** Each mismatch is a finding: used daily and two presses down in "More"; used once, and the loudest button on the page. Raise one,
+   quieten the other. Something rare and dangerous stays low, however much it matters.
+
+Often used means easy to reach. Rare but vital (an emergency number, export, cancel) means easy to **find**: one plain name, in the place people look first.
+
+**Then three to five whole jobs, from arriving to finished,** across every page they touch, in the "Jobs" table. Give a fresh agent, who has not read the code
+or your findings, the job in the user's words and a browser. Before each press it says where it would look and what it expects. Write where it looked
+first, its presses, wrong turns and stops, against the fewest presses that would do. A wrong first look is a finding about a name or a place. A simulated user finds what is hidden or confusing. It does
+not know what real people care about: say so, and recommend watching a few.
+
 **A gap in a summary leads to where it is filled.** "Choose a sailing", as a link, not "No sailing chosen". It takes the person to the field and
 puts the keyboard there. The same for an empty address in a checkout or a missing detail in a profile. (Case: of four versions of a booking
 page, the owner's favourite was the one that did this.)

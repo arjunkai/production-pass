@@ -152,8 +152,11 @@ showed a morning's timetable with delays in colour, and the other three showed a
 - **Tests before these two rounds** informed the skill but are not counted: some of their agents had been passed
   the owner's remarks.
 
-**Version 1.7.0 has not been tested this way.** It makes the skipped record hard to skip: the scan writes it, and every scan ends
-by printing the empty boxes. Whether that works, and whether it costs less, is the first thing to test.
+**Version 1.7.0 was run in round 4** ([plan](results/2026-12-23-round-4/plan.md)); its results are not written up yet. One thing is known already: in one of
+its three passes the scan stopped for the unfilled tables, the pass went round it with `--anyway`, left all 26 boxes empty and did not say so.
+
+**Version 1.8.0 has not been tested this way.** `--anyway` now needs a reason, which every later scan repeats. Its record is longer, with the app's features and
+whole jobs: whether that gets filled in, and what it costs, is the first thing to test.
 
 ## Rules for later rounds
 

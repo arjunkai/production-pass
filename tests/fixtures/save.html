@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Save fixture</title>
+<!-- Planted. "Profile" is built again from what was saved whenever another window saves, so typing vanishes; its Bio keeps 80 letters and says nothing;
+     Save in its question on leaving closes it with a wrong Hours, whose error is far below. "Team" saves both its fields, old ones too. -->
+<style>body{margin:20px;font:16px/1.5 sans-serif}label{display:block;margin:8px 0}.far{margin-top:1400px}dialog{margin-top:80px}</style>
+<body><nav><a href="#home">Home</a></nav>
+<form id="p"></form><form id="t"><label>Team name <input name="team"></label><label>Room <input name="room"></label><button>Save team</button></form>
+<dialog id="ask" aria-label="Save your changes?"><p>Save your changes?</p><button id="yes">Save</button> <button id="no">Discard</button></dialog>
+<script>const $=(i)=>document.getElementById(i),get=(k,d)=>JSON.parse(localStorage.getItem(k)||'null')||d,set=(k,v)=>localStorage.setItem(k,JSON.stringify(v));let dirty=false;
+const build=()=>{const v=get('p',{name:'Ada',bio:'Bees',hours:'8'});p.innerHTML='<label>Name <input name="name"></label><label>Bio <textarea name="bio"></textarea></label><button>Save profile</button><label class="far">Hours <input name="hours" inputmode="decimal"></label><p id="e"></p>';for(const k in v)p.elements[k].value=v[k]};
+const keep=()=>{const v=Object.fromEntries(new FormData(p));if(!/^\d+$/.test(v.hours)){$('e').textContent='Type the hours in numbers';return}v.bio=v.bio.slice(0,80);set('p',v);dirty=false};
+build();p.oninput=()=>{dirty=true};p.onsubmit=(e)=>{e.preventDefault();keep()};addEventListener('storage',(e)=>{if(e.key==='p')build()});
+const tv=get('t',{team:'North',room:'12'});t.elements.team.value=tv.team;t.elements.room.value=tv.room;t.onsubmit=(e)=>{e.preventDefault();set('t',Object.fromEntries(new FormData(t)))};
+document.querySelector('nav a').onclick=(e)=>{if(dirty){e.preventDefault();ask.showModal()}};$('yes').onclick=()=>{keep();ask.close();scrollTo(0,0)};$('no').onclick=()=>{dirty=false;ask.close()}</script></body></html>

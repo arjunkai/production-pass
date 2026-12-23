@@ -1,6 +1,6 @@
 // Runs the bundled scripts on pages with planted faults and checks they find them, and nothing else.
 // Needs playwright-core and Chrome:  npm i --no-save playwright-core axe-core && node tests/run.mjs
-// One part by itself: look, press or feel. The three can run at the same time; if a hover check then fails,
+// One part by itself: look, press, save or feel. They can run at the same time, two or three at once; if a hover check then fails,
 // run look alone before believing it: those are timed, and a busy computer upsets them.
 // axe-core is optional: without it one check is left out, and the run says so.
 // PLAYWRIGHT_CORE can point at an existing copy; CHROME at a browser other than the installed one.
@@ -19,9 +19,10 @@ import { pressScan } from "../scripts/press-scan.mjs";
 import { breakScan, changeScan } from "../scripts/view-scan.mjs";
 import { iconScan } from "../scripts/icon-scan.mjs";
 import { frameScan } from "../scripts/frame-scan.mjs";
-import { checkRecord, makeRecord, startRecord } from "../scripts/record.mjs";
+import { saveScan } from "../scripts/save-scan.mjs";
+import { checkRecord, goAnyway, makeRecord, sayRecord, startRecord } from "../scripts/record.mjs";
 import { execFile } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { touchScan } from "../scripts/touch-scan.mjs";
@@ -99,7 +100,7 @@ if (part("look")) await Promise.all([
 const file = (f) => pathToFileURL(`${here}fixtures/${f}`).href, quiet = (o) => Object.values(o).every((x) => !Array.isArray(x) || !x.length);
 if (part("press")) await Promise.all([
   (async () => { const o = await pressScan(browser, file("press.html"), { lanes: 3 }), c = await pressScan(browser, file("press-clean.html"), { lanes: 2 });
-    for (const [k, n, ...w] of [["noAnswer", 1, "Does nothing"], ["likeHover", 1, "Same as hover"], ["lost", 1, "Choice is lost"], ["focusLost", 1, "Removes itself"], ["moved", 1, "line above"], ["twice", 1, "Orders twice"], ["early", 2, "ignored", "veil"], ["backOpen", 2, "Slow to listen", "Leaves a veil"], ["notLinks", 1, "Should be a link"]]) check(`press: ${k}`, only(o[k], n, ...w), o[k]);
+    for (const [k, n, ...w] of [["noAnswer", 1, "Does nothing"], ["likeHover", 1, "Same as hover"], ["lost", 1, "Choice is lost"], ["focusLost", 1, "Removes itself"], ["moved", 1, "line above"], ["twice", 1, "Orders twice"], ["early", 2, "ignored", "veil"], ["backOpen", 2, "Slow to listen", "Leaves a veil"], ["notLinks", 1, "Should be a link"], ["swaps", 1, "Removes itself"]]) check(`press: ${k}`, only(o[k], n, ...w), o[k]);
     check("press: the page with nothing wrong is quiet", quiet(c), c); })(),
   (async () => { const o = await fieldScan(browser, file("fields.html"), { lanes: 3 }), all = Object.values(o).filter(Array.isArray).flat();
     check("fields: 3.5 became 35, and a comma too", o.changed.includes('"Hours": "3.5" became "35"') && o.changed.includes('"Hours": "3,5" became "35"'), o.changed); check("fields: letters wipe a good amount", has(o.lost, "Amount"), o.lost); check("fields: limits nothing enforces", has(o.limits, "Seats"), o.limits);
@@ -113,16 +114,28 @@ if (part("press")) await Promise.all([
   (async () => { if (!axeFile()) return console.log("left out  axe: axe-core is not installed"); const o = await axeScan(await at("axe.html")), c = await axeScan(await at("clean.html")); check("axe: the button with no name and the field with no label", only(o, 2, "button-name", "label"), o); check("axe: the clean page reports nothing", !c.length, c); })(),
   (async () => { // the whole command, as a pass runs it
     const dir = mkdtempSync(join(tmpdir(), "pp-")), go = (js, args, env) => new Promise((r) => execFile(process.execPath, [`${here}../scripts/${js}`, ...args], { env: { ...process.env, ...env } }, (e, out, err) => r(out + err)));
-    const o = await go("scan.mjs", [`${here}fixtures/clean.html`, "--out", join(dir, "before"), "--press"], { AXE_CORE: join(dir, "none") }), found = o.split("\n").filter((l) => /^ {2}- /.test(l) && !/^ {2}- (First|Steps|Choices|Sections|Actions):/.test(l));
-    check("clean page: the whole scan, with presses, reports nothing", !found.length && o.includes("hover: 1 tried"), o); check("axe: says so when it is not there", o.includes("axe: not run"), o); check("record: the scan says what is empty", /record: \d+ of \d+ boxes empty/.test(o) && o.includes("Steps: all of it"), o);
-    const e = await go("scan.mjs", [`${here}fixtures/clean.html`, "--out", join(dir, "before"), "--sizes", "1366x700", "--themes", "light", "--no-record", "--anyway", "--beside", file("layout.html")], {}), w = await go("scan.mjs", [`${here}fixtures/clean.html`, "--out", join(dir, "again")], {}); check("record: the next scan waits for what comes before a fix", w.startsWith("This scan waits") && w.includes("First: all of it") && w.includes("Choices: all of it"), w); check("record: --no-record does not silence one that is there; a page beside is pictured", /boxes empty/.test(e) && existsSync(join(dir, "before", "beside.png")), e);
+    const o = await go("scan.mjs", [`${here}fixtures/clean.html`, "--out", join(dir, "before"), "--press", "--save"], { AXE_CORE: join(dir, "none") }), found = o.split("\n").filter((l) => /^ {2}- /.test(l) && !/^ {2}- (First|Features|Jobs|Steps|Choices|Sections|Actions):/.test(l));
+    check("clean page: the whole scan, with presses and saves, reports nothing", !found.length && o.includes("saving: forms, 0 of 0") && o.includes("hover: 1 tried"), o); check("axe: says so when it is not there", o.includes("axe: not run"), o); check("record: the scan says what is empty", /record: \d+ of \d+ boxes empty/.test(o) && o.includes("Steps: all of it"), o);
+    const e = await go("scan.mjs", [`${here}fixtures/clean.html`, "--out", join(dir, "before"), "--sizes", "1366x700", "--themes", "light", "--no-record", "--anyway", "trying the beside picture", "--beside", file("layout.html")], {}), w = await go("scan.mjs", [`${here}fixtures/clean.html`, "--out", join(dir, "again")], {}); check("record: the next scan waits for what comes before a fix", w.startsWith("This scan waits") && w.includes("First: all of it") && w.includes("Features: ") && w.includes("Choices: all of it"), w); check("record: --no-record does not silence one that is there; a page beside is pictured", /boxes empty/.test(e) && existsSync(join(dir, "before", "beside.png")), e);
+    check("record: going on without them is written down and repeated", e.includes('scanned 1 time(s) without') && e.includes("trying the beside picture"), e);
+    const y = await go("scan.mjs", [`${here}fixtures/clean.html`, "--out", join(dir, "again"), "--anyway"], {}), z = await go("scan.mjs", [`${here}fixtures/clean.html`, "--out", join(dir, "z"), "--beside", file("layout.html")], {}); check("record: --anyway needs a reason; a page beside does not have to wait", y.startsWith("--anyway needs a reason") && existsSync(join(dir, "z", "beside.png")) && z.includes("This scan waits"), [y, z]);
     const d = await go("delta.mjs", [`${here}fixtures/pass-before.html`, `${here}fixtures/pass-after.html`, "--sizes", "1366x700"], {}); check("record: before-and-after says when there is none", d.includes("record: none found"), d);
     const f = await go("scan.mjs", [file("clean.html"), "--out", join(dir, "file"), "--sizes", "1366x700", "--themes", "light", "--no-record"], {}); check("scan: takes a file: address as well as a path", f.includes("hover: 1 tried"), f);
-    const mine = startRecord(join(dir, "before"), { url: `${here}fixtures/clean.html` }), other = (mkdirSync(join(dir, "other")), startRecord(join(dir, "other"), { url: "/about" })); check("record: one for each page, shared by its scans", mine.includes("before") && other.includes("other"), [mine, other]); rmSync(dir, { recursive: true, force: true }); })(),
+    const mine = startRecord(join(dir, "before"), { url: `${here}fixtures/clean.html` }), other = (mkdirSync(join(dir, "other")), startRecord(join(dir, "other"), { url: "/about" })); check("record: features and jobs are asked for once, in the first page's record", !/Features|Jobs/.test(sayRecord(other)) && readFileSync(other, "utf8").includes("None: the whole app's are in the record of"), sayRecord(other)); check("record: one for each page, shared by its scans", mine.includes("before") && other.includes("other"), [mine, other]); rmSync(dir, { recursive: true, force: true }); })(),
+]);
+// 1.8.0: second presses, lists that move, what a save keeps, what stands out.
+if (part("save")) await Promise.all([
+  (async () => { const [o, c] = await Promise.all([pressScan(browser, file("press-two.html"), { lanes: 3 }), pressScan(browser, file("press-two-clean.html"), { lanes: 2 })]);
+    check("press: another button under the second press", only(o.swaps, 2, "Clear all", "Remove"), o.swaps); check("press: a double press goes through a dialog, or adds two in it", only(o.through, 2, "Close", "Add"), o.through); check("press: a list that moves under a still pointer, by itself and from another window", only(o.slides, 2, "something new arrives", "in another window"), o.slides);
+    check("press: Show and Hide, a rest after a press, and a list that holds still are quiet", quiet(c) && c.tried.startsWith("6"), c); })(),
+  (async () => { const [o, c] = await Promise.all([saveScan(browser, file("save.html")), saveScan(browser, file("save-clean.html"))]);
+    check("save: typing lost when another window saves", only(o.typingLost, 1, "Name"), o.typingLost); check("save: one window undoes the other", only(o.overwrote, 1, "Room"), o.overwrote); check("save: Save on leaving, with a wrong value, says nothing", only(o.silentSave, 1, "Hours", "no error is in view"), o.silentSave); check("save: 300 letters, 80 kept", only(o.cut, 1, "Bio", "80 kept"), o.cut);
+    check("save: the good form is quiet, and was tried; one that sends is left alone", quiet(c) && c.tried === "1 of 2 keep what is saved", c); })(),
+  (async () => { const o = await run("weigh.html", "weigh-scan.js"); check("weight: the loudest first, what is far down after it, and what is behind a menu", o.top[0].name === "Take the tour" && o.top[0].how.includes("filled") && o.top.some((t) => t.name === "Delete account" && t.how.includes("below")) && o.behind.join() === "More", o); })(),
 ]);
 if (part("press")) { const blank = makeRecord({ sections: ["Top"], actions: ["Save"] }), fill = (w) => blank.replace(/\|  (?=\|)/g, `| ${w} `), n = checkRecord(blank), f = checkRecord(fill("opened it, three things")), k = checkRecord(fill("done")), t = checkRecord(fill("not tried"));
   check("record: every empty box is counted, and a filled one is not", n.count === n.boxes && n.count > 14 && !f.count && !f.weak.length, [n, f]); check('record: "done" says nothing, "not tried" is counted', k.weak.length > 0 && t.notTried > 14, [k, t]);
-  const g = checkRecord("# Pass record: x\n\n## What was checked\n- Everything\n"); check("record: one rewritten without its tables is not full", g.count === 5 && g.gone.length === 5, g); }
+  const g = checkRecord("# Pass record: x\n\n## What was checked\n- Everything\n"); check("record: one rewritten without its tables is not full", g.count === 7 && g.gone.length === 7, g); }
 // How it feels, and several pages of one site: these need a server.
 if (part("feel")) {
 const PAGES = { "/home": "<h1>Home</h1><p>Our kitchen opens at seven and serves breakfast until eleven, with bread from the oven next door and eggs from the farm up the road.</p>", "/menu": "<h1>Menu</h1>", "/dates": "<h1>Meetings</h1><p>We met on March 3, 2020 and again on April 7, 2020, and talked about hives, honey, winter feeding and the summer fair in the park.</p><p>Loading...</p>" };

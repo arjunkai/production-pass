@@ -1,6 +1,6 @@
 {
   "name": "production-pass",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "description": "Takes a working web app's or website's interface to the standard of a shipped production app, page by page: finds what is off, proposes each fix with the pattern it follows, and makes the fixes you approve.",
   "author": {
     "name": "Arjun Bansal",

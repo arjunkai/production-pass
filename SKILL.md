@@ -4,7 +4,7 @@ description: Takes a working web app's or website's interface to the standard of
 license: MIT
 compatibility: Needs a browser the agent can drive (Playwright, Chrome DevTools or similar) and the app's source. Written for Claude Code; works with any agent that reads Agent Skills.
 metadata:
-  version: "1.7.0"
+  version: "1.8.0"
 ---
 
 # Production pass
@@ -59,8 +59,8 @@ a reason, or it gets fixed.
 
 **One command runs every scan and takes the pictures:** `node scripts/scan.mjs <url> --out <folder>`. It prints one
 short list. For more pages of the same site, or lessons and tabs with their own address, add `--also "#lesson-2,/about"`:
-it scans them too and pictures them side by side, so there is no need to write capture code. Add `--press` when the data is
-test data, `--site` for a public website, and `--beside <address>` to picture a well-made page of the same kind next to yours. No need
+it scans them too and pictures them side by side, so there is no need to write capture code. With test data, add `--press`, and `--save`, which saves
+forms. `--site` is for a public website, and `--beside <address>` pictures a well-made page of the same kind next to yours. No need
 to read the scripts: these are the options, with `--sizes 1920x1000,390x844` and `--themes light`. The scans it runs also work by themselves:
 
 | Script | Finds |
@@ -70,8 +70,10 @@ to read the scripts: these are the options, with `--sizes 1920x1000,390x844` and
 | [state-scan.mjs](scripts/state-scan.mjs) | controls that flash, shift, jump, do nothing or are covered |
 | [smooth-scan.mjs](scripts/smooth-scan.mjs) | focus rings and highlights cut off or covered, hover that flickers, bars that jump, content that moves while loading |
 | [touch-scan.mjs](scripts/touch-scan.mjs) | what only a phone user meets |
-| [press-scan.mjs](scripts/press-scan.mjs) | with `--press`: a press that shows nothing, a choice that cannot be told from pointing, lost focus, double presses, Escape too soon, Back with a dialog open |
+| [press-scan.mjs](scripts/press-scan.mjs) | with `--press`: a press that shows nothing, a choice that cannot be told from pointing, lost focus, double presses (in dialogs too), Escape too soon, Back with a dialog open, a list that moves under the pointer |
 | [field-scan.mjs](scripts/field-scan.mjs) | with `--press`: a field that changes what was typed and says nothing (3.5 became 35) |
+| [save-scan.mjs](scripts/save-scan.mjs) | with `--save`: what two windows and a long line lose, and a Save that fails in silence |
+| [weigh-scan.js](scripts/weigh-scan.js) | which controls stand out most, and what is behind a press |
 | [view-scan.mjs](scripts/view-scan.mjs), [icon-scan.mjs](scripts/icon-scan.mjs) | the page's own breakpoints; a new view that opens half way down; tab icon, share image |
 | [axe-scan.mjs](scripts/axe-scan.mjs) | axe-core, when it is installed |
 | [frame-scan.mjs](scripts/frame-scan.mjs) | one animation, stopped at six moments |
@@ -164,8 +166,8 @@ to read the scripts: these are the options, with `--sizes 1920x1000,390x844` and
 
 ## The loop, for each page
 
-**Fill the record as you go: `pass-record.md`, beside the scan's pictures.** The first scan writes it. **"First" and "Choices" come before
-any fix** (sections 0 and 12): the next scan of the page waits for them, because a comparison made afterwards changes nothing. A
+**Fill the record as you go: `pass-record.md`, beside the scan's pictures.** The first scan writes it. **"First", "Features" and "Choices" come
+before any fix** (sections 0 and 12): the next scan waits for them. `--anyway "reason"` goes past, and the reason is reported. A
 few words in each box, on what the step produced. "not run: why" is an answer; an empty box is a step you skipped. Keep its
 tables, and add notes below.
 
@@ -174,7 +176,7 @@ can, and copy its lines into the report.** Nothing with an empty or untried box 
 
 **The actions table asks what can go wrong with each action.** A screen can look right and its action still fail. Add what the
 code has and the first screen does not show (its routes, its server actions). For each: what it needs (a key, a service, money,
-another record), with that broken or missing; pressed twice, and in two windows; Back in the middle, and undone.
+another record), with that broken or missing; pressed twice, and in two windows; Back in the middle, and undone; the list changed or the thing ended while you were in it, and your mind changed.
 
 **Spend on looking, not on reading twice.** Make the fixes in one or two batches, not one at a time. Between batches scan
 only the owner's size and the phone (`--sizes`), and look only at the pictures that changed. Run everything once more at the end.
@@ -195,7 +197,9 @@ Do this before looking for faults. A page can have every small fault fixed and b
 3. **Open one well-made page of the same kind at the same size** (`--beside`). Write three things its first screen does better,
    and test your three changes against them. The rest of the pass compares the page with its own past, which
    cannot show what it never had.
-4. Plan these first, because they move everything else. **Then do section 12,** and after it 1 to 11.
+4. **Is what matters most the easiest to reach?** Once for the whole app: rank its features by use and importance, set that against what
+   stands out and how many presses each takes, and fill "Features" (app-standards.md, section 3). Each mismatch is a finding.
+5. Plan these first, because they move everything else. **Then do section 12,** and after it 1 to 11.
    Section 12 comes early because it finds the costliest faults: on its first real use it found a $19,500 PC labelled
    "Best for most" on a page whose own source recommended a $5,499 one.
 
@@ -403,26 +407,23 @@ Walk the page's main task once as each, and write what stopped them:
 - **Someone with odd data or doing odd things**: the long names and empty lists of hardening.md,
   a double press, Back in the middle of a flow.
 
+**Then whole jobs,** three to five, across every page they touch: a fresh agent says where it would look first, then does each one. Fill
+"Jobs" (app-standards.md, section 3).
+
 At each decision on the way, count the options the person must weigh at once (not a list they
 scan): more than about four is a finding unless the page helps them choose (Cowan 2001). This is a cognitive
 walkthrough (Wharton et al. 1994); it does not replace watching real users.
 
 ### 11. Colour and readability, in every theme
 
-- **Measure, don't guess.** Run [scripts/contrast-scan.js](scripts/contrast-scan.js) in the
-  browser console, or pass it to your browser tool's evaluate call, on each page in each theme.
-  It measures every visible text against what is painted behind it and lists failures against
-  WCAG AA: 4.5:1 for text, 3:1 for large text (24 px, or 18.66 px bold), and 3:1 for the edges of
-  fields and other controls. Fix every failure and run it again until the list is empty or each
-  row left is explained in the record.
-- **Text over pictures is measured too:** contrast-pixels.mjs reads what is really behind each letter.
+- **Measure, don't guess.** scan.mjs measures every visible text, over pictures too, against WCAG AA: 4.5:1 for text,
+  3:1 for large text (24 px, or 18.66 px bold) and for the edges of fields and other controls. Fix until the list is empty
+  or each row left is explained in the record.
 - **Check what the scripts cannot.** Focus rings, hover and selected
   states (open them, then run the scan again), charts, and disabled controls (exempt from the
   ratios, but they must still read as disabled).
-- **Light is not dark inverted.** In a dark theme, raised surfaces get lighter and fields sit a
-  step lighter than their surface. In a light theme, surfaces separate with borders and soft
-  shadows. Pure black on pure white and pure white on near-black both glare; most production
-  themes soften one end.
+- **Light is not dark inverted.** In a dark theme, raised surfaces and fields get lighter. In a light theme, surfaces
+  separate with borders and soft shadows. Pure black on pure white, or the reverse, glares: soften one end.
 - **Colour is never the only signal.** A selected item, an error or a status also has an icon, a
   weight, a fill or a word.
 
@@ -457,12 +458,9 @@ If every row is something a rule in this skill already names, you have not done 
 - **Number the findings so they can be answered in one line.** Each has what is wrong, why it
   matters, the fix with the pattern it follows, and what happens if it is left; the user can then
   reply "do 1, 3 and 5".
-- **Propose, then fix.** Show the page's findings and the changes you would make; once the user
-  approves, make them all in the same pass, page by page, then recapture the same sizes and themes
-  and compare with the first capture side by side. Close each finding with one verdict from that
-  comparison: verified, not verified, or inconclusive (with what would settle it); a fix that
-  only looks right in the code is not verified (Cursor team kit, "verify-this"). A user who has
-  said to go ahead without asking gets the fixes first and the list after.
+- **Propose, then fix** (ground rule 3). Then recapture the same sizes and themes and compare with the first
+  capture. Close each finding with one verdict from that comparison: verified, not verified, or inconclusive (with what would settle it); a fix that
+  only looks right in the code is not verified (Cursor team kit, "verify-this").
 - **Fix the system, not the instance.** A wrong spacing everywhere is a token; a wrong button
   everywhere is the shared component. One-off overrides are how unevenness starts.
 - **Small faults get small changes; a weak layout gets a new layout.** Restyle to fix a detail. Rearrange
@@ -474,13 +472,11 @@ If every row is something a rule in this skill already names, you have not done 
 - **Run the project's checks** (tests, type check, linter, copy linter) after each batch.
 - **Recheck the other theme and sizes after each fix.** A fix for dark mode often breaks light.
 - **Review what you added.** A fix adds things: a label, a line, a button. Each gets the same look as
-  the rest of the page, at every size, before the user sees it. New elements are where a pass most
-  often makes a page look worse.
+  the rest of the page, at every size, before the user sees it.
 - **Drop nothing between runs.** When there is more than one list of findings (an earlier pass, a second
   reader), merge them and close every number: fixed, declined or no longer true. Never work from
   only the newest list.
-- **Compare by measurement.** Run `node scripts/delta.mjs <before> <after>`. Put back or explain every line: a pass
-  has turned nine main buttons pale, and cut off a tab, without noticing. If it says the frame hardly moved,
+- **Compare by measurement.** Run `node scripts/delta.mjs <before> <after>`. Put back or explain every line. If it says the frame hardly moved,
   make one of section 0's three changes, or write why the frame was already right.
 - **Then a fresh reader, before the user looks.** Give a new agent the captures, the page and rubric.md, never your
   findings, and ask for faults as well as scores. Fix what it finds and run delta.mjs again. No other single step
@@ -488,7 +484,7 @@ If every row is something a rule in this skill already names, you have not done 
 - **Side by side, at a glance.** Put the first capture and the last one next to each other at the owner's
   size. If a stranger could not say at once which is better, the pass fixed faults but did not improve the
   page: go back to section 0.
-- **Three tries, then ask.** After three attempts at one fix, stop and describe the problem to the owner.
+- **Three tries at one fix, then ask the owner.**
 
 ## The ledger
 

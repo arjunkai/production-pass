@@ -38,6 +38,12 @@ the worst-case values in gstack's QA skill; MDN, `Intl`; W3C Internationalizatio
 **5c. One choice at a time.** Open a form, choose one thing, then another: nothing of the first stays open, and a box that asks for a reason names
 its action. (Case: a reason box left over from "Reject" rejected something that had just been approved.)
 
+**5f. A changed mind keeps the words.** On everything that asked for a reason, change the choice, then change it back: the reason that was typed is
+still there. (Case: choosing the other option deleted it.)
+
+**5g. "Save your changes?" with a wrong value in the form.** Put one in, leave, press Save. The person stays, the error is in view and has the focus.
+It never closes, saves nothing and says nothing. save-scan.mjs does this. (Case: the wrong field was off the screen.)
+
 **5d. Undo reaches everywhere.** Undo, then look at every place the thing appeared: lists, counts, totals, badges, pictures.
 
 **5e. Saved means saved.** After saving, leave the page: it does not ask to save again. Reload, touch nothing, leave: the same. (Case:
@@ -76,7 +82,22 @@ selected on page 1 could be deleted from page 2, where nothing was ticked and th
    again. Fix: the button turns busy with a spinner and "Estimating…" and ignores presses until the
    answer is in. When the answer arrives it replaces the empty state in place.
 **7a. The same form in two windows.** Change one field in each and save both. Each save keeps the other's change, or says it cannot.
-(Case: saving one field put back three old ones.)
+(Case: saving one field put back three old ones.) Then type in one and save in the other: the typing is still there. (Case: the form was
+built again from its saved value, and what was being typed vanished.) save-scan.mjs does both.
+
+**7b. The second press of a double press lands somewhere.** Look at what stands under the pointer after the first. A button whose words change in
+place ("Clear all" becomes "Reset") does both, and in a dialog the second press goes through to what is behind it. The new button rests for
+half a second, or stands elsewhere. press-scan.mjs does this. "Show" and "Hide" in one place is fine.
+
+**7c. The list changes under a half-made choice.** Start something on a row (drag it, edit it, open its menu), then add, remove and reorder rows from another
+window. What was started stays with its own row, or says that the row has gone. (Case: a half-made order became the next one in the
+list without a word.)
+
+**7d. A list that grows at its top holds still.** Rows never move under a still pointer: "Show 2 new" waits above them, in space kept for it. press-scan.mjs
+watches for it; a list that only a server fills needs a look by hand.
+
+**7e. Two things that take turns.** Stop something just as it ends by itself, or answer a question about a thing that has just finished. The question closes and
+says what happened. (Case: it stayed open, and the answer did nothing.)
 
 8. **A disabled control is solid and quiet, never dashed or faded past reading**, and the reason it
    is disabled is next to it in words, or the control stays enabled and explains on press.
@@ -89,7 +110,8 @@ selected on page 1 could be deleted from page 2, where nothing was ticked and th
     characters, range; a pasted value with spaces or line breaks.
     **Type the wrong thing into every number and date field:** letters, a minus sign, a plus sign, a
     comma, a decimal with a point and with a comma, an impossible date, a number far too large, nothing at all.
-    field-scan.mjs does this. **What a field shows is what was typed, or a sentence says why not.** A person who types 3.5 or 3,5 hours
+    field-scan.mjs does this. **Then a very long line in every field: save it, open it again, and count what was kept** (save-scan.mjs). Case: 300
+    letters became 80 with no message. **What a field shows is what was typed, or a sentence says why not.** A person who types 3.5 or 3,5 hours
     means three and a half: read both. If only whole numbers will do, keep what they typed and say "Use whole hours, such as 3". Never
     drop the point and save 35. Case: in a budgeting app, letters
     typed into an amount set it to 0.00 without a word, and an impossible date became today's. The old
@@ -130,6 +152,12 @@ answer; half an answer; 5,000 characters where a sentence was expected. Look for
 **13f. An app that hands one text to an AI to judge another.** Test its filter both ways. Give the same hidden instruction plainly, in
 invisible characters, in look-alike letters, spaced out, with digits for letters, in base64, in another language and as an official
 notice; then ten ordinary sentences that share its words. Write both counts: caught, and wrongly caught. (Only for apps of this kind.)
+
+**13g. A rule that protects something lists what it lets through.** For any filter, allow list or permission: name what may pass and refuse the rest. A list of
+what is not allowed is never complete. (Case: one was got round three times, once by each review.)
+
+**13h. A new version arrives while the page is open.** For an app that serves its own built files: open it, build it again, then press something and reload. The old
+page keeps working or asks for a reload. It is never blank. Do this before every release. (Case: a blank page and no message.)
 
 14. **Long and odd text**: a 120-character name; an email or address with no break points;
     emoji, including joined ones (a family, a flag) and letters with their accent typed as a
