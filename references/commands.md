@@ -6,8 +6,12 @@ Each ends with numbered findings, most serious first, and a line on what was not
 
 ## The full pass (no command word)
 
-SKILL.md, both steps in order. Before starting, say in one line what will be covered (pages, sizes, themes). For more than about five pages, start with the ones people use most and
-list the rest. Do not open this folder's other files before step 1 is done.
+SKILL.md, steps 0, 1 if the page needs it, and 2. Before starting, say in one line what will be covered (pages, sizes, themes). For more than about five pages, start with the ones people use most and
+list the rest. Do not open this folder's other files before step 2.
+
+## design
+
+Step 1 of SKILL.md by itself. It is the same as asking the agent plainly to make the page look, read and work like a finished product, so say that, and offer `check` afterwards.
 
 ## check
 

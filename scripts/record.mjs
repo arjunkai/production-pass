@@ -26,7 +26,7 @@ const STEPS = [
   ["Fresh reader", "what they found, and what was done about it"],
 ];
 const CHECKS = [
-  ["Design", "what you changed by your own judgement, before opening a rule or a scan; and the copy you kept of the page as it was after that"],
+  ["Design", "what step 0 decided: the look is fine, or what you changed by your own judgement before opening a rule or a scan; and the copy you kept"],
   ["Figures and facts", "each one worked out again; each fact opened at its source; anything the page promises that is not true"],
   ["In use", "the main job from start to finish, and what you did to break it: wrong values, reload, Back, two windows, twice, a phone"],
   ["Fresh reader", "what they found with a browser, and what was done about it"],

@@ -3,10 +3,10 @@
 **Finishes a working web app or website, then checks that it holds up.** An [Agent Skill](https://agentskills.io/) for Claude Code and other agents. It is about the
 interface, not servers or deployment.
 
-It works in two steps, and keeps them apart:
+It looks at the page once and tells you which it needs, so a page that already looks right does not pay for a redesign:
 
-1. **Design.** The agent makes the page look, read and work like a finished product by its own judgement, with none of this skill's rules in the way.
-2. **Check.** Then the skill's scripts and a real use of the page find what is broken, and only that is fixed:
+1. **Design, only if it needs it.** You approve the direction. Then the agent works by its own judgement, with none of this skill's rules in the way.
+2. **Check, always.** The skill's scripts and a real use of the page find what is broken, and only that is fixed:
    - numbers that change without a word ("3,5" hours billed as 35), totals that do not add up, facts without a source;
    - work lost on reload, on Back, or when two windows are open; a double press that does something twice;
    - a page that promises what it does not do, such as a form that says "sent" and sends nothing;
@@ -28,7 +28,11 @@ You approve the changes before they are made, or tell it to go ahead. It ends wi
   six pages, over 1.6.0, 1.7.0 and 1.9.0. So 2.0.0 designs with no rules, as that plain request did.
 - **For what is broken, the checks earned their place.** In round 4 only the page made with 1.7.0 read "3,5" hours as three and a half; the plain one billed 35. So 2.0.0 checks afterwards, and changes the look only
   where something is broken.
-- **It costs more** than a plain request: earlier versions used 2 to 3 times the tokens.
+- **It costs more** than a plain request: earlier versions used 2 to 3 times the tokens. The design step is no better than asking plainly, so skip it when the page looks right.
+
+Two trials of 2.0.0 on one page, not blind and with no second opinion: `check`, run on the page the owner had liked best, left its layout as it was (0% wider, 0% taller) and fixed faults the
+plain request had left in, among them "3,5" hours saved as 35 and two windows undoing each other's changes. It used 1.9 million tokens, about what the plain request itself costs. The design and the check
+together used 3.6 million.
 
 For only finding faults, earlier versions did no better than a plain request. The tests are small:
 [evals/](evals/README.md) has every page, verdict, prompt and limit.
@@ -37,7 +41,7 @@ For only finding faults, earlier versions did no better than a plain request. Th
 
 ```
 production-pass/
-├── SKILL.md                     the two steps, the jobs and the ground rules
+├── SKILL.md                     the steps, the jobs and the ground rules
 ├── references/
 │   ├── app-standards.md         the baseline: names, placement, behaviour, states, numbers
 │   ├── wording.md               the wording checklist, the newcomer test, phrases to cut
@@ -106,7 +110,7 @@ One command, with a word after it for the job:
 
 | Command | What you get |
 |---|---|
-| `/production-pass` | Both steps: the design, then the check |
+| `/production-pass` | A look, then the design if the page needs one, then the check |
 | `/production-pass check` | Only the check, for a page whose look you like |
 | `/production-pass quick` | The five things most worth fixing, and a score |
 | `/production-pass look` | Spacing, alignment, anything cheap or crowded |

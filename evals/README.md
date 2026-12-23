@@ -229,8 +229,8 @@ fewer marks on it; its reading log is 10% wider, and the year's summary comes up
 - **Tests before these two rounds** informed the skill but are not counted: some of their agents had been passed
   the owner's remarks.
 
-**Version 2.0.0 has not been tested this way.** It follows from rounds 4 and 5: it designs first with no rules, as the plain request did, and checks afterwards, changing the look only where something is broken. The next
-round should ask two things: does the owner like its pages at least as much as the plain request's, and does it leave fewer faults in them?
+**Version 2.0.0 has not been tested this way.** It follows from rounds 4 and 5: if a first look says the page needs it, it designs with no rules, as the plain request did, and checks afterwards, changing the look only where something is broken. The next
+round should ask two things (two trials on the rota page, not blind, went well; the README says what they did): does the owner like its pages at least as much as the plain request's, and does it leave fewer faults in them?
 
 ## Rules for later rounds
 
