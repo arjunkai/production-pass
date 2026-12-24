@@ -57,6 +57,7 @@ on. Take the two or three that matter most now; the steps below cover most of th
 
 1. **Do its main job once for real, to its end,** then use what it makes where it is meant to be used, by someone or an AI that does not know the app. (Case: a text made to be pasted into
    another tool passed every check of its form; three fresh readers of three could not use it.) Do this before testers too, or they spend their time on a broken test set-up.
+   **Ask for real data and use a copy of it.** Made-up data shares its maker's assumptions (lesson 96).
 2. **New people.** Fresh agents, each with a browser, test data and one line: "You have just opened this. Find out what it is for and get something useful out of it." Two at least. They get
    nothing else, not your findings either. Check each claim by hand. (`new-user` in commands.md.) If they are refused a browser, say the page had no independent reader.
 3. **Use it for real, and try to break it:**
@@ -64,7 +65,8 @@ on. Take the two or three that matter most now; the steps below cover most of th
    - Every outside service slow, failing, empty and rude, then back again. Stop the app's own server.
    - Type what people type: 3,5 and 3.5, a pasted number with spaces, a name of 120 letters, nothing at all. The smallest, the largest and an odd value of every setting.
    - **What does it promise that is not true?** Do what each sentence and button says, and see. A form that says "sent" and sends nothing; a total its rows do not add up to.
-   - Work every figure out again. Open the source of every fact. Dates and rules at their edge: the last day of the month, a customer who is an exception.
+   - Work every figure out again, with code that shares nothing with the app's. Report "identical" or the exact difference, never "about the same". Open the source of every fact.
+   - For each rule, limit and formula: what does it rest on? A source, opened, or "our own choice", said where the user can see it. Dates and rules at their edge: the last day of the month, a customer who is an exception.
    - After a result, an estimate or a preview is shown, change every input it was made from: it is made again, or cleared.
    - What did the page choose for its reader (a default, a recommendation, an order)? Is it the best for this person?
 4. **Then the scan:** `node scripts/scan.mjs <url> --out <folder>`, with `--also "#lesson-2,/about"` for other pages, `--site` for a public website. It does only what a script does well: what moves

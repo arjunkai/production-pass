@@ -27,7 +27,7 @@ reference covers the rule in depth, it is named.
 - States of a control: 69
 - Websites and rechecking: 70, 71, 72, 73, 74, 75
 - Drawings, hover and linked parts: 76, 77, 78, 79, 80
-- Choices, sources and proof: 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95
+- Choices, sources and proof: 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96
 
 ## The checks
 
@@ -521,3 +521,10 @@ first: reading a list of old faults first makes you look for those.
 95. **A verdict means the same thing everywhere.**
     Case: a calculator said "Tight fit" when something fitted and "Too tight" when it did not. A fix had added the second.
     Fix: read every possible answer of a tool side by side, and beside the same words elsewhere.
+
+96. **Real data finds what made-up data cannot.**
+    Case: an app that points out cells in microscope pictures had every control pressed and over 1,500 tests passing, on
+    made-up pictures. On the first 83 real ones it missed the brightest clear spot in 12: real dim cells are grainy, and the
+    made-up ones were smooth. The rule at fault was listed as the app's own choice, so no source had ever tested it.
+    Fix: ask for real data early, work on a copy, and look at the results by eye. Try the rules that are the app's own choice
+    first. Then say exactly what the fault changes in results already made.
