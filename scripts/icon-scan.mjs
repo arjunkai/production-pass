@@ -7,7 +7,7 @@
 //   Reports: no tab icon, or one that does not load; one that cannot be seen on a light or a dark tab; one that is not square; and,
 //   for a public website (not with --app), no home-screen icon, no share image, or one that does not load.
 //
-// It says nothing about whether the logo is good: assets.md, "The logo". A finding is a candidate.
+// It says nothing about whether the logo is good: websites.md, section 5. A finding is a candidate.
 import { createRequire } from "node:module";
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";

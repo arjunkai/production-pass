@@ -1,6 +1,0 @@
-<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Views fixture</title>
-<!-- Planted: the new view opens where the old one was scrolled to, the tab keeps its title, the pressed link is thrown away (focus lost);
-     and between 700 and 900px a row is wider than the window. -->
-<style>body{margin:0;font:16px/1.5 sans-serif}main{height:3000px;padding:20px}#row{width:200px;height:20px;background:#ccc}@media (min-width:700px){#row{width:860px}}@media (min-width:900px){#row{width:400px}}</style>
-<body><header id="nav"></header><main id="v"></main><script>const V={'':'<h1>Home</h1><p>The first view, with some words of its own.</p>','#/orders':'<h1>Orders</h1><p>A second view, with quite different words in it.</p>'};
-const draw=()=>{nav.innerHTML='<a href="#/orders">Orders</a> <a href="#place">Down this page</a>';v.innerHTML=(V[location.hash]||V[''])+'<div id="row"></div>'};onhashchange=()=>{if(location.hash!=='#place')draw()};draw()</script></body></html>
