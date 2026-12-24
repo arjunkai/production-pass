@@ -3,7 +3,29 @@
 Every result is here, including the ones that went against the skill. Pages, verdicts, reports, prompts and
 what each session cost are in [results/](results/).
 
-## In short (23 December 2026)
+## The newest test: using the app, not judging its look (23 December 2026)
+
+**The newest test: the same app, from the same version, once with the skill (2.0.0) and once without.**
+
+| | With the skill | A plain request to use the app and fix what it finds |
+|---|---|---|
+| Time | about 77 minutes, with a redesign and the owner's pauses in it | about 22 minutes |
+| Problems found | 26 | 10 |
+| Found by both | none | none |
+| New faults it made | 6, found and fixed the same day | none reported, and nobody has looked |
+
+- **It settles nothing.** One run each, the tasks were not quite the same, and the session that used the skill did the comparing. By the clock the plain one did better, and two of its ten were found by
+  nobody else, in hours of later testing. They looked in different places: the skill met what a new person meets, the plain session what breaks when a form is filled in and a mind changed.
+- **The scripts did badly.** Of 327 lines they printed, 18 were real. Layout, contrast, hover and phone checks printed 275, 5 of them real, all one fault the pass itself had made. The scripts that pressed, typed
+  and saved tested nothing. What moves while a page loads was worth reading: 11 of 14.
+- **People and hand checks did well.** One of six testers found the worst fault, and between them they found most of what mattered. In later testing of that app about 71 of 125 faults were led to by one of the skill's written checks.
+- One trial of the 2.0.0 check on one page, not blind: it left the layout as it was and fixed what a plain request had left in, among it "3,5" hours saved as 35 and two windows undoing each other.
+
+So by the newest evidence what the skill adds is real use and new people, on one app.
+
+**Not tried:** version 3.0.0 as a whole; a second app; real people; and, in the newest test, websites, shops, checking facts against sources, a repository's front page, and the script for single animations.
+
+## The older tests, of pages, in short (23 December 2026)
 
 | Question | 1.4.0 (round 1) | 1.5.0 (rounds 2 and 3) | 1.6.0 (rounds 3 and 4) | 1.7.0 (round 4) |
 |---|---|---|---|---|
@@ -15,7 +37,7 @@ what each session cost are in [results/](results/).
 | Does it find more planted faults than the plain request? | No: 24 of 24 each | No: 22 of 24, against 23 | not tested | not tested |
 | Tokens, against the plain request | 1.6 times the price | 1.8 times | 3.2, then 2.2 times | **2.5 times** |
 
-**The newest evidence is against the skill.** In rounds 4 and 5 the owner put the plain request first on all six pages, over 1.6.0, 1.7.0 and 1.9.0. In round 4 they liked
+**On looks, the newest evidence is against the skill.** In rounds 4 and 5 the owner put the plain request first on all six pages, over 1.6.0, 1.7.0 and 1.9.0. In round 4 they liked
 the untouched page better than at least one of the skill's versions on every page; in round 5 they put 1.9.0 above it on all three. The AI judges put 1.6.0 above plain, and 1.7.0 below 1.6.0 in 5
 of 6 judgements; they were not asked in round 5. For only **finding** faults, a plain request to a strong model did as well.
 

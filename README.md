@@ -1,62 +1,88 @@
 # production-pass
 
-**Uses your app like real people do, finds what breaks, and fixes it.** An [Agent Skill](https://agentskills.io/) for Claude Code and other agents.
+**Uses your app the way real people would, finds what breaks, and fixes it.**
 
-It gives a working web app or website to people who know nothing about it, does its main job for real, and then tries to break it: two windows at once, a double press, a changed
-mind, unsaved work, a service that fails, a figure that is wrong, a page that says something untrue. It fixes what is broken, after you approve, and tells you what it did not check.
+An [Agent Skill](https://agentskills.io/) for Claude Code and other coding agents. Point it at a web app or a website that already works, before you call it finished.
 
-**It does not make pages look better, and does not try.** In the last two blind rounds the owner put the page made by a plain request first, on all six pages, above three versions of this skill. If a page needs design
-work, the skill says so and tells you to ask for that plainly, without it.
+## What it does
 
-## Before and after
+1. **Asks people who know nothing about it.** Fresh AI agents open your app with no guide and say what they think it is for, what they tried, and where they stopped.
+2. **Does the main job for real,** from start to finish, and uses the result where it is meant to be used.
+3. **Tries to break it.** Two windows at once, a double press, a changed mind, half-typed work, a service that is down, wrong numbers, promises that aren't true.
+4. **Shows you a list,** worst first. You choose what gets fixed.
+5. **Fixes those, and tests each one again.** The report also says what it didn't check.
+
+It checks how an app works and reads, not how it looks. For a new design, ask your agent for one plainly, without this skill.
+
+## Install
+
+In Claude Code 2.1.275 or later:
+
+```
+/plugin install production-pass --marketplace arjunkai/production-pass
+```
+
+<details>
+<summary>An older version, by hand, or another agent</summary>
+
+- **Older Claude Code:** `/plugin marketplace add arjunkai/production-pass`, then `/plugin install production-pass@production-pass`.
+- **By hand:** copy this folder to `~/.claude/skills/production-pass`. For one project, copy it to `.claude/skills/production-pass` in that repository and commit it.
+- **Other agents that read Agent Skills:** put the folder wherever that agent loads skills from.
+
+</details>
+
+It needs your app's source, and a browser the agent can drive, such as the Playwright or Chrome DevTools MCP server.
+
+## Use
+
+Type `/production-pass`, or ask in plain words: "do a production pass on the dashboard", "would a new person get this?", "try to break the booking form".
+
+For one part of it, add a word:
+
+| Command | What you get |
+|---|---|
+| `/production-pass` | All of it: new people, real use, breaking it, then the fixes you approve |
+| `/production-pass new-user` | Does someone new get it, and where do they stop? |
+| `/production-pass stress` | Two windows, double presses, lost work, forms, failing services |
+| `/production-pass words` | Every piece of text, now and proposed |
+| `/production-pass facts` | Prices, dates and claims checked against their sources |
+| `/production-pass accessibility` | Keyboard, contrast, zoom and screen reader names |
+| `/production-pass look` | What looks cheap, crowded or out of line: a report, not a redesign |
+| `/production-pass fix 1 3 5` | Fixes those findings and tests each again |
+
+You can name the part to look at: `/production-pass stress the checkout`.
+
+**Use a copy with test data.** It presses, types and saves for real.
+
+## An example
 
 From one full pass over a real app, a dashboard with a 3D view:
 
 | | Before | After |
 |---|---|---|
-| New people who understood what it is for | none: 4 of 4 took it for a game | 2 of 2 later ones knew from its first words |
-| Presses to find the box where you say what you want | five or more | two |
-| A new, empty app that opened with nothing in it | 3 of 40 tries | 0 of 40, in a trial of the fix. Not repeated 40 times on the final build |
-| Time estimates that were over by 15% or more | 13 of 19 stored runs | 2 of 19, worked out again on the same runs. Not yet seen on a new one |
+| New testers who understood what the app is for | 0 of 4 | 2 of 2 |
+| Presses to reach the box where you say what you want | five or more | two |
+| Time estimates that were too long by 15% or more | 13 of 19 | 2 of 19, worked out again on the same runs |
 
-"New people" here are fresh AI agents with a browser and no hints. Nobody has yet watched real ones.
+The testers were AI agents with a browser and no hints. No real person has been watched yet.
 
-## How it was tested, and what that doesn't show
+## How well it works
 
-**The newest test: the same app, from the same version, once with the skill (2.0.0) and once without.**
+It has been tested, and the results are mixed. The short version:
 
-| | With the skill | A plain request to use the app and fix what it finds |
-|---|---|---|
-| Time | about 77 minutes, with a redesign and the owner's pauses in it | about 22 minutes |
-| Problems found | 26 | 10 |
-| Found by both | none | none |
-| New faults it made | 6, found and fixed the same day | none reported, and nobody has looked |
+- **Trying the app out found the most.** New testers and hand checks found most of what mattered. The scripts found little, so most of them are gone.
+- **It has not been shown to beat a plain request.** Side by side on one app, the skill found 26 problems in about 77 minutes, and a plain "use the app and fix what you find" found 10 in about 22. None were the same, and the two tasks weren't quite alike.
+- **It doesn't make pages look better.** In the last two blind rounds the owner preferred the plain request's page on all six. That is why the design step was taken out.
+- **Version 3.0.0 has not been tested as a whole,** nor on a second app, nor with real people.
 
-- **It settles nothing.** One run each, the tasks were not quite the same, and the session that used the skill did the comparing. By the clock the plain one did better, and two of its ten were found by
-  nobody else, in hours of later testing. They looked in different places: the skill met what a new person meets, the plain session what breaks when a form is filled in and a mind changed.
-- **The scripts did badly.** Of 327 lines they printed, 18 were real. Layout, contrast, hover and phone checks printed 275, 5 of them real, all one fault the pass itself had made. The scripts that pressed, typed
-  and saved tested nothing. What moves while a page loads was worth reading: 11 of 14.
-- **People and hand checks did well.** One of six testers found the worst fault, and between them they found most of what mattered. In later testing of that app about 71 of 125 faults were led to by one of the skill's written checks.
+Every page, verdict, prompt and limit is in [evals/](evals/README.md), including the results that went against it.
 
-**The older tests** were about pages, not use. [evals/](evals/README.md) has every page, verdict, prompt and limit.
+## What's inside
 
-- Rounds 4 and 5: the owner, not knowing which was which, put the plain request first on six pages of six. In round 3 they had preferred the skill to it on two of three.
-- **The AI judges and the owner disagreed.** In round 4 the AI judges put version 1.6.0 above the plain request 5 times of 6, and the owner 0 of 3.
-- **Finding planted faults showed no difference:** 24 of 24 with and without the skill in one round, 22 and 23 of 24 with it against 23 without in the next.
-- One trial of the 2.0.0 check on one page, not blind: it left the layout as it was and fixed what a plain request had left in, among it "3,5" hours saved as 35 and two windows undoing each other.
+`SKILL.md` has the steps and the ground rules. `references/` holds the checks in detail, and `scripts/` a few small tools.
 
-So by the newest evidence what the skill adds is real use and new people, on one app.
-
-**Not tried:** version 3.0.0 as a whole; a second app; real people; and, in the newest test, websites, shops, checking facts against sources, a repository's front page, and the script for single animations.
-
-## What changed in 3.0.0
-
-What was tried and lost is gone; the history keeps it. The design step. The jobs `design`, `quick`, `grade`, `compare` and `play`. Thirteen scripts, and the files on assets, signifiers and scoring. New people and hand checks
-now come before any script, and there are three new checks: do the main job once and use what it makes where it is meant to be used; for every new refusal, name the honest person it stops; after a
-result is shown, change every input it was made from. A map of the kinds of test done and not done takes the place of the form that was to be filled in, which passes had skipped: it is on trial since
-this version, and not yet shown to help. It is 3.0.0 because calling it by name no longer does the same thing.
-
-## Contents
+<details>
+<summary>Every file</summary>
 
 ```
 production-pass/
@@ -90,46 +116,19 @@ production-pass/
     └── wiring-snapshot.js       run before and after a fix: what the page lost or gained
 ```
 
-## Install
+</details>
 
-Claude Code, as a plugin (version 2.1.275 or later):
+**The scripts.** `node scripts/scan.mjs <url>` opens a page in Chrome, reports what moves while it loads, errors, sideways scrolling and accessibility faults, and takes pictures. It needs `playwright-core`, and uses `axe-core` if it is there. The scripts read the page you point them at, write only to the folder you name, and send nothing anywhere. `site-scan.mjs` also opens a page's outside links, to see whether they still work. `node tests/run.mjs` (the same two packages) tests the scripts on pages with planted faults, and on a clean page where they must find nothing.
 
-```
-/plugin install production-pass --marketplace arjunkai/production-pass
-```
+## What changed in 3.0.0
 
-On an older version: `/plugin marketplace add arjunkai/production-pass`, then
-`/plugin install production-pass@production-pass`.
+The skill used to redesign pages too. That lost to a plain request, so it is gone, with the jobs `design`, `quick`, `grade`, `compare` and `play` and thirteen scripts. New testers and hand checks now come before any script. Three checks are new:
 
-Or by hand, for yourself: copy the `production-pass` folder to `~/.claude/skills/`.
-For one project: copy it to `.claude/skills/` in the repository and commit it.
+- Do the main job once, and use what it makes where it is meant to be used.
+- For every new refusal, name the honest person it stops.
+- After a result is shown, change everything it was made from.
 
-Other agents that read Agent Skills: put the folder wherever that agent loads skills from.
-
-The skill needs a browser the agent can drive (for example the Playwright or Chrome DevTools MCP
-servers) and the app's source.
-
-## Use
-
-One command, with a word after it for the job:
-
-| Command | What you get |
-|---|---|
-| `/production-pass` | New people, real use, breaking it, a short scan, then the fixes you approve |
-| `/production-pass new-user` | Someone new, with no guide: do they get it, and where do they stop? |
-| `/production-pass stress` | Two windows, twice, changed minds, unsaved work, forms, failing services |
-| `/production-pass words` | Every string, now and proposed |
-| `/production-pass facts` | Prices, dates and claims checked against full sources |
-| `/production-pass accessibility` | Keyboard, contrast, zoom, screen reader names |
-| `/production-pass look` | Spacing, alignment, anything cheap or crowded: a report, not a redesign |
-| `/production-pass fix 1 3 5` | Makes those findings, then tests each again |
-
-Add what to look at: `/production-pass stress the checkout`. Or ask in plain words: "do a production pass on the dashboard", "would a new person get this?", "try to break the booking form".
-Use test data: it presses, types and saves.
-
-`node scripts/scan.mjs <url>` runs the short scan and takes the pictures (it needs `playwright-core` and Chrome, and uses `axe-core` if it is there). The scripts read the page you point them at and write only
-to the folder you name; they send nothing anywhere. site-scan.mjs also opens the page's outside links, to see whether they still work. `tests/run.mjs` runs the scripts on pages with planted
-faults, and on a clean page where they must find nothing.
+A [map of the kinds of test](references/test-map.md) is on trial. It has not been shown to help yet.
 
 ## Credits
 
