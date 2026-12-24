@@ -11,12 +11,14 @@ at and 7 half looked at. Finishing it found ten faults in things people see ever
 
 1. **Take the list from the drawing code, not from memory.** Every kind it can draw, with the ones that only appear at a high level, or while work is running.
 2. **Ask for the hook at the start.** `scene-scan.mjs` needs `window.sceneCheck` (kinds, states, a way to aim the camera; described at the top of the script), in a
-   development build only. Without one the scene cannot be checked: say so in the first message, not in the report.
+   development build only. Without one the scene cannot be pictured: say so in the first message, not in the report.
 3. **Make the rare things appear.** The hook stands one of every kind up on a copy of the data, and holds a job half way, so that what only shows during work can be seen.
-4. **Run it at the screen density people have:** `node scripts/scene-scan.mjs <url> --out <folder> --size 1920x1000 --scale 2`. One sheet for each kind, close and far, every
-   state side by side; the home view in each state. Most faults show side by side and in no single picture: snow on some roofs and not on others, boards black in lit
+4. **Take the pictures, at the screen density people have:** `node scripts/scene-scan.mjs <url> --out <folder> --size 1920x1000 --scale 2`. One sheet for each kind, close and far, every
+   state side by side; the home view in each state. **It makes pictures to look at and judges nothing:** its own flags found nothing on a real app and are gone, while looking at the
+   sheets found a board that was black at night. It starts Chrome with the graphics card (`--use-angle=d3d11` on Windows); a browser you start yourself needs the flag too, or a run takes
+   many minutes. Look also from the view people open on: can what is meant to be read be read from there? Most faults show side by side and in no single picture: snow on some roofs and not on others, boards black in lit
    rooms, a building with lit windows and dark rooms.
-5. **Look at every sheet, and write in the record's "Scene" table what you saw.** A cell that says "pictured, not looked at" is empty. **The pass is not finished while one is,**
+5. **Look at every sheet, and write one line for each kind: what you saw, or "not looked at".** A picture is not a look. **The pass is not finished while one is,**
    unless it says why. At the closest zoom look also at what is beside the thing: a corner past its kerb, a paler patch of road, a trophy that reads as a golf tee.
 6. **Judge motion by its numbers, with no picture taken meanwhile:** `--motion 8`. A screenshot can hold the page up for half a second, and the stall reads as a fault in the motion.
 7. **Measure a frame before and after:** `--cost`, the same view, a few minutes apart, nothing else running. A difference inside the spread is not a change.
@@ -117,5 +119,4 @@ screws drawn just as brightly, so people pressed the decoration. The outline rou
 so three sides were cut off by the picture's edge and the fourth ran through its feet; another cut through the bracket
 of the part it marked.
 Fix: one thin outline at rest on every part that can be pressed, dashed where a part is missing; everything else dimmed;
-all outlines in one layer on top, each on its own part's edge. smooth-scan.mjs, `outlines`; layout-scan.js, `cut` and
-`pictures`.
+all outlines in one layer on top, each on its own part's edge.

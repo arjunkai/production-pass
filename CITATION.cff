@@ -1,10 +1,14 @@
 cff-version: 1.2.0
 message: "If you use production-pass in your work, please cite it as below."
-title: "production-pass: an Agent Skill for production-standard interface passes"
+title: "production-pass: an Agent Skill that uses your app like real people do"
+abstract: >-
+  Uses your app like real people do, finds what breaks, and fixes it.
+  Version 3.0.0 no longer designs and drops the scans that found nothing real. That rests on one app, checked once
+  with the skill and once without it, and on five small blind rounds; the README gives the figures and the limits.
 authors:
   - family-names: Bansal
     given-names: Arjun
-version: 2.0.0
+version: 3.0.0
 date-released: 2026-12-23
 license: MIT
 repository-code: "https://github.com/arjunkai/production-pass"
@@ -16,5 +20,4 @@ keywords:
   - usability
   - accessibility
   - WCAG
-  - heuristic evaluation
-  - design review
+  - usability testing

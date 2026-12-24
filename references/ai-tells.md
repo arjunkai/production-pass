@@ -23,7 +23,7 @@ production apps do instead, and a quick test.
 **Emoji as icons.** Emoji in buttons, headings, nav and list bullets ("🚀 Launch", "✅ Done").
 - Cheap because: emoji render differently on every OS, clash with the type, and say "no icon set
   was installed" [StrictThemes].
-- Production apps: one icon set, one stroke weight, or no icon (see assets.md). Emoji only where
+- Production apps: one icon set, one stroke weight, or no icon. Emoji only where
   users write them (messages, reactions).
 - Test: search the source and the strings file for emoji outside user content.
 
@@ -49,7 +49,7 @@ glowing round buttons and cards.
   preset tinted with the accent [NN/g glassmorphism; StrictThemes].
 - Production apps: blur only on overlays that float over content (macOS sidebars and menus),
   opaque enough to keep text at 4.5:1; neutral, small shadows.
-- Test: run the contrast scan; search for `backdrop-filter` and coloured `box-shadow`.
+- Test: run axe-core; search for `backdrop-filter` and coloured `box-shadow`.
 
 **Everything rounded and shadowed.** Every element a pill or a large-radius card with a soft
 shadow.
@@ -92,14 +92,14 @@ the page underlined in the brand colour.
   nothing. An owner called them "random red lines".
 - Production apps: body links underlined in a quiet version of the text colour, stronger on hover;
   the current tab marked with one line in the text colour; the accent kept for one job.
-- Test: layout-scan.js, `accentLines`. Look at each one that is not a link: an error field or a brand rule is fine.
+- Test: list the coloured lines. Look at each one that is not a link: an error field or a brand rule is fine.
 
 **Default type everywhere.** One default family at near-identical sizes (14, 15, 16 px), or
 monospace to look "technical".
 - Cheap because: no type scale was chosen [StrictThemes; Impeccable].
 - Production apps: a type scale with clear steps; the system font or one well-made family for the
   interface; monospace only for code and aligned data.
-- Test: layout-scan.js, `sizes`. Two sizes for the same role is the fault. Close sizes alone are not: all of twelve
+- Test: list the text sizes in use. Two sizes for the same role is the fault. Close sizes alone are not: all of twelve
   excellent sites measured had some.
 
 **Decorative charts and stats.** A sparkline or ring that shows nothing a user needs, "hero

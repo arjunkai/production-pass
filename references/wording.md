@@ -2,7 +2,8 @@
 
 Read every string a user can see: navigation, page titles, headings, labels, buttons, menus,
 tooltips, placeholders, empty states, errors, confirmations, messages, and text that appears only
-in a state (loading, offline, selected). For standard names of common controls, see
+in a state (loading, offline, selected). Pictures of the app inside the app are part of its words, and
+go stale: compare each with the app as it is today. For standard names of common controls, see
 [app-standards.md](app-standards.md), section 1.
 
 ## Contents

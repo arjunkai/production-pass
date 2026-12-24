@@ -258,7 +258,7 @@ first: reading a list of old faults first makes you look for those.
     button to the full profile. The team's name led nowhere and the panel said nothing about
     the person.
     Fix: the team's name as its link with its colour chip; a portrait, the role and a
-    one-line description before the button (signifiers.md, section 7). One emphasis a line.
+    one-line description before the button. One emphasis a line.
 
 52. **An input that ends a mode is never thrown away.**
     Case: after two idle minutes the scene went into a watch mode by itself, and the first press
@@ -394,8 +394,8 @@ first: reading a list of old faults first makes you look for those.
 70. **A bar lines up with the content under it at every width.**
     Case: a section menu had its own side padding while the content sat in a centred column. They
     matched at 1366 px and were 532 px apart on the owner's 2560 px screen.
-    Fix: put the bar's contents in the same centred container as the page. Run layout-scan.js at the
-    widest size first.
+    Fix: put the bar's contents in the same centred container as the page. Look at the widest
+    size first.
 
 71. **A finding from an earlier run is not lost in a later one.**
     Case: one run reported the menu in lesson 70. A later run, at smaller sizes, did not. The fixes
@@ -433,7 +433,7 @@ first: reading a list of old faults first makes you look for those.
     Case: moving over a drawing brightened the whole circuit board each time the pointer passed between
     two parts, so it flashed.
     Fix: mark with an outline, not a filter over a large area, and wait about 70 ms before marking, so a
-    pointer passing through sets nothing off. state-scan.mjs, `flashes`.
+    pointer passing through sets nothing off.
 
 78. **A picture and its list light up together.**
     Case: pointing at a part of a drawing outlined it there, while its row in the list beside it changed
@@ -450,7 +450,7 @@ first: reading a list of old faults first makes you look for those.
     Case: opening one row closed the row above, so the row being pressed slid away; in another list the
     chosen title turned bold, wrapped, and pushed everything down 21 px.
     Fix: show the short detail in every row, keep one text weight, and mark the choice with a fill or an
-    outline. state-scan.mjs, `jumps`.
+    outline.
 
 81. **A recommended video is compared, not just found.**
     Case: a course's main videos had been chosen from their descriptions. Four of 13 came from channels with 2,000 to
@@ -466,11 +466,11 @@ first: reading a list of old faults first makes you look for those.
 83. **A setting a page cannot keep across a font swap moves the page.**
     Case: text width was set in `ch`, which is the width of a zero in the current font. When the web font arrived every
     paragraph changed width and the page jumped: 0.256 on a phone, where 0.1 is good.
-    Fix: set reading width in `em`; give the web font a fallback matched to it (`size-adjust`). smooth-scan.mjs, `shifts`.
+    Fix: set reading width in `em`; give the web font a fallback matched to it (`size-adjust`). load-scan.mjs.
 
 84. **`66ch` is not 66 characters.**
     Case: paragraphs capped at 66ch ran to 102 characters, because a zero is wider than most letters.
-    Fix: count a drawn line. layout-scan.js, `longLines`.
+    Fix: count a drawn line.
 
 85. **A row with a checkbox ticks wherever it is pressed.**
     Case: pressing the price, or the gap between the box and its words, did nothing.
@@ -492,7 +492,7 @@ first: reading a list of old faults first makes you look for those.
     Case: a lesson's source and video links replaced the lesson, so checking a source meant finding the way back.
     Fix: on a course, a guide or a form, links to other sites open in a new tab and say so, with a small arrow and
     words for screen readers; links within the site never do. Usability guides disagree about new tabs elsewhere
-    (NN/g advises against them), so ask the owner once and make every link follow. layout-scan.js, `outside`.
+    (NN/g advises against them), so ask the owner once and make every link follow.
 
 90. **A long video can be used in part.**
     Case: no short video explained training well from a maker people trust. An hour-long talk by a leading researcher

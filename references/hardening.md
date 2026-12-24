@@ -1,9 +1,9 @@
 # Hardening: what a working app does when things go wrong
 
-A production pass makes pages look and read right; a hardening pass makes them hold up when the
-user does something drastic, slow, repeated, odd or by mistake. Run it on every surface after the
-look and wording checks. Each check is a rule, the case that shows it, and the fix. Where another
-reference goes deeper it is named.
+What to do to an app before its users do it: something drastic, slow, repeated, odd or by mistake.
+**All of it is done by hand:** the scripts that once tried parts of it tested nothing on a real app,
+while written checks like these led to about 71 of the 125 faults its later testers brought.
+Each check is a rule, the case that shows it, and the fix.
 
 Sources: NN/g, "Confirmation Dialogs Can Prevent User Errors (If Not Overused)" and "Error-Message
 Guidelines"; Apple HIG, Alerts; GitHub Primer, ConfirmationDialog; Atlassian Design System, modal
@@ -42,7 +42,8 @@ its action. (Case: a reason box left over from "Reject" rejected something that 
 still there. (Case: choosing the other option deleted it.)
 
 **5g. "Save your changes?" with a wrong value in the form.** Put one in, leave, press Save. The person stays, the error is in view and has the focus.
-It never closes, saves nothing and says nothing. save-scan.mjs does this. (Case: the wrong field was off the screen.)
+It never closes, saves nothing and says nothing. (Case: the wrong field was off the screen.) And that Save does no more than the form's own button would: it
+does not start or lock what the button refuses.
 
 **5d. Undo reaches everywhere.** Undo, then look at every place the thing appeared: lists, counts, totals, badges, pictures.
 
@@ -83,24 +84,35 @@ selected on page 1 could be deleted from page 2, where nothing was ticked and th
    answer is in. When the answer arrives it replaces the empty state in place.
 **7a. The same form in two windows.** Change one field in each and save both. Each save keeps the other's change, or says it cannot.
 (Case: saving one field put back three old ones.) Then type in one and save in the other: the typing is still there. (Case: the form was
-built again from its saved value, and what was being typed vanished.) save-scan.mjs does both.
+built again from its saved value, and what was being typed vanished.)
 
 **7b. The second press of a double press lands somewhere.** Look at what stands under the pointer after the first. A button whose words change in
 place ("Clear all" becomes "Reset") does both, and in a dialog the second press goes through to what is behind it. The new button rests for
-half a second, or stands elsewhere. press-scan.mjs does this. "Show" and "Hide" in one place is fine.
+half a second, or stands elsewhere. "Show" and "Hide" in one place is fine.
 
 **7c. The list changes under a half-made choice.** Start something on a row (drag it, edit it, open its menu), then add, remove and reorder rows from another
 window. What was started stays with its own row, or says that the row has gone. (Case: a half-made order became the next one in the
 list without a word.)
 
-**7d. A list that grows at its top holds still.** Rows never move under a still pointer: "Show 2 new" waits above them, in space kept for it. press-scan.mjs
-watches for it; a list that only a server fills needs a look by hand.
+**7d. A list that grows at its top holds still.** Rows never move under a still pointer: "Show 2 new" waits above them, in space kept for it.
 
 **7e. Two things that take turns.** Stop something just as it ends by itself, or answer a question about a thing that has just finished. The question closes and
 says what happened. (Case: it stayed open, and the answer did nothing.)
 
+**7f. A result belongs to its inputs.** After a result, an estimate or a preview is shown, change every input it was made from, one at a time: it is made again, or
+cleared. (Case: an estimate still named what had been unticked since.)
+
+**7g. A warning goes when its cause goes, and only then.** Take the cause away: the warning clears. Clear it by its button with the cause still there: it says so, or
+comes back. (Case: "Open again" opened something that the next check closed.)
+
 8. **A disabled control is solid and quiet, never dashed or faded past reading**, and the reason it
    is disabled is next to it in words, or the control stays enabled and explains on press.
+**8a. For every new refusal, name the honest person it stops, and their way out.** A disabled button, a "not allowed", a stricter check: who meets it without doing
+anything wrong, and what do they press next? (Case: results before the start date were refused, and whoever had really started early could neither log one nor move the date.)
+
+**8b. Every choice offered leads somewhere the page can show.** Pick each one in a list, and one that will be refused is marked before the press. (Case: someone moved to a
+place that this view hides, and was gone from every page.)
+
 9. **Save is disabled until something changed** (Vercel, GitHub settings), and enabled the moment
    it does.
 
@@ -110,7 +122,7 @@ says what happened. (Case: it stayed open, and the answer did nothing.)
     characters, range; a pasted value with spaces or line breaks.
     **Type the wrong thing into every number and date field:** letters, a minus sign, a plus sign, a
     comma, a decimal with a point and with a comma, an impossible date, a number far too large, nothing at all.
-    field-scan.mjs does this. **Then a very long line in every field: save it, open it again, and count what was kept** (save-scan.mjs). Case: 300
+    **Then a very long line in every field: save it, open it again, and count what was kept.** Case: 300
     letters became 80 with no message. **What a field shows is what was typed, or a sentence says why not.** A person who types 3.5 or 3,5 hours
     means three and a half: read both. If only whole numbers will do, keep what they typed and say "Use whole hours, such as 3". Never
     drop the point and save 35. Case: in a budgeting app, letters
@@ -129,7 +141,7 @@ says what happened. (Case: it stayed open, and the answer did nothing.)
     each (app-standards.md, section 5). An error says what happened and what to do; an empty state
     says what will fill it.
 **13a. A failed refresh is not an empty result.** Load the page, then break the next refresh. The last good figures stay,
-with their age and "Couldn't update". A failure never reads as "No data", and missing data never takes a warning colour.
+with their age and "Couldn't update". Stop the server for 2 s and for 30 s, on every page: the short stop is quiet, the long one says what is lost. A failure never reads as "No data", and missing data never takes a warning colour.
 
 **13b. The answers a server gives besides yes.** Not signed in any more: the work stays, and after signing in the person is back where
 they were. Not allowed: the page says so and who can change it, instead of a control that fails when pressed. Too many
@@ -159,6 +171,9 @@ what is not allowed is never complete. (Case: one was got round three times, onc
 **13h. A new version arrives while the page is open.** For an app that serves its own built files: open it, build it again, then press something and reload. The old
 page keeps working or asks for a reload. It is never blank. Do this before every release. (Case: a blank page and no message.)
 
+**13i. A heavy page, hidden and brought back.** For a 3D view, a video or a very long list: how much memory does a hidden window keep, and how long until it answers again? Give
+back what is large and quick to make again. Open it once with no graphics card too.
+
 14. **Long and odd text**: a 120-character name; an email or address with no break points;
     emoji, including joined ones (a family, a flag) and letters with their accent typed as a
     second character; right-to-left text (Arabic, Hebrew) mixed with numbers; CJK; numbers in
@@ -169,7 +184,8 @@ page keeps working or asks for a reload. It is never blank. Do this before every
     `word-break: break-all`), logical margins (`margin-inline-start`) and `Intl` for numbers,
     dates and plurals.
 15. **A change the app makes by itself is said once** (it fell back to a lighter view, a limit
-    stopped something), with a way to close it and a way back.
+    stopped something), with a way to close it and a way back. **For each notice that stands on every page,** ask
+    what is lost without it, and which one page it belongs to.
     **Reload and go Back in the middle of every flow**, and right after finishing it. A half-filled form
     comes back, a placed order still shows, and nothing invites the person to do it twice.
 16. **A failure of one part never blanks the page**: a boundary round each independent part, and

@@ -8,9 +8,9 @@ from apps, so this file says what changes. It rests on one full test (a course a
 
 | Page | Load | Skip unless it applies |
 |---|---|---|
-| Guide, article, docs | wording, data-display (if it has figures), ai-tells, signifiers | hardening sections 1 to 3 and 5, scene lessons |
+| Guide, article, docs | wording, data-display (if it has figures), ai-tells | hardening sections 1 to 3 and 5, scene lessons |
 | Course or lessons | the same, plus app-standards section 5 (progress, place and history) | scene lessons |
-| Product or pricing page | wording, data-display, ai-tells, assets | scene lessons |
+| Product or pricing page | wording, data-display, ai-tells | scene lessons |
 | Shop, sign-up, checkout | all of hardening | scene lessons |
 | Local business, club, charity | wording, and section 4b below | scene lessons, most of ai-tells |
 | Repository page | repo.md | most of the rest |
@@ -74,7 +74,12 @@ map that never drew and a page whose own content began below a full screen of ph
   (scenes.md). Movement stops within five seconds.
 - Product names in plain text are fine. Do not copy a company's logo into artwork without checking its
   brand rules.
-- Photos and thumbnails have enough pixels for the size they are drawn at (layout-scan.js, `blurry`).
+- Photos and thumbnails have enough pixels for the size they are drawn at.
+
+**The logo** (icon-scan.mjs, or `scan.mjs --site`, does what can be measured; not part of the newest test).
+- The name or logo is at the top left and leads home. In a test with 128 people on four sites, logos there were remembered far more often (NN/g).
+- Tab icon: square, larger than 48 px, clear at 16 px on a light and a dark tab, with a PNG or ICO beside an SVG. Home screen: 180 px. A shared link has a picture.
+- **No logo, or a weak one, is a finding, never a silent new logo.** Until the owner decides, use the name in the site's own font.
 
 ## 6. Courses
 

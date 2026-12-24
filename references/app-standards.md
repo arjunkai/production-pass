@@ -126,19 +126,19 @@ pass record, with the method that settled it.
 
 ### What matters most is easiest to reach
 
-The checks above ask whether each thing is where people look. This asks whether the right things are easy. Once for the whole app, before any fix, fill
-the record's "Features" table:
+The checks above ask whether each thing is where people look. This asks whether the right things are easy. Once for the whole app, before any fix, write
+a table of its features:
 
 1. **List the main features,** the ones in menus and Settings too. For each: how often it is used, by whom, and what it costs them if it is missed. Usage data settles
    this if there is any; then the owner; otherwise it is a guess, and says so. Show the owner the order and ask them to correct it.
-2. **Say how each one stands now:** presses from the page people arrive at, and how much it draws the eye. The scan's `stands out most` line gives the
-   loudest controls; a fill, size and place on the first screen are measured, pictures and movement are not.
+2. **Say how each one stands now:** presses from the page people arrive at, and how much it draws the eye. Its fill, its size
+   and its place on the first screen.
 3. **Compare the two orders.** Each mismatch is a finding: used daily and two presses down in "More"; used once, and the loudest button on the page. Raise one,
    quieten the other. Something rare and dangerous stays low, however much it matters.
 
 Often used means easy to reach. Rare but vital (an emergency number, export, cancel) means easy to **find**: one plain name, in the place people look first.
 
-**Then three to five whole jobs, from arriving to finished,** across every page they touch, in the "Jobs" table. Give a fresh agent, who has not read the code
+**Then three to five whole jobs, from arriving to finished,** across every page they touch. Give a fresh agent, who has not read the code
 or your findings, the job in the user's words and a browser. Before each press it says where it would look and what it expects. Write where it looked
 first, its presses, wrong turns and stops, against the fewest presses that would do. A wrong first look is a finding about a name or a place. A simulated user finds what is hidden or confusing. It does
 not know what real people care about: say so, and recommend watching a few.
@@ -216,7 +216,7 @@ page, the owner's favourite was the one that did this.)
 - Keyboard: Tab between controls, arrow keys within a menu, tab list or list.
 
 **Lists and tables.** Sort every column both ways: priority, status and size sort by rank, not by letter. Show the
-  number of results and update it when filtered. table-scan.js.
+  number of results and update it when filtered.
 - A list on a summary page is capped (often 5 to 10 rows) with "Show all" to the full list.
 - Numbers right-aligned with tabular figures; text left-aligned; the header row sticks when the
   table scrolls. For figures, verdicts and statistics, see data-display.md.
@@ -226,7 +226,7 @@ page, the owner's favourite was the one that did this.)
 first ("10 min late, leaves 15:40"), in words as well as colour. Gatwick's flight board has a status on every row; CalMac puts a coloured
 strip on each route's card.
 - A bar across the whole content is only for what affects everything. One line: a symbol, a few bold words, a link to the detail
-  (CalMac, BC Ferries). It is as wide as what it sits on (layout-scan.js, `notices`).
+  (CalMac, BC Ferries). It is as wide as what it sits on.
 - The point comes first and the reason after it. Never a paragraph in a box. (Case: a delay was told in three sentences, in a box that
   stopped two thirds of the way across the timetable it was about; "10 to 25 minutes" was in the second sentence.)
 - When all is well, say little. (Opened 2026-12-23. No airline's own page could be read.)

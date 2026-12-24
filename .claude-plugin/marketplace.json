@@ -1,6 +1,6 @@
 {
   "name": "production-pass",
-  "description": "The production-pass skill: production-standard interface passes for web apps.",
+  "description": "Uses your app like real people do, finds what breaks, and fixes it.",
   "owner": {
     "name": "Arjun Bansal",
     "url": "https://github.com/arjunkai"
@@ -9,7 +9,7 @@
     {
       "name": "production-pass",
       "source": "./",
-      "description": "Finishes a web app or website, then checks that it holds up."
+      "description": "Uses your app like real people do, finds what breaks, and fixes it."
     }
   ]
 }

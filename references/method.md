@@ -1,7 +1,7 @@
 # The method in detail
 
-Load this for `look`, for a pass over a whole app, or when a finding needs more than SKILL.md says. **Not before designing a page:** in blind tests the owner
-preferred, six times of six, pages designed without these rules (SKILL.md, step 1). Use them to find what is wrong, not to decide what a page should be.
+Load this for `look`, for a check over a whole app, or when a finding needs more than SKILL.md says. Use it to find what is wrong, not to decide what a page
+should be: in the last two blind rounds the owner preferred pages made without these rules, six times of six.
 
 ## Before you start
 
@@ -30,7 +30,7 @@ preferred, six times of six, pages designed without these rules (SKILL.md, step 
   first message whether the app follows a published method, standard or guideline, and where it
   is written down. A proposal that changes a figure's format, a test or a claim on screen is
   checked against the method first and names the rule it follows. Text on screen that
-  contradicts the documented method is severity 3 at least; a place where the docs and the code
+  contradicts the documented method gives a wrong answer (A); a place where the docs and the code
   disagree is a finding of its own (lessons.md, 67 and 68).
 - **Run it without side effects.** Read the app's entry point before starting it: an installer or
   launcher may write the registry, make shortcuts, open windows or check for updates. Point its
@@ -45,7 +45,7 @@ preferred, six times of six, pages designed without these rules (SKILL.md, step 
   made, is it the original and not an "improved" copy, what does every file do (programs, install steps and a
   bundled `node_modules` are warnings), and which exact version did you read.
 - **When the pass may change nothing** (the user asked for proposals only, or it is someone
-  else's app), the ledger and the scores go in the report instead of the repository.
+  else's app), the ledger goes in the report instead of the repository.
 - **Read full sources, never snippets.** Before relying on a source (one the page cites, a pattern
   you will copy, a competitor, a paper) open it and read all of what matters: the whole page, the
   whole catalog, the full PDF, the full transcript of a video you recommend. A search result only
@@ -59,16 +59,12 @@ preferred, six times of six, pages designed without these rules (SKILL.md, step 
 
 ## The loop, for each page
 
-**A pass over a whole app fills a longer record** (`scan.mjs --app`): its features, jobs, sections and actions. "First", "Features" and "Choices" come before
-any fix, and the next scan waits for them; `--anyway "reason"` goes past, and the reason is reported.
-
-**The actions table asks what can go wrong with each.** A screen can look right and its action still fail. Add what the
+**List the actions, and ask what can go wrong with each.** A screen can look right and its action still fail. Add what the
 code has and the first screen does not show (its routes, its server actions). For each: what it needs (a key, a service, money,
 another record), with that broken or missing; pressed twice, and in two windows; Back in the middle, and undone; the list changed or the thing
 ended while you were in it, and your mind changed.
 
-**Spend on looking, not on reading twice.** Three scans are enough for a page: one before, one after the fixes at the owner's size and the phone
-(`--sizes`), looking only at the pictures that changed, and one at the end. Make the fixes in one or two batches, not one at a time.
+**Spend on using and looking.** Two scans are enough for a page: one before, one at the end. Make the fixes in one or two batches, not one at a time.
 
 ### 0. The whole page first
 
@@ -82,25 +78,24 @@ Do this before looking for faults.
    - **Room:** text cut off or squeezed while the margins are empty; pictures smaller than they deserve. Widen or enlarge. Do not answer
      "it does not all fit" by shrinking rows, gaps or text.
    - **Too much:** what could go, and nobody would miss?
-3. **Open one well-made page of the same kind at the same size** (`--beside`). Write three things its first screen does better.
+3. For `look`, open one well-made page of the same kind at the same size. Write three things its first screen does better.
 4. For a whole app: **is what matters most the easiest to reach?** Rank its features by use and importance, set that against what stands out and
    how many presses each takes (app-standards.md, section 3). Each mismatch is a finding.
 5. **Then do section 12,** and after it 1 to 11. Section 12 comes early because it finds the costliest faults: on its first real use it found a $19,500
    PC labelled "Best for most" on a page whose own source recommended a $5,499 one.
 
-A change to the frame is a finding like any other: propose it with a picture or a sketch. If the user has said to go ahead, make it. Ask when it changes the
-brand, removes content or cannot be undone.
+A frame that needs changing is a finding: say what holds the page back, and that a redesign is asked for plainly, without this skill.
 
 ### 1. Capture
 
-Run `node scripts/scan.mjs <url>` first: every size, every theme, the phone, and pictures of the page to its end.
-Read its list, then look at its pictures. On a website, run site-scan.mjs over its main pages too. If the window
-does not scroll, the page scrolls inside a panel: scroll that.
+Run `node scripts/scan.mjs <url>`: every size, every theme, the phone, and pictures of the page to its end.
+Then look at its pictures. On a website, run site-scan.mjs over its main pages too. If the window does not scroll, the page scrolls inside a
+panel: scroll that.
 
 - **Capture states, not just rest.** Hover a row, focus a field with the keyboard, open each menu
   and select, select a filter, show an empty list, force an error, paste a long name.
 - **The console and the network are findings of their own.** The scan lists errors at load; watch both while you use the page.
-- **After a fix, nothing is gone that was not meant to go.** `scan.json` keeps the page's links, controls and fields (`wiring`).
+- **After a fix, nothing is gone that was not meant to go.** Run wiring-snapshot.js before and after: links, controls, fields.
 - **Check a suspicious capture before calling it a bug.** A page caught mid-transition or while data loaded looks like
   one. Reproduce it twice, or by hand, first.
 
@@ -128,9 +123,9 @@ Go through the page against [app-standards.md](app-standards.md):
 
 ### 3. Look
 
-The scan measures what the eye lets through. It cannot judge, so look at every picture as well.
+No script judges this: the ones that tried printed over a hundred lines about one app's layout, none of them real. Look at every picture.
 
-**Then go section by section.** The scan's `sections` list is the inventory: every header, block, list,
+**Then go section by section.** The scan's `sections` line is a start on the inventory: every header, block, list,
 card group and footer on the page. Capture each one by itself at the owner's size and write one line
 for it, even when the line is "nothing". For each:
 
@@ -182,10 +177,8 @@ Go through [references/ai-tells.md](ai-tells.md): emoji as icons, an icon on eve
 heading, purple gradients and gradient text, glows and glass, cards inside cards, everything
 rounded and shadowed, badges everywhere, sparkle marks, a marketing hero on a tool, too many
 colours, decorative stats, filler copy, and the functional gaps generated screens hide. Each has a
-quick test. Fix by removing first: an element stays only if it carries meaning. When something
-must be added or replaced (an icon set, a font, an image, a component library), pick it from
-[references/assets.md](assets.md): one icon set at one weight, one type family, real
-images or none, and library defaults replaced by the app's own tokens. Note each asset's licence.
+quick test. Fix by removing first: an element stays only if it carries meaning. What must be added
+matches what is there: the same icon set, type and tokens. Note each asset's licence.
 
 ### 5. Patterns from production apps
 
@@ -245,10 +238,8 @@ text, and a "where would you look for X?" walk-through on the running app.
 
 ### 9. Interactions
 
-The scans find what a screenshot cannot: areas that flash, things that jump or slide off the pointer, rings and
-outlines cut off or covered, content that moves while loading. Look at the picture saved for each ring. Report a
-move while loading only if it happens twice. Then try every interaction for real, by pointer, by keyboard and by
-touch.
+Report a move while loading only if it happens twice. Then try every interaction for real, by pointer, by keyboard and by
+touch: areas that flash, things that jump or slide off the pointer, rings and outlines cut off or covered.
 
 - **Say what can be used before anyone points at it.** Everything that can be pressed carries one mark at rest that
   nothing else has: an outline, a fill, the link style. In a picture, a map or a chart, quieten whatever cannot be
@@ -288,8 +279,8 @@ Walk the page's main task once as each, and write what stopped them:
 - **Someone with odd data or doing odd things**: the long names and empty lists of hardening.md,
   a double press, Back in the middle of a flow.
 
-**For a whole app, then whole jobs,** three to five, across every page they touch: a fresh agent says where it would look first, then does each one. Fill
-"Jobs" (app-standards.md, section 3).
+**For a whole app, then whole jobs,** three to five, across every page they touch: a fresh agent says where it would look first, then does each one
+(app-standards.md, section 3).
 
 At each decision on the way, count the options the person must weigh at once (not a list they
 scan): more than about four is a finding unless the page helps them choose (Cowan 2001). This is a cognitive
@@ -297,11 +288,10 @@ walkthrough (Wharton et al. 1994); it does not replace watching real users.
 
 ### 11. Colour and readability, in every theme
 
-- **Measure, don't guess.** scan.mjs measures every visible text, over pictures too, against WCAG AA: 4.5:1 for text,
-  3:1 for large text (24 px, or 18.66 px bold) and for the edges of fields and other controls. Fix until the list is empty
-  or each row left is explained in the record.
+- **Measure, don't guess.** axe-core, through scan.mjs, against WCAG AA: 4.5:1 for text, 3:1 for large text (24 px, or 18.66 px bold). By
+  hand: text over pictures, and the edges of fields and other controls (3:1). Fix or explain each row.
 - **Check what the scripts cannot.** Focus rings, hover and selected
-  states (open them, then run the scan again), charts, and disabled controls (exempt from the
+  states (open them and look), charts, and disabled controls (exempt from the
   ratios, but they must still read as disabled).
 - **Light is not dark inverted.** In a dark theme, raised surfaces and fields get lighter. In a light theme, surfaces
   separate with borders and soft shadows. Pure black on pure white, or the reverse, glares: soften one end.
@@ -339,14 +329,13 @@ If every row is something a rule in this skill already names, you have not done 
 - **Number the findings so they can be answered in one line.** Each has what is wrong, why it
   matters, the fix with the pattern it follows, and what happens if it is left; the user can then
   reply "do 1, 3 and 5".
-- **Propose, then fix** (ground rule 3). Then recapture the same sizes and themes and compare with the first
+- **Propose, then fix** (ground rule 2). Then recapture the same sizes and themes and compare with the first
   capture. Close each finding with one verdict from that comparison: verified, not verified, or inconclusive (with what would settle it); a fix that
   only looks right in the code is not verified (Cursor team kit, "verify-this").
 - **Fix the system, not the instance.** A wrong spacing everywhere is a token; a wrong button
   everywhere is the shared component. One-off overrides are how unevenness starts.
-- **Small faults get small changes; a weak layout gets a new layout.** Restyle to fix a detail. Rearrange
-  when section 0 says the page is wasting its space or hiding what people need. If the page's idea itself
-  is wrong, say so and recommend the redesign rather than patching around it.
+- **Small faults get small changes.** If the page's idea or its layout is wrong, say so and recommend asking for a redesign, rather than
+  patching round it.
 - **Every changed line answers an approved finding.** Mention what else you notice; don't fix
   it unasked. A finding the user declined goes in the ledger with why, and is not raised again
   unless the page changes.
@@ -357,38 +346,36 @@ If every row is something a rule in this skill already names, you have not done 
 - **Drop nothing between runs.** When there is more than one list of findings (an earlier pass, a second
   reader), merge them and close every number: fixed, declined or no longer true. Never work from
   only the newest list.
-- **Compare by measurement.** Run `node scripts/delta.mjs <before> <after>`. Put back or explain every line. **"Fuller" is a question:** for each
-  thing added, what does this person now do faster? Without a good answer, take it out and give the room back.
-- **Then a fresh reader, before the user looks.** Give a new agent the captures, the page and rubric.md, never your
-  findings, and ask for faults as well as scores. Fix what it finds and run delta.mjs again. No other single step
-  has found more.
+- **Then someone new, before the user looks.** Give a new agent the page and its job, never your findings. Fix what it finds.
 - **Side by side, at a glance.** Put the first capture and the last one next to each other at the owner's
-  size. Is the later one as calm as the first, or calmer? If it is busier, take things out until it is not.
+  size. Is the later one as calm as the first, or calmer? If it is busier, take things out until it is not. delta.mjs can put figures on it.
 - **Three tries at one fix, then ask the owner.**
+
+## What was never looked at
+
+test-map.md says which kinds of test were done, and how far (a trial). For its first line, parts, a list read from the code of everything that can be shown or pressed says what was missed.
+Tried by hand on one app only. **Seen and pressed is not the same as right:** a control was seen, pressed, and still the wrong kind of control.
 
 ## The ledger
 
 Keep the coverage ledger in the repository and update it as you go, not at the end (in the report, when the pass may
 change nothing). Templates
 are in [ledger.md](ledger.md):
-surfaces with dates and scores, features with what backs them, what the owner called good (never changed
+surfaces with dates, features with what backs them, what the owner called good (never changed
 by a pass), and a record of each pass.
 
 Never call a surface done if it has no row, or if any of its passes predates its last change.
 
-Which features need research behind them is in ledger.md, section 3.
+Which features need research behind them is in ledger.md, section 2.
 
 ## Finishing
 
-End with the short report in ledger.md section 6: the grade (rubric.md, section 6), surfaces passed and never checked, features
-with nothing behind them, what was tested by hand and at which sizes, and what is left, with your recommendation. Then
-close any browsers, dev servers or test windows you started.
+End with the report in SKILL.md, and for a whole app the ledger's (ledger.md, section 5): surfaces passed and never checked, features with nothing behind them, what was
+tested by hand and at which sizes, and what is left, with your recommendation. Then close any browsers, dev servers or test windows you started.
 
-Three habits for the report:
+Two habits for the report:
 
-- **Say what was not checked, and why:** the lines `record.mjs` prints, then a theme, a size or a source you could not read.
-- **Report the fresh reader's score beside yours,** and where they differ. It is the same kind of reviewer, so it
-  does not count as the independent evaluators the rubric asks for (rubric.md, section 8).
+- **Say what was not checked, and why:** the test map, then a theme, a size or a source you could not read.
 - **Say how each figure was got.** Every number in the report says whether it was measured on the
   running app, estimated from the code, or not measured. A timing (a load, a frame, a response)
   also gives how many runs, their spread and what limits it; a change smaller than the spread

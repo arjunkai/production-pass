@@ -1,7 +1,7 @@
 {
   "name": "production-pass",
-  "version": "2.0.0",
-  "description": "Finishes a working web app or website, then checks that it holds up: designs freely first, then finds and fixes only what is broken.",
+  "version": "3.0.0",
+  "description": "Uses your app like real people do, finds what breaks, and fixes it. New people first, then two windows, lost work, failing services and wrong numbers. It does not redesign.",
   "author": {
     "name": "Arjun Bansal",
     "url": "https://github.com/arjunkai"
@@ -15,7 +15,7 @@
     "accessibility",
     "wcag",
     "usability",
-    "design-review"
+    "testing"
   ],
   "skills": [
     "./"

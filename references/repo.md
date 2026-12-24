@@ -66,4 +66,4 @@ order matters more than length.
 - The wording pass of `wording.md`: plain, short, sentence case, no AI-sounding phrases, numbers
   over adjectives. The README is interface text.
 - What it claims is true today: supported file types, platforms, prices, privacy.
-- Add the front page to the ledger as a surface, scored like any other.
+- Add the front page to the ledger as a surface.
