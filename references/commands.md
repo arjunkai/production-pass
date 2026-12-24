@@ -35,7 +35,8 @@ An agent is one guess at a newcomer. Watching two or three real people is worth 
 
 ## stress
 
-hardening.md, by hand and in this order: things done twice and in two windows (7 to 7f), unsaved work and undo (1 to 5g), outside services (13 to 13i), odd input and forms (10 to 20). In the one
+hardening.md, by hand and in this order: things done twice and in two windows (7 to 7f), unsaved work and undo (1 to 5g), outside services (13 to 13i), odd input and forms (10 to 20), and for
+anything used on a phone or where the signal drops, 21 to 28. In the one
 app tried in full, unsaved work and undo had the highest share of the worst faults. It needs test data, and a stand-in for each outside service. No script does this: earlier versions had three that pressed, typed and
 saved, and on that app they tested nothing. On a site that is not the owner's, look, and do not press or submit.
 

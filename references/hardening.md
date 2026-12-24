@@ -221,7 +221,28 @@ an optional field it does nothing final. (Case: Enter in an optional field locke
 20. **Don't ask twice.** What the user already gave in the same flow is filled in or offered
     [WCAG 3.3.7], and help (contact, docs) sits in the same place on every page [WCAG 3.2.6].
 
-## 6. Recording it
+## 6. On a phone, or away from the desk
+
+For anything used where the signal comes and goes. Put a small stand-in between the page and its server that can go slow, drop the
+line, or do the thing and lose the answer: without one, none of this shows.
+
+21. **Open it, cut the connection, close it, open it again.** Does its main job still work? Does it say what is waiting to be sent?
+22. **Do things offline, then make the server refuse each one** (it ended, was deleted, was changed elsewhere). Is it said on the
+    screen, with what was refused and why, also when the person is on another tab? (Case: answers counted offline were thrown away
+    without a word, because the thing they were for had ended.)
+23. **Make the link slow (0.3 to 4 seconds) and tap fast.** Read the number at every tap, not only at the end: it never stands still
+    and never goes back.
+24. **Lose only the answer, not the request.** Is the thing saved once? Can it still be undone?
+25. **Change the same thing on another device while this one is offline.** The older change must not win. A phone's clock can be
+    wrong, so what it last saw is a better judge than the time.
+26. **Change the list while one item is open.** The item and its buttons must not move, or turn into another item under the thumb.
+27. **Paste a text longer than the field allows, and count what was kept.** `maxlength` cuts it without a word.
+28. **Double the letter size** and look at badges, tabs and anything of a fixed width.
+
+What a browser at phone size cannot tell: the keyboard over the buttons, the page opened from the home screen, a phone that slept.
+Say that these need a real one.
+
+## 7. Recording it
 
 Add a "Hardening" column to the ledger's surface rows: the lossy actions found and what each got
 (confirm, undo, neither and why), and the states tried by hand.
