@@ -524,7 +524,7 @@ first: reading a list of old faults first makes you look for those.
 
 96. **Real data finds what made-up data cannot.**
     Case: an app that points out cells in microscope pictures had every control pressed and over 1,500 tests passing, on
-    made-up pictures. On the first 83 real ones it missed the brightest clear spot in 12: real dim cells are grainy, and the
-    made-up ones were smooth. The rule at fault was listed as the app's own choice, so no source had ever tested it.
+    made-up pictures and a few public ones. On 83 of its owner's own it missed the brightest clear spot in 12: real dim cells are grainy, and the
+    made-up ones were smooth. The rule at fault was listed as the app's own choice, so no source stood behind it.
     Fix: ask for real data early, work on a copy, and look at the results by eye. Try the rules that are the app's own choice
     first. Then say exactly what the fault changes in results already made.
