@@ -1,0 +1,43 @@
+<!doctype html>
+<!-- The picture in the README. To make it again: open this at 1200 by 480, two dots to the pixel, and save it as before-after.png. -->
+<html lang="en"><meta charset="utf-8"><title>Before and after</title>
+<style>
+  * { box-sizing: border-box; margin: 0 }
+  body { width: 1200px; height: 480px; padding: 32px; background: #f4f4f2; color: #161616; font: 18px/1.45 "Segoe UI", system-ui, sans-serif; display: grid; grid-template-columns: 1fr 1fr; gap: 32px }
+  section { display: grid; grid-template-rows: auto 1fr auto; gap: 16px }
+  h2 { font-size: 22px }
+  .card { background: #fff; border: 1px solid #d9d9d6; border-radius: 12px; padding: 28px; align-content: start; display: grid; gap: 10px }
+  .card h3 { font-size: 22px } .card p { color: #555 }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; align-items: center }
+  .b { border: 1px solid #b9b9b5; border-radius: 8px; padding: 8px 14px; font-size: 16px; background: #fff }
+  .on { background: #161616; color: #fff; border-color: #161616 }
+  .main { background: #1d6b4f; border-color: #1d6b4f; color: #fff; font-weight: 600 }
+  .next { margin-top: 10px; border-left: 3px solid #1d6b4f; padding: 2px 0 2px 14px }
+  .next b { display: block }
+  .said { font-size: 18px; min-height: 80px } .said b { display: block; font-size: 15px; color: #555; font-weight: 600 }
+  svg { width: 18px; height: 18px; vertical-align: -3px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round }
+</style>
+<section>
+  <h2>Before</h2>
+  <div class="card">
+    <h3>Same-hour quotes for plumbers</h3>
+    <p>A priced reply to every job enquiry, sent within the hour.</p>
+    <div class="row"><span class="b">Mark to build</span><span class="b">Shortlist</span><span class="b">Shelve</span><span class="b">Reject</span></div>
+    <div class="row">
+      <span class="b on"><svg viewBox="0 0 24 24"><path d="M7 10v11H3V10zM7 10l4-8a3 3 0 0 1 3 3v4h6a2 2 0 0 1 2 2.300l-1.400 8a2 2 0 0 1-2 1.700H7"/></svg></span>
+      <span class="b"><svg viewBox="0 0 24 24"><path d="M17 14V3h4v11zM17 14l-4 8a3 3 0 0 1-3-3v-4H4a2 2 0 0 1-2-2.300l1.400-8a2 2 0 0 1 2-1.700H17"/></svg></span>
+    </div>
+  </div>
+  <div class="said"><b>What a new tester did</b>Pressed the thumb to keep the idea. It kept nothing and said nothing.</div>
+</section>
+<section>
+  <h2>After</h2>
+  <div class="card">
+    <h3>Same-hour quotes for plumbers</h3>
+    <p>A priced reply to every job enquiry, sent within the hour.</p>
+    <div class="row"><span class="b main">Save idea</span><span class="b">Shelve</span><span class="b">Reject</span></div>
+    <div class="next"><b>Saved. What comes next</b>Find out if real people want it. Ask ten plumbers to try it for two weeks.</div>
+  </div>
+  <div class="said"><b>What the next tester did</b>Saved an idea in one press, knew it was kept, and set up its first test.</div>
+</section>
+</html>

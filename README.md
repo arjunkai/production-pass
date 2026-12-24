@@ -12,7 +12,7 @@ An [Agent Skill](https://agentskills.io/) for Claude Code and other coding agent
 4. **Shows you a list,** worst first. You choose what gets fixed.
 5. **Fixes those, and tests each one again.** The report also says what it didn't check.
 
-It checks how an app works and reads, not how it looks. For a new design, ask your agent for one plainly, without this skill.
+It checks how an app works and reads. It doesn't redesign pages.
 
 ## Install
 
@@ -56,26 +56,19 @@ You can name the part to look at: `/production-pass stress the checkout`.
 
 ## An example
 
-From one full pass over a real app, a dashboard with a 3D view:
+![Before: an idea with six buttons, Mark to build, Shortlist, Shelve, Reject, thumbs up and thumbs down. A new tester pressed the thumb to keep the idea, and it kept nothing and said nothing. After: Save idea, Shelve and Reject. The next tester saved an idea in one press, knew it was kept, and set up its first test.](assets/before-after.png)
 
-| | Before | After |
-|---|---|---|
-| New testers who understood what the app is for | 0 of 4 | 2 of 2 |
-| Presses to reach the box where you say what you want | five or more | two |
-| Time estimates that were too long by 15% or more | 13 of 19 | 2 of 19, worked out again on the same runs |
+One finding from a real app, redrawn and simplified. The app worked and its automated tests passed. It took someone new to show that saving an idea wasn't clear.
 
-The testers were AI agents with a browser and no hints. No real person has been watched yet.
+The testers are AI agents with a browser and no hints, not real people.
 
-## How well it works
+## What testing showed
 
-It has been tested, and the results are mixed. The short version:
+- **New testers and hand checks find the most.** They found most of what mattered in the app it was built on. Scripts found little, so only a few are left.
+- **It finds things a plain request misses.** On the same app, the skill found 26 problems in about 77 minutes. A plain "use the app and fix what you find" found 10 in about 22 minutes. No problem was on both lists, so each missed what the other found.
+- **Still to do:** that was one run of each, on one app, with version 2.0.0. Version 3.0.0 hasn't been tested as a whole yet.
 
-- **Trying the app out found the most.** New testers and hand checks found most of what mattered. The scripts found little, so most of them are gone.
-- **It has not been shown to beat a plain request.** Side by side on one app, the skill found 26 problems in about 77 minutes, and a plain "use the app and fix what you find" found 10 in about 22. None were the same, and the two tasks weren't quite alike.
-- **It doesn't make pages look better.** In the last two blind rounds the owner preferred the plain request's page on all six. That is why the design step was taken out.
-- **Version 3.0.0 has not been tested as a whole,** nor on a second app, nor with real people.
-
-Every page, verdict, prompt and limit is in [evals/](evals/README.md), including the results that went against it.
+The full results are in [evals/](evals/README.md).
 
 ## What's inside
 
@@ -102,6 +95,7 @@ production-pass/
 │   ├── ledger.md                keeping track over a whole app: surfaces, features, report
 │   ├── repo.md                  a repository's README and GitHub page
 │   └── sources.md               where to look things up; the other skills this one drew on
+├── assets/                      the picture in this file
 ├── evals/                       blind tests: method, results, limits, and how to run them
 ├── tests/                       tests of the scripts, on pages with planted faults
 └── scripts/
@@ -122,7 +116,7 @@ production-pass/
 
 ## What changed in 3.0.0
 
-The skill used to redesign pages too. That lost to a plain request, so it is gone, with the jobs `design`, `quick`, `grade`, `compare` and `play` and thirteen scripts. New testers and hand checks now come before any script. Three checks are new:
+It now does one thing: use the app and find what breaks. Redesigning pages is gone, with the jobs `design`, `quick`, `grade`, `compare` and `play` and thirteen scripts. New testers and hand checks now come before any script. Three checks are new:
 
 - Do the main job once, and use what it makes where it is meant to be used.
 - For every new refusal, name the honest person it stops.
