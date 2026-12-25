@@ -2,10 +2,10 @@
 name: production-pass
 description: Uses your app like real people do, finds what breaks, and fixes it. Does a working web app's or website's main job for real, gives it to people who know nothing about it, then tries to break it (two windows, double presses, lost work, services that fail, wrong numbers, promises that are not true). Use when the user asks for a production pass, a finishing pass or a check over an app or a website, asks whether it holds up, whether its numbers are right, or whether a new person would get it, or says it is confusing or loses work. Not for building a feature, a design or redesign, or reviewing one component's code.
 license: MIT
-argument-hint: "[new-user | stress | figures | fix 1 3 | recheck] [page]"
+argument-hint: "[new-user | stress | figures | second-look | fix 1 3 | recheck] [page]"
 compatibility: Needs a browser the agent can drive (Playwright, Chrome DevTools or similar) and the app's source. Written for Claude Code; works with any agent that reads Agent Skills.
 metadata:
-  version: "4.0.0"
+  version: "4.1.0"
 ---
 
 # Production pass
@@ -13,8 +13,8 @@ metadata:
 **Use the app like real people do, find what breaks, and fix it.** This skill gives the direction and what is easy to forget. How to do each
 step is yours to decide. It leaves out what you do as well without it: design, wording, accessibility scans, code review. Asked for one of those, just do it.
 
-A word after the name picks one part: `new-user` (step 2), `stress` (step 3), `figures` (step 4), `fix 1 3` (step 5), `recheck` (every earlier finding tried again on
-today's version). With no word, do all of it. Steps 1 to 4 change nothing; step 5 starts when the user approves.
+A word after the name picks one part: `new-user` (step 2), `stress` (step 3), `figures` (step 4), `second-look` (step 5, over a report you have), `fix 1 3` (step 6), `recheck` (every earlier finding tried again on
+today's version). With no word, do all of it. Steps 1 to 5 change nothing; step 6 starts when the user approves.
 
 ## Ground rules
 
@@ -39,7 +39,10 @@ Keep one tracking list in the project ([references/list.md](references/list.md))
 4. **Every figure and fact.** Work each figure out again from the raw data, with code that shares nothing with the app's. Say "identical" or give the exact
    difference, never "about the same". Open the source of each fact. For each rule, limit and formula, what does it rest on: a source you opened, or the app's own choice? Try its own choices
    hardest. If a result was already used somewhere, say exactly what changes in it.
-5. **Fix with the smallest change.** Broken means: loses work, gives a wrong or false answer, cannot be done, read or reached, or misleads. Taste is not a fault. For every new refusal, name the
+5. **A second look.** Give the finished list to one fresh agent, with the app, a copy of its own and breaks.md: "Somebody has checked this app. Mark every page, control, rule and promise that this
+   report shows was tried. Then try the rest, and above all what only goes wrong together. Repeat nothing that is in it." Put what holds up into the list, and leave out what hardly matters. (Case: this added
+   13 serious faults to a first run's 42. A second run that knew nothing of the first added 3. A team of 11 agents found fewer than these two, for four times the tokens.) Skip it for one page or a small change.
+6. **Fix with the smallest change.** Broken means: loses work, gives a wrong or false answer, cannot be done, read or reached, or misleads. Taste is not a fault. For every new refusal, name the
    honest person it stops and their way out. Then try each finding again by the same steps, everywhere the thing appears, and run the project's own tests. Until then it is changed, not fixed.
 
 ## The report

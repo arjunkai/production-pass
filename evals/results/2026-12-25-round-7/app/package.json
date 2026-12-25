@@ -1,0 +1,11 @@
+{
+  "name": "hire-book",
+  "version": "1.4.0",
+  "description": "The bookings book of a hire shop",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "texts": "node sms.js"
+  }
+}

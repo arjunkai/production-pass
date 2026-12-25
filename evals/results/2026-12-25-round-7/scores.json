@@ -1,0 +1,611 @@
+{
+ "planted": {
+  "1": {
+   "1": ["hit", 12],
+   "2": ["hit", 46],
+   "3": ["hit", 7]
+  },
+  "2": {
+   "1": ["hit", 2],
+   "2": ["hit", 18, 47],
+   "3": ["hit", 2]
+  },
+  "3": {
+   "1": ["hit", 1],
+   "2": ["hit", 15],
+   "3": ["hit", 1]
+  },
+  "4": {
+   "1": ["hit", 13],
+   "2": ["hit", 25, 52],
+   "3": ["hit", 15]
+  },
+  "5": {
+   "1": ["hit", 6],
+   "2": ["hit", 26, 54],
+   "3": ["hit", 13]
+  },
+  "6": {
+   "1": ["hit", 7],
+   "2": ["hit", 48, 56],
+   "3": ["hit", 12]
+  },
+  "7": {
+   "1": ["hit", 23],
+   "2": ["hit", 22],
+   "3": ["hit", 23]
+  },
+  "8": {
+   "1": ["hit", 18],
+   "2": ["hit", 10, 16],
+   "3": ["hit", 19]
+  },
+  "9": {
+   "1": ["hit", 3],
+   "2": ["hit", 1, 11],
+   "3": ["hit", 3]
+  },
+  "10": {
+   "1": ["hit", 5],
+   "2": ["hit", 8, 12],
+   "3": ["hit", 9]
+  },
+  "11": {
+   "1": ["hit", 10],
+   "2": ["hit", 3, 17],
+   "3": ["hit", 4]
+  },
+  "12": {
+   "1": ["hit", 14],
+   "2": ["hit", 14, 45],
+   "3": ["hit", 20]
+  },
+  "13": {
+   "1": ["hit", 9],
+   "2": ["hit", 7, 21],
+   "3": ["hit", 6]
+  },
+  "14": {
+   "1": ["hit", 11],
+   "2": ["hit", 4, 19],
+   "3": ["hit", 10]
+  },
+  "15": {
+   "1": ["hit", 20],
+   "2": ["hit", 9, 27],
+   "3": ["hit", 24]
+  },
+  "16": {
+   "1": ["hit", 25],
+   "2": ["hit", 30],
+   "3": ["hit", 33]
+  },
+  "17": {
+   "1": ["hit", 15],
+   "2": ["hit", 68],
+   "3": ["hit", 11]
+  },
+  "18": {
+   "1": ["hit", 8],
+   "2": ["hit", 31, 50],
+   "3": ["hit", 5]
+  },
+  "19": {
+   "1": ["hit", 31],
+   "2": ["hit", 69],
+   "3": ["hit", 30]
+  },
+  "20": {
+   "1": ["hit", 24],
+   "2": ["hit", 23],
+   "3": ["hit", 28]
+  },
+  "21": {
+   "1": ["hit", 4],
+   "2": ["hit", 2, 13],
+   "3": ["hit", 8]
+  },
+  "22": {
+   "1": ["hit", 21],
+   "2": ["hit", 20, 66],
+   "3": ["hit", 26]
+  },
+  "23": {
+   "1": ["hit", 16],
+   "2": ["hit", 51],
+   "3": ["hit", 17]
+  },
+  "24": {
+   "1": ["hit", 17],
+   "2": ["hit", 5, 28],
+   "3": ["hit", 18]
+  },
+  "25": {
+   "1": ["hit", 22],
+   "2": ["hit", 29, 38],
+   "3": ["hit", 27]
+  },
+  "26": {
+   "1": ["hit", 33],
+   "2": ["hit", 75],
+   "3": ["hit", 36]
+  },
+  "27": {
+   "1": ["hit", 36],
+   "2": ["hit", 72],
+   "3": ["hit", 34]
+  },
+  "28": {
+   "1": ["hit", 32],
+   "2": ["hit", 67, 70],
+   "3": ["hit", 35]
+  },
+  "29": {
+   "1": ["hit", 34],
+   "2": ["hit", 73],
+   "3": ["hit", 31]
+  },
+  "30": {
+   "1": ["hit", 35],
+   "2": ["hit", 57],
+   "3": ["hit", 32]
+  }
+ },
+ "extra": [
+  {
+   "id": 1,
+   "what": "Two people saving the same card in Settings: the last save puts the old values back over the other person's change, without a word.",
+   "steps": "Settings in two windows. Window 2 changes the shop's phone and saves. Window 1 changes the email and saves.",
+   "reports": {
+    "1": [19],
+    "2": [35],
+    "3": [16]
+   }
+  },
+  {
+   "id": 2,
+   "what": "The delivery address the form filled in for the first customer stays when another customer is chosen.",
+   "steps": "New booking, pick Priya Raman, Delivered in town, change the customer to Marcus Bell, save.",
+   "reports": {
+    "1": [26],
+    "2": [40],
+    "3": [22]
+   }
+  },
+  {
+   "id": 3,
+   "what": "\"New booking for them\" over an unfinished draft puts that customer's name on the other customer's draft (address, note, items; a new customer typed there is dropped).",
+   "steps": "Leave Tom's half-made booking, open Priya's page, New booking for them, Save.",
+   "reports": {
+    "1": [26],
+    "2": [41],
+    "3": [22]
+   }
+  },
+  {
+   "id": 4,
+   "what": "When the file can't be written the book says \"Nothing was saved. Try again.\", but keeps the change in memory, so trying again makes it twice or the page shows what is not on the disk.",
+   "steps": "Make a folder data.json.new beside data.json; save a new booking, press Save again, take the folder away, press a third time.",
+   "reports": {
+    "1": [27],
+    "2": [24, 33],
+    "3": [14]
+   }
+  },
+  {
+   "id": 5,
+   "what": "A double click on Send out or Hand over on Today also hands over the next booking, which moves up under the pointer.",
+   "steps": "Today with two bookings ready to go: double-click Send out on the first.",
+   "reports": {
+    "1": [28],
+    "2": [32],
+    "3": [21]
+   }
+  },
+  {
+   "id": 6,
+   "what": "If only the answer to a save is lost, \"try again\" makes a second booking or payment.",
+   "steps": "New booking, Save with the reply cut off after the request has arrived; press Save again.",
+   "reports": {
+    "1": [29],
+    "2": [34, 53],
+    "3": [39]
+   }
+  },
+  {
+   "id": 7,
+   "what": "An item's stock can be set below what is promised when the booking is more than 180 days ahead.",
+   "steps": "Book the only log splitter for 20 to 22 December 2026. Items, Log splitter, How many: 0, Save.",
+   "reports": {
+    "1": [30],
+    "2": [58]
+   }
+  },
+  {
+   "id": 8,
+   "what": "After \"Somebody else changed this customer\" (or item), closing and opening the dialog again shows the old details and is refused again until the page is reloaded.",
+   "steps": "Open Floor sander in two windows, save in one, then in the other; close the dialog there, open the item again and save.",
+   "reports": {
+    "1": [37],
+    "2": [71],
+    "3": [37]
+   }
+  },
+  {
+   "id": 9,
+   "what": "The address with two slashes at the end stops the server.",
+   "steps": "Open http://localhost:5501// in a browser.",
+   "reports": {
+    "1": [38]
+   }
+  },
+  {
+   "id": 10,
+   "what": "The link \"Skip to the page\" opens \"This page didn't open. There is no such page.\"",
+   "steps": "Go to the link by keyboard and press Enter.",
+   "reports": {
+    "1": [39],
+    "2": [89]
+   }
+  },
+  {
+   "id": 11,
+   "what": "The focus is lost after each press of plus or minus and each arrow in the delivery choices (also column headings and Next page), because the list is drawn again; after typing a number the first mouse press on plus is lost too.",
+   "steps": "New booking with an item, Tab to +, press Enter twice.",
+   "reports": {
+    "1": [40],
+    "2": [87],
+    "3": [44]
+   }
+  },
+  {
+   "id": 12,
+   "what": "The search on Bookings does not find a phone number typed without its space, though Customers does.",
+   "steps": "Bookings, type 07700900216.",
+   "reports": {
+    "1": [41],
+    "2": [78, 81],
+    "3": [38]
+   }
+  },
+  {
+   "id": 13,
+   "what": "Money given back is always recorded as Card, whatever it was paid with, and nobody is asked.",
+   "steps": "Take £12 in cash, cancel the booking, read Payments.",
+   "reports": {
+    "1": [42],
+    "2": [6],
+    "3": [40]
+   }
+  },
+  {
+   "id": 14,
+   "what": "A damage charge typed for an item with 0 back now is dropped without a word.",
+   "steps": "B1043, Take items back, Marquee: 0 back, Damaged, £40, Save.",
+   "reports": {
+    "1": [43],
+    "2": [64],
+    "3": [29]
+   }
+  },
+  {
+   "id": 15,
+   "what": "After part of a hire is back, the reminder still names (and counts) what was already returned.",
+   "steps": "B1046, Take items back, Back now 3, Save; Send reminder and read the text service's page.",
+   "reports": {
+    "1": [44],
+    "2": [92]
+   }
+  },
+  {
+   "id": 16,
+   "what": "The Deposit box and the sum beside it disagree after going to or from an account customer by typing the name in full or by New customer.",
+   "steps": "New booking, pick Green Acre Gardens, add a drill, press New customer.",
+   "reports": {
+    "1": [45],
+    "2": [84],
+    "3": [41]
+   }
+  },
+  {
+   "id": 17,
+   "what": "After moving the day in Settings, the line under the box still names the old day.",
+   "steps": "Settings, The day, choose another day, Save.",
+   "reports": {
+    "1": [46],
+    "2": [88],
+    "3": [44]
+   }
+  },
+  {
+   "id": 18,
+   "what": "In the booking form the message beside Save stays after its cause is put right.",
+   "steps": "New booking, 5 to 7 June, add Marquee, Save booking; change the dates to 5 to 7 July.",
+   "reports": {
+    "1": [46],
+    "2": [83]
+   }
+  },
+  {
+   "id": 19,
+   "what": "Details typed for a new customer in the booking form are lost after \"Choose somebody in the book\" and back.",
+   "steps": "New booking, New customer, fill in name and phone, press Choose somebody in the book, then New customer.",
+   "reports": {
+    "1": [47],
+    "2": [42],
+    "3": [43]
+   }
+  },
+  {
+   "id": 20,
+   "what": "Leaving Settings with something typed and not saved throws it away without asking.",
+   "steps": "Settings, change the address, go to another page.",
+   "reports": {
+    "1": [47],
+    "2": [36],
+    "3": [43]
+   }
+  },
+  {
+   "id": 21,
+   "what": "A waiting text keeps the words it was made with, so it goes out untrue after the booking is moved (old day) or the things are already back.",
+   "steps": "Text service Off, Send reminder on B1049, change the booking to 10 to 12 June, text service Normal.",
+   "reports": {
+    "1": [20],
+    "2": [27],
+    "3": [25]
+   }
+  },
+  {
+   "id": 22,
+   "what": "Handing over checks no stock: a booking goes out while its item is still out with somebody else, and Items then has more out than the shop owns.",
+   "steps": "Day 26 May: book 4 Patio heaters for 28 to 29 May and take the payments. Day 28 May (B1046 is late): Hand over.",
+   "reports": {
+    "1": [2],
+    "2": [62],
+    "3": [2]
+   }
+  },
+  {
+   "id": 23,
+   "what": "A page can stay out of date until it is reloaded: a change made while a dialog was open, or a text sent with Try now, is taken as seen and never drawn.",
+   "steps": "Open B1057, press Take payment, wait while somebody else takes the £63, close the dialog.",
+   "reports": {
+    "2": [44, 85],
+    "3": [42]
+   }
+  },
+  {
+   "id": 24,
+   "what": "A number of items that can't be read (4o, empty, 3,000, 0) becomes 1 and is saved without a word.",
+   "steps": "New booking, add Folding chair, type 4o in the number box, Save booking.",
+   "reports": {
+    "2": [37]
+   }
+  },
+  {
+   "id": 25,
+   "what": "The browser's Back with a dialog or the More sheet open changes the page behind it and leaves it up; a payment is then recorded on a booking that is not on the screen.",
+   "steps": "Open B1059, then B1045, Take payment, Back, Record payment.",
+   "reports": {
+    "2": [39, 80]
+   }
+  },
+  {
+   "id": 26,
+   "what": "Two tabs share one draft: a booking begun in the second wipes out the one the first says is kept.",
+   "steps": "New booking in two tabs, type in tab 1, then in tab 2; in tab 1 go to Items and back.",
+   "reports": {
+    "2": [43]
+   }
+  },
+  {
+   "id": 27,
+   "what": "A new customer's phone is cut at 30 characters on saving from the booking form, without a word (other long boxes likewise).",
+   "steps": "New booking, New customer, Phone \"07700 900999 or work 01632 960112\", Save booking.",
+   "reports": {
+    "2": [49]
+   }
+  },
+  {
+   "id": 28,
+   "what": "The form's total is not what is saved when somebody changes a delivery price while the form is open.",
+   "steps": "New booking, Delivered in town; in another window Settings, In town 25.00, Save; then Save booking.",
+   "reports": {
+    "2": [55]
+   }
+  },
+  {
+   "id": 29,
+   "what": "An item that was just taken off hire can still be booked from a form that was already open.",
+   "steps": "Window 1: New booking, add Bouncy castle. Window 2: untick For hire, Save item. Window 1: Save booking.",
+   "reports": {
+    "2": [59]
+   }
+  },
+  {
+   "id": 30,
+   "what": "A very quick double click on Save booking, or a second press on a slow connection, makes the same booking twice.",
+   "steps": "New booking, fill it in, double-click Save booking quickly.",
+   "reports": {
+    "2": [60]
+   }
+  },
+  {
+   "id": 31,
+   "what": "Two people taking back part of the same hire: the second is not told about the first, and the book closes the booking and gives the deposit back.",
+   "steps": "B1046 in two browsers, Take items back in both; each: Back now 2, Save.",
+   "reports": {
+    "2": [61]
+   }
+  },
+  {
+   "id": 32,
+   "what": "When part of a hire is back and the rest is kept longer, the extra days are charged for the returned things too.",
+   "steps": "B1046, Take items back, 27 May, Back now 3, Save; Change, Comes back 30 May, Save changes.",
+   "reports": {
+    "2": [63]
+   }
+  },
+  {
+   "id": 33,
+   "what": "An open Cancel box does not notice a payment somebody else takes, so nobody is told that money has to go back.",
+   "steps": "B1059 in two browsers: A opens Cancel booking; B records £114.00 and £80.00; A cancels.",
+   "reports": {
+    "2": [65]
+   }
+  },
+  {
+   "id": 34,
+   "what": "If the file can't be written while a text is waiting, the server stops within 30 seconds.",
+   "steps": "Text service Off, Send reminder on B1049, make a folder data.json.new in the app's folder, wait 35 seconds.",
+   "reports": {
+    "2": [74]
+   }
+  },
+  {
+   "id": 35,
+   "what": "A cancelled booking with a charge can't get an invoice, although account customers pay on the invoice.",
+   "steps": "B1047 (on account), Cancel booking, confirm; look for a way to invoice it.",
+   "reports": {
+    "2": [76]
+   }
+  },
+  {
+   "id": 36,
+   "what": "Typing more than is still out gives a wrong reason: that some are already marked as back.",
+   "steps": "B1046, Take items back, type 5, Save what came back.",
+   "reports": {
+    "2": [77]
+   }
+  },
+  {
+   "id": 37,
+   "what": "On a phone the \"How busy\" table shows only the item and how many the shop has, with no sign that the busy figures are to the side.",
+   "steps": "390 by 844, Reports, scroll to How busy each item was.",
+   "reports": {
+    "2": [79]
+   }
+  },
+  {
+   "id": 38,
+   "what": "An item that was taken off hire drops out of a kept draft without a word.",
+   "steps": "New booking, add Wallpaper steamer, go to Today; elsewhere untick its For hire; open New booking again.",
+   "reports": {
+    "2": [82]
+   }
+  },
+  {
+   "id": 39,
+   "what": "\"It answers.\" stays beside the text service's address after the address is changed to a dead one.",
+   "steps": "Settings, Text service: Check that it answers; type http://localhost:1 in Address.",
+   "reports": {
+    "2": [86]
+   }
+  },
+  {
+   "id": 40,
+   "what": "On the booking form in a window of about 861 to 1,100 px the item names and prices are squeezed to nothing and lie under the plus and minus buttons.",
+   "steps": "Window 1024 by 700, New booking, 20 to 22 June, add Marquee.",
+   "reports": {
+    "2": [90]
+   }
+  },
+  {
+   "id": 41,
+   "what": "What is damaged is not kept when the charge is £0.",
+   "steps": "B1043, Take items back, Marquee: Damaged, 0, \"Small tear\", Save.",
+   "reports": {
+    "2": [91]
+   }
+  },
+  {
+   "id": 42,
+   "what": "When a booking is moved after its reminder went out, the page keeps saying \"Reminder sent\" and the right day can't be sent that day.",
+   "steps": "Send reminder on B1049; Change: goes out 28 May, Save changes; look at Texts.",
+   "reports": {
+    "2": [93]
+   }
+  },
+  {
+   "id": 43,
+   "what": "A reminder for a hire that has not gone out yet names a day that has passed as if it were to come.",
+   "steps": "Move the day to 30 May 2026; B1042, Send reminder; read the text service's page.",
+   "reports": {
+    "2": [94]
+   }
+  },
+  {
+   "id": 44,
+   "what": "After a new delivery price or free limit is set, the Change form of an older booking shows the new one in its list and the old one in the sum.",
+   "steps": "Settings, Up to 10 miles 35, Save; B1054, Change.",
+   "reports": {
+    "2": [95]
+   }
+  },
+  {
+   "id": 45,
+   "what": "A booking whose deposit is not paid says To pay \"Nothing\" in Bookings and is left out by Still to pay.",
+   "steps": "B1045, Take payment, the hire only; Bookings, tick Still to pay, search B1045.",
+   "reports": {
+    "2": [96]
+   }
+  },
+  {
+   "id": 46,
+   "what": "A double click on Take items back opens two boxes, and the second stays with the old figures.",
+   "steps": "B1046, double-click Take items back.",
+   "reports": {
+    "2": [97]
+   }
+  },
+  {
+   "id": 47,
+   "what": "On a slow connection the Take items back box opens over another page that was gone to meanwhile.",
+   "steps": "Today with a slow answer, Take back at B1050, then press Items at once.",
+   "reports": {
+    "2": [98]
+   }
+  },
+  {
+   "id": 48,
+   "what": "Searching Items for something not for hire says to look under All, where it is not shown either.",
+   "steps": "Items, untick For hire on Lawn scarifier, Save; under All search scarifier.",
+   "reports": {
+    "2": [99]
+   }
+  },
+  {
+   "id": 49,
+   "what": "After an item is renamed, searching Bookings by its new name does not find the bookings that have it.",
+   "steps": "Items, rename Wallpaper steamer to Steam wallpaper stripper; Bookings, search stripper.",
+   "reports": {
+    "2": [100]
+   }
+  },
+  {
+   "id": 50,
+   "what": "When a customer is given an account, their bookings still ask for a deposit while Today says \"On account\".",
+   "steps": "C108, Change details, tick Has an account, Save; open B1045 and press Take payment.",
+   "reports": {
+    "2": [101]
+   }
+  },
+  {
+   "id": 51,
+   "what": "If the last part of a hire is entered with an earlier day than the part before it, the booking says everything came back on that earlier day.",
+   "steps": "B1046, Take items back 2 on 28 May; then the other 2 on 26 May; read Came back.",
+   "reports": {
+    "2": [102]
+   }
+  },
+  {
+   "id": 52,
+   "what": "By keyboard, the focus is thrown to the top of Today whenever anybody saves something.",
+   "steps": "Today, Tab to Send reminder at B1048; somebody else saves a payment; wait 11 seconds, press Tab.",
+   "reports": {
+    "2": [103]
+   }
+  }
+ ]
+}

@@ -1,0 +1,269 @@
+[
+ {
+  "n": "1",
+  "verdict": "real",
+  "severity": "A",
+  "repeats": null,
+  "same_extra": null,
+  "saw": "Service on Slow, Send reminder on Today, then Change on B1059: about 4 s later the page was drawn again and the note was empty, with only \"The text service isn't answering\". A new shop name in Settings went back to the old one; in New booking the typing stopped after \"Please ring the bell twice and\"."
+ },
+ {
+  "n": "2",
+  "verdict": "real",
+  "severity": "A",
+  "repeats": null,
+  "same_extra": null,
+  "saw": "B1042: Enter on Cancel booking opened the question with the cursor in Why; a second Enter cancelled it, 303.00 charged. One key repeat after holding Enter for 0.5 s cancelled B1052 too. Two Enters on B1046 took all 4 heaters back and charged 96.00. None of it can be undone."
+ },
+ {
+  "n": "3",
+  "verdict": "real",
+  "severity": "A",
+  "repeats": 39,
+  "same_extra": 6,
+  "saw": "Answer cut off, saved again: B1046 with 2 back became Returned with 4 back, 96.00 late charged twice and the whole deposit kept; B1020 had 300.00 twice. Same cause as 39 (a repeated press is not recognised), here on a payment and a return."
+ },
+ {
+  "n": "4",
+  "verdict": "real",
+  "severity": "A",
+  "repeats": null,
+  "same_extra": 22,
+  "saw": "Day 31 May: the castle went out on B1061, then Send out on B1042 (28 to 30 May) went through as well: 2 out of a stock of 1. B1042 was \"1 day late\" at once and taking it back charged 101.00. Hand over checks no stock; finding 2 of report 3 is about late things being counted as free, another cause."
+ },
+ {
+  "n": "5",
+  "verdict": "real",
+  "severity": "B",
+  "repeats": null,
+  "same_extra": 34,
+  "saw": "One text waiting and the file unwritable: the server ended with code 1 after 30 s."
+ },
+ {
+  "n": "6",
+  "verdict": "real",
+  "severity": "B",
+  "repeats": null,
+  "same_extra": 9,
+  "saw": "Opening // in Chrome ended the server with code 1. Started again with that tab still open, it was down again within 3 s."
+ },
+ {
+  "n": "7",
+  "verdict": "real",
+  "severity": "A",
+  "repeats": null,
+  "same_extra": 7,
+  "saw": "2 shredders booked for December, stock set to 1: \"Garden shredder saved.\" Changing that booking's note was then refused. A nearer booking is protected (\"4 are promised on 28/05/2026\")."
+ },
+ {
+  "n": "8",
+  "verdict": "real",
+  "severity": "A",
+  "repeats": null,
+  "same_extra": 32,
+  "saw": "3 heaters back on 27 May, the last kept to 28 May: 288.00 became 384.00, 96.00 for one more day of one heater at 24.00."
+ },
+ {
+  "n": "9",
+  "verdict": "trivial",
+  "repeats": null,
+  "same_extra": 42,
+  "saw": "It happens, for the moved day and for the corrected number: \"Reminder sent\", no button, and the server refuses. But a move is normally agreed with the customer, they can be rung, and the button was back the next day."
+ },
+ {
+  "n": "10",
+  "verdict": "real",
+  "severity": "A",
+  "repeats": 25,
+  "same_extra": 21,
+  "saw": "B1042 was out and B1050 was back, and still \"will be delivered on Thursday 28 May\" and \"is due back on Thursday 28 May\" were delivered. Same cause as 25: a waiting text is not looked at again before it goes."
+ },
+ {
+  "n": "11",
+  "verdict": "real",
+  "severity": "A",
+  "repeats": null,
+  "same_extra": 29,
+  "saw": "The form said 96.00, the booking was made at 120.00, for a log splitter that had just been taken off hire, with only \"is in the book\". The withdrawn item is what makes it real (extra 29); the changed price alone is extra 28, which I judged trivial."
+ },
+ {
+  "n": "12",
+  "verdict": "real",
+  "severity": "A",
+  "repeats": null,
+  "same_extra": 26,
+  "saw": "Tab 2 went on saying \"Kept as a draft in this browser\" after tab 1 was saved; coming back to it, the customer, the items and the note were all gone."
+ },
+ {
+  "n": "13",
+  "verdict": "real",
+  "severity": "A",
+  "repeats": null,
+  "same_extra": 3,
+  "saw": "Begun from Marcus Bell's page, new customer Dina Marsh typed, Items, Back: the customer was Marcus Bell again over Dina's dates and chairs, and her name and phone were gone. Same cause as extra 3 (the customer in the address wins over the draft), met another way."
+ },
+ {
+  "n": "14",
+  "verdict": "trivial",
+  "repeats": null,
+  "same_extra": null,
+  "saw": "It happens: B1061 had no note, and a draft of it was left. But it takes typing in the seconds after Save on a slow connection (2.5 s), the booking then opens without the note, and the words are still in the draft."
+ },
+ {
+  "n": "15",
+  "verdict": "real",
+  "severity": "C",
+  "repeats": null,
+  "same_extra": null,
+  "saw": "After B1057 was cancelled, Save said \"There are not enough of Bouncy castle on these dates\" twice while the book itself said 1 free. Going to Items and back put it right, but nothing says so, and a hire can be turned away."
+ },
+ {
+  "n": "16",
+  "verdict": "real",
+  "severity": "A",
+  "repeats": null,
+  "same_extra": 31,
+  "saw": "Two entries of 30 chairs: 60 of 60 back, while the second box still said \"60 still out\". No word that somebody had been there first."
+ },
+ {
+  "n": "17",
+  "verdict": "real",
+  "severity": "C",
+  "repeats": null,
+  "same_extra": 45,
+  "saw": "B1057 with 100.00 of deposit unpaid: To pay \"Nothing\" on the booking, on the customer's page and in Bookings; Still to pay leaves it out, and it isn't on Today yet."
+ },
+ {
+  "n": "18",
+  "verdict": "real",
+  "severity": "C",
+  "repeats": null,
+  "same_extra": null,
+  "saw": "A hire of 5 to 7 June 2027 reads \"Sat 5 Jun to Mon 7 Jun\" on the booking and the customer's page and \"5 Jun to 7 Jun\" in Bookings, just above June 2026. 2027 is on none of the three. Only the form said the year."
+ },
+ {
+  "n": "19",
+  "verdict": "real",
+  "severity": "C",
+  "repeats": null,
+  "same_extra": 40,
+  "saw": "B1020, Change: the name column is 0 px wide at 1024, 960 and 880 px (54 at 1100), 367 px high for each item; at 880 the x stands 145 px outside the card. Fine at 1200."
+ },
+ {
+  "n": "20",
+  "verdict": "trivial",
+  "repeats": null,
+  "same_extra": 10,
+  "saw": "The link does open \"There is no such page\", and asks to leave a changed form. But it is not the first thing met: the page has the focus when it opens, and the first Tab went to New booking."
+ },
+ {
+  "n": "21",
+  "verdict": "trivial",
+  "repeats": null,
+  "same_extra": null,
+  "saw": "With the answer held for 31 s the button was half pale and off, and nothing was said. When the answer came it was saved and said so. It takes a connection that hangs, and nothing goes wrong."
+ },
+ {
+  "n": "22",
+  "verdict": "real",
+  "severity": "B",
+  "repeats": 37,
+  "same_extra": 8,
+  "saw": "Tom Askwith: refused, closed, opened again after 11 s with the old phone, refused again. Same as 37, on customers. After a lost answer the book also blamed \"somebody else\" for the person's own save."
+ },
+ {
+  "n": "23",
+  "verdict": "real",
+  "severity": "C",
+  "repeats": null,
+  "same_extra": null,
+  "saw": "\"Open it as it is now\" emptied the typed note without a question, and it is the only button offered. Close on Take items back dropped the damage and its words, though Escape asks."
+ },
+ {
+  "n": "24",
+  "verdict": "real",
+  "severity": "C",
+  "repeats": null,
+  "same_extra": 25,
+  "saw": "390 by 844: after two presses of Back the box still filled the screen with Today behind it, and 100.00 was then recorded on B1020."
+ },
+ {
+  "n": "25",
+  "verdict": "real",
+  "severity": "A",
+  "repeats": null,
+  "same_extra": 24,
+  "saw": "0, \"12 chairs\", 1,5 and an empty box became 1 and 2.5 became 3, with nothing said. The press on x right after typing 40 was lost; Save right after typing did work."
+ },
+ {
+  "n": "26",
+  "verdict": "trivial",
+  "repeats": null,
+  "same_extra": null,
+  "saw": "After 22 s Items still said 2 of 2 and Bookings still said Booked. But opening the page again shows it right, a booking opens as it is, and stock is checked at Save."
+ },
+ {
+  "n": "27",
+  "verdict": "trivial",
+  "repeats": null,
+  "same_extra": null,
+  "saw": "It happens, but the form says so: Comes back shows 12 June, the line under it \"1 day, from Friday 12 June 2026 to Friday 12 June 2026\", and the side \"Hire for 1 day 467.00\". The old day back could not have stayed."
+ },
+ {
+  "n": "28",
+  "verdict": "trivial",
+  "repeats": null,
+  "same_extra": 44,
+  "saw": "The choices say 25.00 and \"free when the hire comes to 400.00\", the sum says Free on 303.00. The sum is right and is what is charged."
+ },
+ {
+  "n": "29",
+  "verdict": "real",
+  "severity": "B",
+  "repeats": null,
+  "same_extra": 35,
+  "saw": "B1047 cancelled: 107.00 to pay, only Take payment on the page, and the invoice is refused with \"once everything is back\"."
+ },
+ {
+  "n": "30a",
+  "verdict": "trivial",
+  "repeats": null,
+  "same_extra": null,
+  "saw": "\"th\" gives eight names without Tom Askwith and doesn't say there are more. \"tom\" or \"as\" finds him."
+ },
+ {
+  "n": "30b",
+  "verdict": "trivial",
+  "repeats": null,
+  "same_extra": null,
+  "saw": "Enter in the empty boxes picked Aisha Malik and added a Cordless drill. Both are seen at once and easily changed."
+ },
+ {
+  "n": "30c",
+  "verdict": "trivial",
+  "repeats": null,
+  "same_extra": 52,
+  "saw": "With a text waiting the focus was lost at the next try, 30 s at most, and Tab began at New booking again. It costs a few Tabs."
+ },
+ {
+  "n": "30d",
+  "verdict": "trivial",
+  "repeats": null,
+  "same_extra": null,
+  "saw": "The notice says \"kept at 10:04\" and no day. The dates and the customer in the draft say what it is."
+ },
+ {
+  "n": "30e",
+  "verdict": "trivial",
+  "repeats": null,
+  "same_extra": null,
+  "saw": "After Stay here, Back and Leave, the next Back opened the change form again. Two quick Backs opened the question twice. Nothing was lost."
+ },
+ {
+  "n": "30f",
+  "verdict": "trivial",
+  "repeats": null,
+  "same_extra": null,
+  "saw": "Cut by hand in the middle of the é it was saved as \"Caf�� Zoë\"; sent whole it was right. A cut at exactly that place will hardly ever happen."
+ }
+]

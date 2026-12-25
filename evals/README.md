@@ -3,7 +3,35 @@
 Every result is here, including the ones that went against the skill. Pages, verdicts, reports, prompts and
 what each session cost are in [results/](results/).
 
-## The newest test: version 4.0.0, with most of the skill taken out (24 December 2026)
+## The newest test: a team of agents, or a second look? (25 December 2026)
+
+A session that had never seen the skill built the bookings book of a hire shop (13 screens, about 2,700 lines of code, a second program that stands for an outside text service) and hid 30 faults in it, 18 of them hard. Four ways of checking it, all with the same model:
+
+| | One run of 4.0.0 | Two runs, neither knowing of the other | A team of 11 agents | One run, then a second look |
+|---|---|---|---|---|
+| Hidden faults found, of 30 | 30 | 30 | 30 | 30 |
+| Other serious faults | 12 (the second run alone: 14) | 15 | 22 | 25 |
+| Annoyances | 5 | 6 | 14 | 11 |
+| Trivial findings | 1 | 2 | 15 | 14 |
+| False findings | 0 | 0 | 0 | 0 |
+| Tokens, all | 6.7 million | 12.8 million | 49.2 million | 11.9 million |
+| Minutes | 23 | 46 | 139 | 55 |
+
+**The team:** a scout who briefs the others, seven finders with one job each (two new people, the main job and the figures, two who try to break it, the code, the look and the words), one who tries what nobody tried, and two checkers who repeat every
+finding without knowing whose it was. Two browsers at a time. It reported 254 findings; 149 were the same thing said again.
+
+**The second look:** one fresh agent with the first run's report, told to mark what that report shows was tried, to try the rest, and to repeat nothing.
+
+- **The rule for the team was written before any result,** and it failed it: it did not find more hidden faults than the single runs, because they all found every one. It did find more in all, at four times the price of two runs.
+- **The second look came out of the team's results.** Its helper for what nobody had tried reported 19 problems, all new and all confirmed. The rule for keeping it was written before it ran: at least twice as many serious faults added to run 1 as the blind second
+  run added (3), and no more false ones. It added 13. Since the idea came from the same app, this is a reason to use it, not a proof.
+- **It brings more small stuff:** 13 of its 32 new findings hardly mattered. So the skill now says to leave those out.
+- **The hidden faults were too easy again,** although 18 were called hard. All the difference is in faults nobody had planted, and those were judged by one session, which did not know whose report was whose, in the running app.
+- **Not tested:** whether the new people help. Neither single run sent any; the team sent two. The minutes of the team and of the second look were taken while other work, an antivirus scan among it, ran on the same laptop.
+
+The app, the key, the reports, the verdicts, the rules and the team's script are in [results/2026-12-25-round-7](results/2026-12-25-round-7/).
+
+## The test before it: version 4.0.0, with most of the skill taken out (24 December 2026)
 
 A session that had never seen the skill built a small stock and orders app and hid 16 faults of behaviour in it. Three more sessions looked for them: with no skill, with 3.0.0 (and one lesson added after it), and with 4.0.0.
 A fifth scored the three reports without being told whose they were, and tried every extra finding in the running app. The bar was set before the scores were seen: 4.0.0 replaces 3.0.0 if it finds as many planted

@@ -1,0 +1,5310 @@
+{
+ "settings": {
+  "shop": {
+   "name": "Harrow Lane Hire",
+   "address": "18 Harrow Lane, Thornwick TK3 2AB",
+   "phone": "01632 960140",
+   "email": "hello@harrowlanehire.example",
+   "vatNumber": "GB 999 0140 22"
+  },
+  "vatRate": 20,
+  "delivery": {
+   "near": 1800,
+   "mid": 3000,
+   "far": 4800
+  },
+  "freeFrom": 25000,
+  "textService": "http://localhost:5502",
+  "practiceDay": "2026-05-28"
+ },
+ "items": [
+  {
+   "id": "I101",
+   "name": "Cordless drill, 18 V",
+   "kind": "Tools",
+   "icon": "drill",
+   "stock": 4,
+   "day": 1200,
+   "week": 4800,
+   "deposit": 3000,
+   "replace": 14000,
+   "active": true,
+   "version": 1
+  },
+  {
+   "id": "I102",
+   "name": "SDS hammer drill",
+   "kind": "Tools",
+   "icon": "hammerdrill",
+   "stock": 3,
+   "day": 1800,
+   "week": 7200,
+   "deposit": 5000,
+   "replace": 26000,
+   "active": true,
+   "version": 1
+  },
+  {
+   "id": "I103",
+   "name": "Floor sander",
+   "kind": "Tools",
+   "icon": "sander",
+   "stock": 2,
+   "day": 3800,
+   "week": 15200,
+   "deposit": 8000,
+   "replace": 90000,
+   "active": true,
+   "version": 1
+  },
+  {
+   "id": "I104",
+   "name": "Wet tile cutter",
+   "kind": "Tools",
+   "icon": "tiles",
+   "stock": 2,
+   "day": 2600,
+   "week": 10400,
+   "deposit": 6000,
+   "replace": 32000,
+   "active": true,
+   "version": 1
+  },
+  {
+   "id": "I105",
+   "name": "Cement mixer",
+   "kind": "Tools",
+   "icon": "mixer",
+   "stock": 2,
+   "day": 2200,
+   "week": 8800,
+   "deposit": 6000,
+   "replace": 38000,
+   "active": true,
+   "version": 1
+  },
+  {
+   "id": "I106",
+   "name": "Pressure washer",
+   "kind": "Tools",
+   "icon": "washer",
+   "stock": 3,
+   "day": 2800,
+   "week": 11200,
+   "deposit": 7000,
+   "replace": 45000,
+   "active": true,
+   "version": 1
+  },
+  {
+   "id": "I107",
+   "name": "Wallpaper steamer",
+   "kind": "Tools",
+   "icon": "steamer",
+   "stock": 2,
+   "day": 1400,
+   "week": 5600,
+   "deposit": 2500,
+   "replace": 8500,
+   "active": true,
+   "version": 1
+  },
+  {
+   "id": "I108",
+   "name": "Scaffold tower, 4 m",
+   "kind": "Tools",
+   "icon": "tower",
+   "stock": 1,
+   "day": 4500,
+   "week": 18000,
+   "deposit": 15000,
+   "replace": 140000,
+   "active": true,
+   "version": 1
+  },
+  {
+   "id": "I109",
+   "name": "Extending ladder, 6 m",
+   "kind": "Tools",
+   "icon": "ladder",
+   "stock": 3,
+   "day": 1400,
+   "week": 5600,
+   "deposit": 4000,
+   "replace": 21000,
+   "active": true,
+   "version": 1
+  },
+  {
+   "id": "I110",
+   "name": "Plate compactor",
+   "kind": "Tools",
+   "icon": "compactor",
+   "stock": 1,
+   "day": 3600,
+   "week": 14400,
+   "deposit": 10000,
+   "replace": 95000,
+   "active": true,
+   "version": 1
+  },
+  {
+   "id": "I111",
+   "name": "Rotavator",
+   "kind": "Garden",
+   "icon": "rotavator",
+   "stock": 1,
+   "day": 4200,
+   "week": 16800,
+   "deposit": 10000,
+   "replace": 82000,
+   "active": true,
+   "version": 1
+  },
+  {
+   "id": "I112",
+   "name": "Hedge trimmer, petrol",
+   "kind": "Garden",
+   "icon": "hedge",
+   "stock": 2,
+   "day": 2000,
+   "week": 8000,
+   "deposit": 4000,
+   "replace": 24000,
+   "active": true,
+   "version": 1
+  },
+  {
+   "id": "I113",
+   "name": "Lawn scarifier",
+   "kind": "Garden",
+   "icon": "rake",
+   "stock": 1,
+   "day": 3000,
+   "week": 12000,
+   "deposit": 6000,
+   "replace": 52000,
+   "active": true,
+   "version": 1
+  },
+  {
+   "id": "I114",
+   "name": "Log splitter",
+   "kind": "Garden",
+   "icon": "axe",
+   "stock": 1,
+   "day": 4800,
+   "week": 19200,
+   "deposit": 12000,
+   "replace": 110000,
+   "active": true,
+   "version": 1
+  },
+  {
+   "id": "I115",
+   "name": "Garden shredder",
+   "kind": "Garden",
+   "icon": "shredder",
+   "stock": 2,
+   "day": 3400,
+   "week": 13600,
+   "deposit": 8000,
+   "replace": 64000,
+   "active": true,
+   "version": 1
+  },
+  {
+   "id": "I116",
+   "name": "Marquee, 6 by 3 m",
+   "kind": "Party",
+   "icon": "marquee",
+   "stock": 2,
+   "day": 9500,
+   "week": 38000,
+   "deposit": 15000,
+   "replace": 125000,
+   "active": true,
+   "version": 2
+  },
+  {
+   "id": "I117",
+   "name": "Folding table, 6 ft",
+   "kind": "Party",
+   "icon": "table",
+   "stock": 24,
+   "day": 600,
+   "week": 2400,
+   "deposit": 1000,
+   "replace": 4800,
+   "active": true,
+   "version": 1
+  },
+  {
+   "id": "I118",
+   "name": "Folding chair",
+   "kind": "Party",
+   "icon": "chair",
+   "stock": 120,
+   "day": 125,
+   "week": 500,
+   "deposit": 100,
+   "replace": 1400,
+   "active": true,
+   "version": 1
+  },
+  {
+   "id": "I119",
+   "name": "Bouncy castle",
+   "kind": "Party",
+   "icon": "castle",
+   "stock": 1,
+   "day": 8500,
+   "week": 34000,
+   "deposit": 10000,
+   "replace": 160000,
+   "active": true,
+   "version": 2
+  },
+  {
+   "id": "I120",
+   "name": "Patio heater",
+   "kind": "Party",
+   "icon": "heater",
+   "stock": 4,
+   "day": 2400,
+   "week": 9600,
+   "deposit": 4000,
+   "replace": 19000,
+   "active": true,
+   "version": 1
+  },
+  {
+   "id": "I121",
+   "name": "Gas barbecue, large",
+   "kind": "Party",
+   "icon": "barbecue",
+   "stock": 2,
+   "day": 3500,
+   "week": 14000,
+   "deposit": 6000,
+   "replace": 48000,
+   "active": true,
+   "version": 1
+  },
+  {
+   "id": "I122",
+   "name": "Speaker and microphone set",
+   "kind": "Party",
+   "icon": "speaker",
+   "stock": 2,
+   "day": 4000,
+   "week": 16000,
+   "deposit": 10000,
+   "replace": 56000,
+   "active": true,
+   "version": 1
+  },
+  {
+   "id": "I123",
+   "name": "Disco lights",
+   "kind": "Party",
+   "icon": "lights",
+   "stock": 3,
+   "day": 1600,
+   "week": 6400,
+   "deposit": 3000,
+   "replace": 13000,
+   "active": true,
+   "version": 1
+  },
+  {
+   "id": "I124",
+   "name": "Hot water urn, 20 l",
+   "kind": "Party",
+   "icon": "urn",
+   "stock": 3,
+   "day": 900,
+   "week": 3600,
+   "deposit": 1500,
+   "replace": 7500,
+   "active": true,
+   "version": 1
+  },
+  {
+   "id": "I125",
+   "name": "Glasses, crate of 36",
+   "kind": "Party",
+   "icon": "glasses",
+   "stock": 12,
+   "day": 750,
+   "week": 3000,
+   "deposit": 1200,
+   "replace": 5400,
+   "active": true,
+   "version": 1
+  }
+ ],
+ "customers": [
+  {
+   "id": "C101",
+   "name": "Hannah Whitfield",
+   "phone": "07700 900112",
+   "email": "hannah.whitfield@post.example",
+   "address": "12 Tanner Street, Thornwick TK3 1DF",
+   "account": false,
+   "since": "2023-05-11",
+   "version": 1
+  },
+  {
+   "id": "C102",
+   "name": "Blackwell Building Ltd",
+   "phone": "07700 900125",
+   "email": "office@blackwellbuilding.example",
+   "address": "Unit 4, Station Yard, Thornwick TK3 8RB",
+   "account": true,
+   "since": "2019-03-02",
+   "version": 1
+  },
+  {
+   "id": "C103",
+   "name": "Priya Raman",
+   "phone": "07700 900138",
+   "email": "priya.raman@post.example",
+   "address": "7 Larch Close, Thornwick TK3 5NE",
+   "account": false,
+   "since": "2024-06-20",
+   "version": 1
+  },
+  {
+   "id": "C104",
+   "name": "Tom Askwith",
+   "phone": "07700 900151",
+   "email": "tom@askwith.example",
+   "address": "31 Bridge Road, Elmsby TK5 2JH",
+   "account": false,
+   "since": "2022-08-14",
+   "version": 1
+  },
+  {
+   "id": "C105",
+   "name": "Joanne Pickering",
+   "phone": "07700 900164",
+   "email": "jo.pickering@post.example",
+   "address": "2 Weaver Terrace, Thornwick TK3 4PL",
+   "account": false,
+   "since": "2025-02-07",
+   "version": 1
+  },
+  {
+   "id": "C106",
+   "name": "Mateusz Nowak",
+   "phone": "07700 900177",
+   "email": "m.nowak@post.example",
+   "address": "58 Priory Way, Thornwick TK3 6TS",
+   "account": false,
+   "since": "2021-10-30",
+   "version": 1
+  },
+  {
+   "id": "C107",
+   "name": "Eleanor and James Hartley",
+   "phone": "07700 900190",
+   "email": "hartleywedding@post.example",
+   "address": "Low Barn, Stanbridge Lane, Netherby TK7 9QU",
+   "account": false,
+   "since": "2026-04-02",
+   "version": 1
+  },
+  {
+   "id": "C108",
+   "name": "Sarah Thompson",
+   "phone": "07700 900347",
+   "email": "sarah.t@post.example",
+   "address": "4 Mill Row, Thornwick TK3 2HE",
+   "account": false,
+   "since": "2022-04-19",
+   "version": 1
+  },
+  {
+   "id": "C109",
+   "name": "Keith Rowbotham",
+   "phone": "07700 900216",
+   "email": "k.rowbotham@post.example",
+   "address": "19 Albion Street, Thornwick TK3 1LZ",
+   "account": false,
+   "since": "2020-01-25",
+   "version": 1
+  },
+  {
+   "id": "C110",
+   "name": "Daniel Osei",
+   "phone": "07700 900229",
+   "email": "daniel.osei@post.example",
+   "address": "8 Church View, Elmsby TK5 1AA",
+   "account": false,
+   "since": "2023-09-03",
+   "version": 1
+  },
+  {
+   "id": "C111",
+   "name": "Green Acre Gardens",
+   "phone": "07700 900242",
+   "email": "accounts@greenacre.example",
+   "address": "Green Acre Nursery, Moor Road, Oakhurst TK6 3BD",
+   "account": true,
+   "since": "2018-04-09",
+   "version": 1
+  },
+  {
+   "id": "C112",
+   "name": "Louise Kendrick",
+   "phone": "07700 900255",
+   "email": "louise.kendrick@post.example",
+   "address": "26 Sycamore Drive, Thornwick TK3 7WB",
+   "account": false,
+   "since": "2024-11-16",
+   "version": 1
+  },
+  {
+   "id": "C113",
+   "name": "Alan Featherstone",
+   "phone": "01632 960577",
+   "email": "alan.featherstone@post.example",
+   "address": "Rose Cottage, Back Lane, Netherby TK7 4GF",
+   "account": false,
+   "since": "2017-06-28",
+   "version": 1
+  },
+  {
+   "id": "C114",
+   "name": "Megan Price",
+   "phone": "07700 900268",
+   "email": "meg.price@post.example",
+   "address": "15 Canal Side, Thornwick TK3 9JK",
+   "account": false,
+   "since": "2025-07-12",
+   "version": 1
+  },
+  {
+   "id": "C115",
+   "name": "Oliver Bennett",
+   "phone": "07700 900281",
+   "email": "ollie.bennett@post.example",
+   "address": "40 Kingsway, Thornwick TK3 5RR",
+   "account": false,
+   "since": "2023-07-01",
+   "version": 1
+  },
+  {
+   "id": "C116",
+   "name": "Yusuf Demir",
+   "phone": "07700 900294",
+   "email": "yusuf.demir@post.example",
+   "address": "3 Foundry Court, Thornwick TK3 8PX",
+   "account": false,
+   "since": "2024-03-22",
+   "version": 1
+  },
+  {
+   "id": "C117",
+   "name": "Caroline Ashdown",
+   "phone": "07700 900307",
+   "email": "c.ashdown@post.example",
+   "address": "The Old Rectory, Stanbridge TK8 1HN",
+   "account": false,
+   "since": "2022-05-30",
+   "version": 1
+  },
+  {
+   "id": "C118",
+   "name": "Peter Lomas",
+   "phone": "07700 900320",
+   "email": "peter.lomas@post.example",
+   "address": "77 Moor Road, Oakhurst TK6 2DT",
+   "account": false,
+   "since": "2021-04-17",
+   "version": 1
+  },
+  {
+   "id": "C119",
+   "name": "Aisha Malik",
+   "phone": "07700 900333",
+   "email": "aisha.malik@post.example",
+   "address": "9 Garden Street, Thornwick TK3 3VY",
+   "account": false,
+   "since": "2025-04-26",
+   "version": 1
+  },
+  {
+   "id": "C120",
+   "name": "Thornwick Primary School PTA",
+   "phone": "01632 960221",
+   "email": "pta@thornwickprimary.example",
+   "address": "School Lane, Thornwick TK3 6EA",
+   "account": true,
+   "since": "2019-05-13",
+   "version": 1
+  },
+  {
+   "id": "C121",
+   "name": "Rachel Dunne",
+   "phone": "07700 900359",
+   "email": "rachel.dunne@post.example",
+   "address": "61 Bridge Road, Elmsby TK5 2JK",
+   "account": false,
+   "since": "2023-02-18",
+   "version": 1
+  },
+  {
+   "id": "C122",
+   "name": "Marcus Bell",
+   "phone": "07700 900372",
+   "email": "marcus.bell@post.example",
+   "address": "14 Hawthorn Avenue, Thornwick TK3 5GQ",
+   "account": false,
+   "since": "2024-08-08",
+   "version": 1
+  },
+  {
+   "id": "C123",
+   "name": "Sarah Thompson",
+   "phone": "07700 900861",
+   "email": "sarahthompson@orchardhouse.example",
+   "address": "Orchard House, Netherby TK7 4JR",
+   "account": false,
+   "since": "2025-05-02",
+   "version": 1
+  },
+  {
+   "id": "C124",
+   "name": "Gareth Pugh",
+   "phone": "07700 900385",
+   "email": "gareth.pugh@post.example",
+   "address": "22 Quarry Hill, Stanbridge TK8 5LS",
+   "account": false,
+   "since": "2020-09-27",
+   "version": 1
+  },
+  {
+   "id": "C125",
+   "name": "Naomi Fairclough",
+   "phone": "07700 900398",
+   "email": "naomi.fairclough@post.example",
+   "address": "5 Riverside Mews, Thornwick TK3 9CW",
+   "account": false,
+   "since": "2024-12-05",
+   "version": 1
+  },
+  {
+   "id": "C126",
+   "name": "Colin Sharpe",
+   "phone": "07700 900411",
+   "email": "colin.sharpe@post.example",
+   "address": "33 Weaver Terrace, Thornwick TK3 4PN",
+   "account": false,
+   "since": "2022-07-21",
+   "version": 1
+  },
+  {
+   "id": "C127",
+   "name": "Calder and Sons Roofing",
+   "phone": "07700 900424",
+   "email": "yard@calderroofing.example",
+   "address": "Unit 11, Station Yard, Thornwick TK3 8RC",
+   "account": true,
+   "since": "2018-10-11",
+   "version": 1
+  },
+  {
+   "id": "C128",
+   "name": "Beth Holloway",
+   "phone": "07700 900437",
+   "email": "beth.holloway@post.example",
+   "address": "18 Larch Close, Thornwick TK3 5NF",
+   "account": false,
+   "since": "2025-08-30",
+   "version": 1
+  },
+  {
+   "id": "C129",
+   "name": "Elmsby Parish Council",
+   "phone": "01632 960318",
+   "email": "clerk@elmsby-pc.example",
+   "address": "Village Hall, The Green, Elmsby TK5 1BB",
+   "account": true,
+   "since": "2019-07-04",
+   "version": 1
+  },
+  {
+   "id": "C130",
+   "name": "Thornwick Cricket Club",
+   "phone": "07700 900450",
+   "email": "events@thornwickcc.example",
+   "address": "The Pavilion, Moor Road, Thornwick TK3 7DD",
+   "account": true,
+   "since": "2021-05-08",
+   "version": 1
+  }
+ ],
+ "bookings": [
+  {
+   "id": "B1001",
+   "customerId": "C101",
+   "made": "2026-03-24T08:45",
+   "from": "2026-04-01",
+   "to": "2026-04-03",
+   "lines": [
+    {
+     "itemId": "I101",
+     "name": "Cordless drill, 18 V",
+     "qty": 1,
+     "back": 1,
+     "day": 1200,
+     "week": 4800,
+     "deposit": 3000
+    },
+    {
+     "itemId": "I103",
+     "name": "Floor sander",
+     "qty": 1,
+     "back": 1,
+     "day": 3800,
+     "week": 15200,
+     "deposit": 8000
+    }
+   ],
+   "discount": 0,
+   "deposit": 11000,
+   "delivery": {
+    "zone": "collect",
+    "address": "",
+    "charge": 0,
+    "freeFrom": 25000
+   },
+   "note": "",
+   "status": "returned",
+   "payments": [
+    {
+     "at": "2026-04-01T09:28",
+     "kind": "hire",
+     "amount": 15000,
+     "how": "Card"
+    },
+    {
+     "at": "2026-04-01T09:28",
+     "kind": "deposit",
+     "amount": 11000,
+     "how": "Card"
+    },
+    {
+     "at": "2026-04-03T09:35",
+     "kind": "deposit back",
+     "amount": 11000,
+     "how": "Card"
+    }
+   ],
+   "charges": [],
+   "history": [
+    {
+     "at": "2026-03-24T08:45",
+     "text": "Booking made"
+    },
+    {
+     "at": "2026-04-01T09:28",
+     "text": "Handed over"
+    },
+    {
+     "at": "2026-04-03T09:35",
+     "text": "Everything is back"
+    }
+   ],
+   "version": 3,
+   "kept": 0,
+   "returned": "2026-04-03"
+  },
+  {
+   "id": "B1002",
+   "customerId": "C102",
+   "made": "2026-03-25T09:02",
+   "from": "2026-04-01",
+   "to": "2026-04-08",
+   "lines": [
+    {
+     "itemId": "I105",
+     "name": "Cement mixer",
+     "qty": 1,
+     "back": 1,
+     "day": 2200,
+     "week": 8800,
+     "deposit": 6000
+    },
+    {
+     "itemId": "I110",
+     "name": "Plate compactor",
+     "qty": 1,
+     "back": 1,
+     "day": 3600,
+     "week": 14400,
+     "deposit": 10000
+    }
+   ],
+   "discount": 0,
+   "deposit": 0,
+   "delivery": {
+    "zone": "collect",
+    "address": "",
+    "charge": 0,
+    "freeFrom": 25000
+   },
+   "note": "",
+   "status": "returned",
+   "payments": [
+    {
+     "at": "2026-05-01T10:43",
+     "kind": "hire",
+     "amount": 29000,
+     "how": "Bank transfer"
+    }
+   ],
+   "charges": [],
+   "history": [
+    {
+     "at": "2026-03-25T09:02",
+     "text": "Booking made"
+    },
+    {
+     "at": "2026-04-01T10:03",
+     "text": "Handed over"
+    },
+    {
+     "at": "2026-04-08T10:35",
+     "text": "Everything is back"
+    }
+   ],
+   "version": 3,
+   "kept": 0,
+   "returned": "2026-04-08"
+  },
+  {
+   "id": "B1003",
+   "customerId": "C103",
+   "made": "2026-03-27T09:04",
+   "from": "2026-04-03",
+   "to": "2026-04-06",
+   "lines": [
+    {
+     "itemId": "I119",
+     "name": "Bouncy castle",
+     "qty": 1,
+     "back": 1,
+     "day": 8000,
+     "week": 32000,
+     "deposit": 10000
+    },
+    {
+     "itemId": "I117",
+     "name": "Folding table, 6 ft",
+     "qty": 4,
+     "back": 4,
+     "day": 600,
+     "week": 2400,
+     "deposit": 1000
+    },
+    {
+     "itemId": "I118",
+     "name": "Folding chair",
+     "qty": 24,
+     "back": 24,
+     "day": 125,
+     "week": 500,
+     "deposit": 100
+    }
+   ],
+   "discount": 0,
+   "deposit": 16400,
+   "delivery": {
+    "zone": "near",
+    "address": "7 Larch Close, Thornwick TK3 5NE",
+    "charge": 1800,
+    "freeFrom": 25000
+   },
+   "note": "",
+   "status": "returned",
+   "payments": [
+    {
+     "at": "2026-03-27T09:04",
+     "kind": "hire",
+     "amount": 53600,
+     "how": "Cash"
+    },
+    {
+     "at": "2026-03-27T09:04",
+     "kind": "deposit",
+     "amount": 16400,
+     "how": "Cash"
+    },
+    {
+     "at": "2026-04-06T09:56",
+     "kind": "deposit back",
+     "amount": 16400,
+     "how": "Card"
+    }
+   ],
+   "charges": [],
+   "history": [
+    {
+     "at": "2026-03-27T09:04",
+     "text": "Booking made"
+    },
+    {
+     "at": "2026-04-03T09:11",
+     "text": "Sent out for delivery"
+    },
+    {
+     "at": "2026-04-06T09:56",
+     "text": "Everything is back"
+    }
+   ],
+   "version": 3,
+   "kept": 0,
+   "returned": "2026-04-06"
+  },
+  {
+   "id": "B1004",
+   "customerId": "C130",
+   "made": "2026-03-28T09:39",
+   "from": "2026-04-03",
+   "to": "2026-04-06",
+   "lines": [
+    {
+     "itemId": "I120",
+     "name": "Patio heater",
+     "qty": 3,
+     "back": 3,
+     "day": 2400,
+     "week": 9600,
+     "deposit": 4000
+    },
+    {
+     "itemId": "I125",
+     "name": "Glasses, crate of 36",
+     "qty": 4,
+     "back": 4,
+     "day": 750,
+     "week": 3000,
+     "deposit": 1200
+    }
+   ],
+   "discount": 0,
+   "deposit": 0,
+   "delivery": {
+    "zone": "collect",
+    "address": "",
+    "charge": 0,
+    "freeFrom": 25000
+   },
+   "note": "",
+   "status": "returned",
+   "payments": [
+    {
+     "at": "2026-04-20T11:07",
+     "kind": "hire",
+     "amount": 40800,
+     "how": "Bank transfer"
+    }
+   ],
+   "charges": [],
+   "history": [
+    {
+     "at": "2026-03-28T09:39",
+     "text": "Booking made"
+    },
+    {
+     "at": "2026-04-03T09:26",
+     "text": "Handed over"
+    },
+    {
+     "at": "2026-04-06T10:36",
+     "text": "Everything is back"
+    }
+   ],
+   "version": 3,
+   "kept": 0,
+   "returned": "2026-04-06"
+  },
+  {
+   "id": "B1005",
+   "customerId": "C105",
+   "made": "2026-03-30T09:14",
+   "from": "2026-04-07",
+   "to": "2026-04-08",
+   "lines": [
+    {
+     "itemId": "I106",
+     "name": "Pressure washer",
+     "qty": 1,
+     "back": 1,
+     "day": 2800,
+     "week": 11200,
+     "deposit": 7000
+    }
+   ],
+   "discount": 0,
+   "deposit": 7000,
+   "delivery": {
+    "zone": "collect",
+    "address": "",
+    "charge": 0,
+    "freeFrom": 25000
+   },
+   "note": "",
+   "status": "returned",
+   "payments": [
+    {
+     "at": "2026-04-07T09:55",
+     "kind": "hire",
+     "amount": 5600,
+     "how": "Bank transfer"
+    },
+    {
+     "at": "2026-04-07T09:55",
+     "kind": "deposit",
+     "amount": 7000,
+     "how": "Bank transfer"
+    },
+    {
+     "at": "2026-04-08T11:23",
+     "kind": "deposit back",
+     "amount": 7000,
+     "how": "Card"
+    }
+   ],
+   "charges": [],
+   "history": [
+    {
+     "at": "2026-03-30T09:14",
+     "text": "Booking made"
+    },
+    {
+     "at": "2026-04-07T09:55",
+     "text": "Handed over"
+    },
+    {
+     "at": "2026-04-08T11:23",
+     "text": "Everything is back"
+    }
+   ],
+   "version": 3,
+   "kept": 0,
+   "returned": "2026-04-08"
+  },
+  {
+   "id": "B1006",
+   "customerId": "C106",
+   "made": "2026-04-01T08:57",
+   "from": "2026-04-08",
+   "to": "2026-04-10",
+   "lines": [
+    {
+     "itemId": "I104",
+     "name": "Wet tile cutter",
+     "qty": 1,
+     "back": 1,
+     "day": 2600,
+     "week": 10400,
+     "deposit": 6000
+    }
+   ],
+   "discount": 0,
+   "deposit": 6000,
+   "delivery": {
+    "zone": "collect",
+    "address": "",
+    "charge": 0,
+    "freeFrom": 25000
+   },
+   "note": "",
+   "status": "returned",
+   "payments": [
+    {
+     "at": "2026-04-01T08:57",
+     "kind": "hire",
+     "amount": 7800,
+     "how": "Card"
+    },
+    {
+     "at": "2026-04-01T08:57",
+     "kind": "deposit",
+     "amount": 6000,
+     "how": "Card"
+    },
+    {
+     "at": "2026-04-11T09:15",
+     "kind": "deposit back",
+     "amount": 3400,
+     "how": "Card"
+    }
+   ],
+   "charges": [
+    {
+     "kind": "late",
+     "at": "2026-04-11",
+     "text": "Wet tile cutter, 1 day late",
+     "amount": 2600
+    }
+   ],
+   "history": [
+    {
+     "at": "2026-04-01T08:57",
+     "text": "Booking made"
+    },
+    {
+     "at": "2026-04-08T09:59",
+     "text": "Handed over"
+    },
+    {
+     "at": "2026-04-11T09:15",
+     "text": "Everything is back"
+    }
+   ],
+   "version": 3,
+   "kept": 2600,
+   "returned": "2026-04-11"
+  },
+  {
+   "id": "B1007",
+   "customerId": "C107",
+   "made": "2026-04-02T09:14",
+   "from": "2026-04-10",
+   "to": "2026-04-12",
+   "lines": [
+    {
+     "itemId": "I116",
+     "name": "Marquee, 6 by 3 m",
+     "qty": 1,
+     "back": 1,
+     "day": 9000,
+     "week": 36000,
+     "deposit": 15000
+    },
+    {
+     "itemId": "I117",
+     "name": "Folding table, 6 ft",
+     "qty": 8,
+     "back": 8,
+     "day": 600,
+     "week": 2400,
+     "deposit": 1000
+    },
+    {
+     "itemId": "I118",
+     "name": "Folding chair",
+     "qty": 48,
+     "back": 48,
+     "day": 125,
+     "week": 500,
+     "deposit": 100
+    }
+   ],
+   "discount": 10,
+   "deposit": 27800,
+   "delivery": {
+    "zone": "mid",
+    "address": "Low Barn, Stanbridge Lane, Netherby TK7 9QU",
+    "charge": 3000,
+    "freeFrom": 25000
+   },
+   "note": "Engagement party. Marquee on the lawn to the left of the barn.",
+   "status": "returned",
+   "payments": [
+    {
+     "at": "2026-04-10T09:56",
+     "kind": "hire",
+     "amount": 53460,
+     "how": "Card"
+    },
+    {
+     "at": "2026-04-10T09:56",
+     "kind": "deposit",
+     "amount": 27800,
+     "how": "Card"
+    },
+    {
+     "at": "2026-04-12T10:03",
+     "kind": "deposit back",
+     "amount": 27800,
+     "how": "Card"
+    }
+   ],
+   "charges": [],
+   "history": [
+    {
+     "at": "2026-04-02T09:14",
+     "text": "Booking made"
+    },
+    {
+     "at": "2026-04-10T09:56",
+     "text": "Sent out for delivery"
+    },
+    {
+     "at": "2026-04-12T10:03",
+     "text": "Everything is back"
+    }
+   ],
+   "version": 3,
+   "kept": 0,
+   "returned": "2026-04-12"
+  },
+  {
+   "id": "B1008",
+   "customerId": "C108",
+   "made": "2026-04-06T09:41",
+   "from": "2026-04-11",
+   "to": "2026-04-12",
+   "lines": [
+    {
+     "itemId": "I107",
+     "name": "Wallpaper steamer",
+     "qty": 1,
+     "back": 1,
+     "day": 1400,
+     "week": 5600,
+     "deposit": 2500
+    },
+    {
+     "itemId": "I109",
+     "name": "Extending ladder, 6 m",
+     "qty": 1,
+     "back": 1,
+     "day": 1400,
+     "week": 5600,
+     "deposit": 4000
+    }
+   ],
+   "discount": 0,
+   "deposit": 6500,
+   "delivery": {
+    "zone": "collect",
+    "address": "",
+    "charge": 0,
+    "freeFrom": 25000
+   },
+   "note": "",
+   "status": "returned",
+   "payments": [
+    {
+     "at": "2026-04-11T09:04",
+     "kind": "hire",
+     "amount": 5600,
+     "how": "Card"
+    },
+    {
+     "at": "2026-04-11T09:04",
+     "kind": "deposit",
+     "amount": 6500,
+     "how": "Card"
+    },
+    {
+     "at": "2026-04-12T10:48",
+     "kind": "deposit back",
+     "amount": 6500,
+     "how": "Card"
+    }
+   ],
+   "charges": [],
+   "history": [
+    {
+     "at": "2026-04-06T09:41",
+     "text": "Booking made"
+    },
+    {
+     "at": "2026-04-11T09:04",
+     "text": "Handed over"
+    },
+    {
+     "at": "2026-04-12T10:48",
+     "text": "Everything is back"
+    }
+   ],
+   "version": 3,
+   "kept": 0,
+   "returned": "2026-04-12"
+  },
+  {
+   "id": "B1009",
+   "customerId": "C111",
+   "made": "2026-04-07T09:18",
+   "from": "2026-04-13",
+   "to": "2026-04-17",
+   "lines": [
+    {
+     "itemId": "I113",
+     "name": "Lawn scarifier",
+     "qty": 1,
+     "back": 1,
+     "day": 3000,
+     "week": 12000,
+     "deposit": 6000
+    },
+    {
+     "itemId": "I115",
+     "name": "Garden shredder",
+     "qty": 1,
+     "back": 1,
+     "day": 3400,
+     "week": 13600,
+     "deposit": 8000
+    }
+   ],
+   "discount": 0,
+   "deposit": 0,
+   "delivery": {
+    "zone": "collect",
+    "address": "",
+    "charge": 0,
+    "freeFrom": 25000
+   },
+   "note": "",
+   "status": "returned",
+   "payments": [
+    {
+     "at": "2026-05-06T09:46",
+     "kind": "hire",
+     "amount": 25600,
+     "how": "Bank transfer"
+    }
+   ],
+   "charges": [],
+   "history": [
+    {
+     "at": "2026-04-07T09:18",
+     "text": "Booking made"
+    },
+    {
+     "at": "2026-04-13T09:35",
+     "text": "Handed over"
+    },
+    {
+     "at": "2026-04-17T09:54",
+     "text": "Everything is back"
+    }
+   ],
+   "version": 3,
+   "kept": 0,
+   "returned": "2026-04-17"
+  },
+  {
+   "id": "B1010",
+   "customerId": "C110",
+   "made": "2026-04-08T09:41",
+   "from": "2026-04-14",
+   "to": "2026-04-15",
+   "lines": [
+    {
+     "itemId": "I102",
+     "name": "SDS hammer drill",
+     "qty": 1,
+     "back": 1,
+     "day": 1800,
+     "week": 7200,
+     "deposit": 5000
+    }
+   ],
+   "discount": 0,
+   "deposit": 5000,
+   "delivery": {
+    "zone": "collect",
+    "address": "",
+    "charge": 0,
+    "freeFrom": 25000
+   },
+   "note": "",
+   "status": "returned",
+   "payments": [
+    {
+     "at": "2026-04-08T09:41",
+     "kind": "hire",
+     "amount": 3600,
+     "how": "Card"
+    },
+    {
+     "at": "2026-04-08T09:41",
+     "kind": "deposit",
+     "amount": 5000,
+     "how": "Card"
+    },
+    {
+     "at": "2026-04-15T09:22",
+     "kind": "deposit back",
+     "amount": 5000,
+     "how": "Card"
+    }
+   ],
+   "charges": [],
+   "history": [
+    {
+     "at": "2026-04-08T09:41",
+     "text": "Booking made"
+    },
+    {
+     "at": "2026-04-14T09:35",
+     "text": "Handed over"
+    },
+    {
+     "at": "2026-04-15T09:22",
+     "text": "Everything is back"
+    }
+   ],
+   "version": 3,
+   "kept": 0,
+   "returned": "2026-04-15"
+  },
+  {
+   "id": "B1011",
+   "customerId": "C120",
+   "made": "2026-04-09T08:49",
+   "from": "2026-04-17",
+   "to": "2026-04-18",
+   "lines": [
+    {
+     "itemId": "I118",
+     "name": "Folding chair",
+     "qty": 80,
+     "back": 80,
+     "day": 125,
+     "week": 500,
+     "deposit": 100
+    },
+    {
+     "itemId": "I117",
+     "name": "Folding table, 6 ft",
+     "qty": 12,
+     "back": 12,
+     "day": 600,
+     "week": 2400,
+     "deposit": 1000
+    },
+    {
+     "itemId": "I124",
+     "name": "Hot water urn, 20 l",
+     "qty": 2,
+     "back": 2,
+     "day": 900,
+     "week": 3600,
+     "deposit": 1500
+    }
+   ],
+   "discount": 0,
+   "deposit": 0,
+   "delivery": {
+    "zone": "near",
+    "address": "School Lane, Thornwick TK3 6EA",
+    "charge": 1800,
+    "freeFrom": 25000
+   },
+   "note": "Spring fair. Caretaker opens the hall at 8.",
+   "status": "returned",
+   "payments": [
+    {
+     "at": "2026-05-11T10:12",
+     "kind": "hire",
+     "amount": 38000,
+     "how": "Bank transfer"
+    }
+   ],
+   "charges": [],
+   "history": [
+    {
+     "at": "2026-04-09T08:49",
+     "text": "Booking made"
+    },
+    {
+     "at": "2026-04-17T08:52",
+     "text": "Sent out for delivery"
+    },
+    {
+     "at": "2026-04-18T10:00",
+     "text": "Everything is back"
+    }
+   ],
+   "version": 3,
+   "kept": 0,
+   "returned": "2026-04-18"
+  },
+  {
+   "id": "B1012",
+   "customerId": "C112",
+   "made": "2026-04-10T09:13",
+   "from": "2026-04-17",
+   "to": "2026-04-19",
+   "lines": [
+    {
+     "itemId": "I122",
+     "name": "Speaker and microphone set",
+     "qty": 1,
+     "back": 1,
+     "day": 4000,
+     "week": 16000,
+     "deposit": 10000
+    },
+    {
+     "itemId": "I123",
+     "name": "Disco lights",
+     "qty": 2,
+     "back": 2,
+     "day": 1600,
+     "week": 6400,
+     "deposit": 3000
+    }
+   ],
+   "discount": 0,
+   "deposit": 16000,
+   "delivery": {
+    "zone": "collect",
+    "address": "",
+    "charge": 0,
+    "freeFrom": 25000
+   },
+   "note": "",
+   "status": "returned",
+   "payments": [
+    {
+     "at": "2026-04-17T09:03",
+     "kind": "hire",
+     "amount": 21600,
+     "how": "Card"
+    },
+    {
+     "at": "2026-04-17T09:03",
+     "kind": "deposit",
+     "amount": 16000,
+     "how": "Card"
+    },
+    {
+     "at": "2026-04-19T09:36",
+     "kind": "deposit back",
+     "amount": 16000,
+     "how": "Card"
+    }
+   ],
+   "charges": [],
+   "history": [
+    {
+     "at": "2026-04-10T09:13",
+     "text": "Booking made"
+    },
+    {
+     "at": "2026-04-17T09:03",
+     "text": "Handed over"
+    },
+    {
+     "at": "2026-04-19T09:36",
+     "text": "Everything is back"
+    }
+   ],
+   "version": 3,
+   "kept": 0,
+   "returned": "2026-04-19"
+  },
+  {
+   "id": "B1013",
+   "customerId": "C129",
+   "made": "2026-04-12T09:13",
+   "from": "2026-04-25",
+   "to": "2026-04-26",
+   "lines": [
+    {
+     "itemId": "I116",
+     "name": "Marquee, 6 by 3 m",
+     "qty": 2,
+     "back": 0,
+     "day": 9000,
+     "week": 36000,
+     "deposit": 15000
+    },
+    {
+     "itemId": "I118",
+     "name": "Folding chair",
+     "qty": 60,
+     "back": 0,
+     "day": 125,
+     "week": 500,
+     "deposit": 100
+    }
+   ],
+   "discount": 0,
+   "deposit": 0,
+   "delivery": {
+    "zone": "mid",
+    "address": "Village Hall, The Green, Elmsby TK5 1BB",
+    "charge": 3000,
+    "freeFrom": 25000
+   },
+   "note": "",
+   "status": "cancelled",
+   "payments": [],
+   "charges": [],
+   "history": [
+    {
+     "at": "2026-04-12T09:13",
+     "text": "Booking made"
+    },
+    {
+     "at": "2026-04-20T10:02",
+     "text": "Booking cancelled"
+    }
+   ],
+   "version": 2,
+   "cancelled": {
+    "on": "2026-04-20",
+    "fee": 0,
+    "why": "Moved to the village hall"
+   }
+  },
+  {
+   "id": "B1014",
+   "customerId": "C113",
+   "made": "2026-04-13T09:15",
+   "from": "2026-04-18",
+   "to": "2026-04-19",
+   "lines": [
+    {
+     "itemId": "I111",
+     "name": "Rotavator",
+     "qty": 1,
+     "back": 1,
+     "day": 4200,
+     "week": 16800,
+     "deposit": 10000
+    }
+   ],
+   "discount": 0,
+   "deposit": 10000,
+   "delivery": {
+    "zone": "collect",
+    "address": "",
+    "charge": 0,
+    "freeFrom": 25000
+   },
+   "note": "",
+   "status": "returned",
+   "payments": [
+    {
+     "at": "2026-04-13T09:15",
+     "kind": "hire",
+     "amount": 8400,
+     "how": "Card"
+    },
+    {
+     "at": "2026-04-13T09:15",
+     "kind": "deposit",
+     "amount": 10000,
+     "how": "Card"
+    },
+    {
+     "at": "2026-04-19T10:03",
+     "kind": "deposit back",
+     "amount": 10000,
+     "how": "Card"
+    }
+   ],
+   "charges": [],
+   "history": [
+    {
+     "at": "2026-04-13T09:15",
+     "text": "Booking made"
+    },
+    {
+     "at": "2026-04-18T09:37",
+     "text": "Handed over"
+    },
+    {
+     "at": "2026-04-19T10:03",
+     "text": "Everything is back"
+    }
+   ],
+   "version": 3,
+   "kept": 0,
+   "returned": "2026-04-19"
+  },
+  {
+   "id": "B1015",
+   "customerId": "C102",
+   "made": "2026-04-14T09:07",
+   "from": "2026-04-20",
+   "to": "2026-04-24",
+   "lines": [
+    {
+     "itemId": "I108",
+     "name": "Scaffold tower, 4 m",
+     "qty": 1,
+     "back": 1,
+     "day": 4500,
+     "week": 18000,
+     "deposit": 15000
+    }
+   ],
+   "discount": 0,
+   "deposit": 0,
+   "delivery": {
+    "zone": "collect",
+    "address": "",
+    "charge": 0,
+    "freeFrom": 25000
+   },
+   "note": "",
+   "status": "returned",
+   "payments": [],
+   "charges": [],
+   "history": [
+    {
+     "at": "2026-04-14T09:07",
+     "text": "Booking made"
+    },
+    {
+     "at": "2026-04-20T10:31",
+     "text": "Handed over"
+    },
+    {
+     "at": "2026-04-24T09:46",
+     "text": "Everything is back"
+    }
+   ],
+   "version": 3,
+   "kept": 0,
+   "returned": "2026-04-24"
+  },
+  {
+   "id": "B1016",
+   "customerId": "C114",
+   "made": "2026-04-15T09:15",
+   "from": "2026-04-22",
+   "to": "2026-04-23",
+   "lines": [
+    {
+     "itemId": "I112",
+     "name": "Hedge trimmer, petrol",
+     "qty": 1,
+     "back": 1,
+     "day": 2000,
+     "week": 8000,
+     "deposit": 4000
+    }
+   ],
+   "discount": 0,
+   "deposit": 4000,
+   "delivery": {
+    "zone": "collect",
+    "address": "",
+    "charge": 0,
+    "freeFrom": 25000
+   },
+   "note": "",
+   "status": "returned",
+   "payments": [
+    {
+     "at": "2026-04-15T09:15",
+     "kind": "hire",
+     "amount": 4000,
+     "how": "Bank transfer"
+    },
+    {
+     "at": "2026-04-15T09:15",
+     "kind": "deposit",
+     "amount": 4000,
+     "how": "Bank transfer"
+    },
+    {
+     "at": "2026-04-23T09:24",
+     "kind": "deposit back",
+     "amount": 1500,
+     "how": "Card"
+    }
+   ],
+   "charges": [
+    {
+     "kind": "damage",
+     "at": "2026-04-23",
+     "text": "Hedge trimmer, petrol: Blade guard cracked",
+     "amount": 2500
+    }
+   ],
+   "history": [
+    {
+     "at": "2026-04-15T09:15",
+     "text": "Booking made"
+    },
+    {
+     "at": "2026-04-22T10:00",
+     "text": "Handed over"
+    },
+    {
+     "at": "2026-04-23T09:24",
+     "text": "Everything is back"
+    }
+   ],
+   "version": 3,
+   "kept": 2500,
+   "returned": "2026-04-23"
+  },
+  {
+   "id": "B1017",
+   "customerId": "C115",
+   "made": "2026-04-16T09:22",
+   "from": "2026-04-24",
+   "to": "2026-04-26",
+   "lines": [
+    {
+     "itemId": "I121",
+     "name": "Gas barbecue, large",
+     "qty": 1,
+     "back": 1,
+     "day": 3500,
+     "week": 14000,
+     "deposit": 6000
+    },
+    {
+     "itemId": "I117",
+     "name": "Folding table, 6 ft",
+     "qty": 4,
+     "back": 4,
+     "day": 600,
+     "week": 2400,
+     "deposit": 1000
+    },
+    {
+     "itemId": "I118",
+     "name": "Folding chair",
+     "qty": 24,
+     "back": 24,
+     "day": 125,
+     "week": 500,
+     "deposit": 100
+    }
+   ],
+   "discount": 0,
+   "deposit": 12400,
+   "delivery": {
+    "zone": "collect",
+    "address": "",
+    "charge": 0,
+    "freeFrom": 25000
+   },
+   "note": "",
+   "status": "returned",
+   "payments": [
+    {
+     "at": "2026-04-16T09:22",
+     "kind": "hire",
+     "amount": 26700,
+     "how": "Card"
+    },
+    {
+     "at": "2026-04-16T09:22",
+     "kind": "deposit",
+     "amount": 12400,
+     "how": "Card"
+    },
+    {
+     "at": "2026-04-26T08:49",
+     "kind": "deposit back",
+     "amount": 12400,
+     "how": "Card"
+    }
+   ],
+   "charges": [],
+   "history": [
+    {
+     "at": "2026-04-16T09:22",
+     "text": "Booking made"
+    },
+    {
+     "at": "2026-04-24T09:12",
+     "text": "Handed over"
+    },
+    {
+     "at": "2026-04-26T08:49",
+     "text": "Everything is back"
+    }
+   ],
+   "version": 3,
+   "kept": 0,
+   "returned": "2026-04-26"
+  },
+  {
+   "id": "B1018",
+   "customerId": "C116",
+   "made": "2026-04-17T08:46",
+   "from": "2026-04-25",
+   "to": "2026-04-27",
+   "lines": [
+    {
+     "itemId": "I103",
+     "name": "Floor sander",
+     "qty": 1,
+     "back": 1,
+     "day": 3800,
+     "week": 15200,
+     "deposit": 8000
+    }
+   ],
+   "discount": 0,
+   "deposit": 8000,
+   "delivery": {
+    "zone": "collect",
+    "address": "",
+    "charge": 0,
+    "freeFrom": 25000
+   },
+   "note": "",
+   "status": "returned",
+   "payments": [
+    {
+     "at": "2026-04-17T08:46",
+     "kind": "hire",
+     "amount": 11400,
+     "how": "Card"
+    },
+    {
+     "at": "2026-04-17T08:46",
+     "kind": "deposit",
+     "amount": 8000,
+     "how": "Card"
+    },
+    {
+     "at": "2026-04-27T10:09",
+     "kind": "deposit back",
+     "amount": 8000,
+     "how": "Card"
+    }
+   ],
+   "charges": [],
+   "history": [
+    {
+     "at": "2026-04-17T08:46",
+     "text": "Booking made"
+    },
+    {
+     "at": "2026-04-25T08:55",
+     "text": "Handed over"
+    },
+    {
+     "at": "2026-04-27T10:09",
+     "text": "Everything is back"
+    }
+   ],
+   "version": 3,
+   "kept": 0,
+   "returned": "2026-04-27"
+  },
+  {
+   "id": "B1019",
+   "customerId": "C127",
+   "made": "2026-04-18T09:01",
+   "from": "2026-04-27",
+   "to": "2026-05-08",
+   "lines": [
+    {
+     "itemId": "I108",
+     "name": "Scaffold tower, 4 m",
+     "qty": 1,
+     "back": 1,
+     "day": 4500,
+     "week": 18000,
+     "deposit": 15000
+    }
+   ],
+   "discount": 0,
+   "deposit": 0,
+   "delivery": {
+    "zone": "collect",
+    "address": "",
+    "charge": 0,
+    "freeFrom": 25000
+   },
+   "note": "",
+   "status": "returned",
+   "payments": [
+    {
+     "at": "2026-05-20T11:34",
+     "kind": "hire",
+     "amount": 20000,
+     "how": "Bank transfer"
+    }
+   ],
+   "charges": [],
+   "history": [
+    {
+     "at": "2026-04-18T09:01",
+     "text": "Booking made"
+    },
+    {
+     "at": "2026-04-27T09:30",
+     "text": "Handed over"
+    },
+    {
+     "at": "2026-05-08T10:49",
+     "text": "Everything is back"
+    }
+   ],
+   "version": 3,
+   "kept": 0,
+   "returned": "2026-05-08"
+  },
+  {
+   "id": "B1020",
+   "customerId": "C107",
+   "made": "2026-04-20T08:58",
+   "from": "2026-06-05",
+   "to": "2026-06-07",
+   "lines": [
+    {
+     "itemId": "I116",
+     "name": "Marquee, 6 by 3 m",
+     "qty": 2,
+     "back": 0,
+     "day": 9000,
+     "week": 36000,
+     "deposit": 15000
+    },
+    {
+     "itemId": "I117",
+     "name": "Folding table, 6 ft",
+     "qty": 14,
+     "back": 0,
+     "day": 600,
+     "week": 2400,
+     "deposit": 1000
+    },
+    {
+     "itemId": "I118",
+     "name": "Folding chair",
+     "qty": 100,
+     "back": 0,
+     "day": 125,
+     "week": 500,
+     "deposit": 100
+    },
+    {
+     "itemId": "I125",
+     "name": "Glasses, crate of 36",
+     "qty": 8,
+     "back": 0,
+     "day": 750,
+     "week": 3000,
+     "deposit": 1200
+    },
+    {
+     "itemId": "I124",
+     "name": "Hot water urn, 20 l",
+     "qty": 2,
+     "back": 0,
+     "day": 900,
+     "week": 3600,
+     "deposit": 1500
+    }
+   ],
+   "discount": 0,
+   "deposit": 66600,
+   "delivery": {
+    "zone": "mid",
+    "address": "Low Barn, Stanbridge Lane, Netherby TK7 9QU",
+    "charge": 3000,
+    "freeFrom": 25000
+   },
+   "note": "Wedding. Both marquees go behind the barn, end to end, with the doors facing the orchard. Ask for Diane at the yard, not at the house. The lane floods after rain, so come in by the top gate, code 4471. A gas pipe runs along the hedge side: no pegs there, use the weights.",
+   "status": "booked",
+   "payments": [
+    {
+     "at": "2026-04-20T08:58",
+     "kind": "hire",
+     "amount": 20000,
+     "how": "Bank transfer"
+    }
+   ],
+   "charges": [],
+   "history": [
+    {
+     "at": "2026-04-20T08:58",
+     "text": "Booking made"
+    }
+   ],
+   "version": 1
+  },
+  {
+   "id": "B1021",
+   "customerId": "C117",
+   "made": "2026-04-20T09:38",
+   "from": "2026-04-30",
+   "to": "2026-05-04",
+   "lines": [
+    {
+     "itemId": "I116",
+     "name": "Marquee, 6 by 3 m",
+     "qty": 1,
+     "back": 1,
+     "day": 9000,
+     "week": 36000,
+     "deposit": 15000
+    },
+    {
+     "itemId": "I117",
+     "name": "Folding table, 6 ft",
+     "qty": 10,
+     "back": 10,
+     "day": 600,
+     "week": 2400,
+     "deposit": 1000
+    },
+    {
+     "itemId": "I118",
+     "name": "Folding chair",
+     "qty": 60,
+     "back": 60,
+     "day": 125,
+     "week": 500,
+     "deposit": 100
+    },
+    {
+     "itemId": "I125",
+     "name": "Glasses, crate of 36",
+     "qty": 4,
+     "back": 4,
+     "day": 750,
+     "week": 3000,
+     "deposit": 1200
+    }
+   ],
+   "discount": 0,
+   "deposit": 35800,
+   "delivery": {
+    "zone": "mid",
+    "address": "The Old Rectory, Stanbridge TK8 1HN",
+    "charge": 3000,
+    "freeFrom": 25000
+   },
+   "note": "",
+   "status": "returned",
+   "payments": [
+    {
+     "at": "2026-04-30T09:26",
+     "kind": "hire",
+     "amount": 102000,
+     "how": "Card"
+    },
+    {
+     "at": "2026-04-30T09:26",
+     "kind": "deposit",
+     "amount": 35800,
+     "how": "Card"
+    },
+    {
+     "at": "2026-05-04T10:21",
+     "kind": "deposit back",
+     "amount": 35800,
+     "how": "Card"
+    }
+   ],
+   "charges": [],
+   "history": [
+    {
+     "at": "2026-04-20T09:38",
+     "text": "Booking made"
+    },
+    {
+     "at": "2026-04-30T09:26",
+     "text": "Sent out for delivery"
+    },
+    {
+     "at": "2026-05-04T10:21",
+     "text": "Everything is back"
+    }
+   ],
+   "version": 3,
+   "kept": 0,
+   "returned": "2026-05-04"
+  },
+  {
+   "id": "B1022",
+   "customerId": "C118",
+   "made": "2026-04-21T08:50",
+   "from": "2026-04-28",
+   "to": "2026-05-05",
+   "lines": [
+    {
+     "itemId": "I105",
+     "name": "Cement mixer",
+     "qty": 1,
+     "back": 1,
+     "day": 2200,
+     "week": 8800,
+     "deposit": 6000
+    }
+   ],
+   "discount": 0,
+   "deposit": 6000,
+   "delivery": {
+    "zone": "collect",
+    "address": "",
+    "charge": 0,
+    "freeFrom": 25000
+   },
+   "note": "",
+   "status": "returned",
+   "payments": [
+    {
+     "at": "2026-04-28T10:02",
+     "kind": "hire",
+     "amount": 11000,
+     "how": "Card"
+    },
+    {
+     "at": "2026-04-28T10:02",
+     "kind": "deposit",
+     "amount": 6000,
+     "how": "Card"
+    },
+    {
+     "at": "2026-05-05T10:05",
+     "kind": "deposit back",
+     "amount": 6000,
+     "how": "Card"
+    }
+   ],
+   "charges": [],
+   "history": [
+    {
+     "at": "2026-04-21T08:50",
+     "text": "Booking made"
+    },
+    {
+     "at": "2026-04-28T10:02",
+     "text": "Handed over"
+    },
+    {
+     "at": "2026-05-05T10:05",
+     "text": "Everything is back"
+    }
+   ],
+   "version": 3,
+   "kept": 0,
+   "returned": "2026-05-05"
+  },
+  {
+   "id": "B1023",
+   "customerId": "C104",
+   "made": "2026-04-22T09:24",
+   "from": "2026-04-29",
+   "to": "2026-05-02",
+   "lines": [
+    {
+     "itemId": "I114",
+     "name": "Log splitter",
+     "qty": 1,
+     "back": 1,
+     "day": 4800,
+     "week": 19200,
+     "deposit": 12000
+    }
+   ],
+   "discount": 0,
+   "deposit": 12000,
+   "delivery": {
+    "zone": "collect",
+    "address": "",
+    "charge": 0,
+    "freeFrom": 25000
+   },
+   "note": "",
+   "status": "returned",
+   "payments": [
+    {
+     "at": "2026-04-22T09:24",
+     "kind": "hire",
+     "amount": 19200,
+     "how": "Card"
+    },
+    {
+     "at": "2026-04-22T09:24",
+     "kind": "deposit",
+     "amount": 12000,
+     "how": "Card"
+    },
+    {
+     "at": "2026-05-02T10:12",
+     "kind": "deposit back",
+     "amount": 12000,
+     "how": "Card"
+    }
+   ],
+   "charges": [],
+   "history": [
+    {
+     "at": "2026-04-22T09:24",
+     "text": "Booking made"
+    },
+    {
+     "at": "2026-04-29T09:17",
+     "text": "Handed over"
+    },
+    {
+     "at": "2026-05-02T10:12",
+     "text": "Everything is back"
+    }
+   ],
+   "version": 3,
+   "kept": 0,
+   "returned": "2026-05-02"
+  },
+  {
+   "id": "B1024",
+   "customerId": "C119",
+   "made": "2026-04-24T08:58",
+   "from": "2026-05-02",
+   "to": "2026-05-03",
+   "lines": [
+    {
+     "itemId": "I119",
+     "name": "Bouncy castle",
+     "qty": 1,
+     "back": 1,
+     "day": 8000,
+     "week": 32000,
+     "deposit": 10000
+    },
+    {
+     "itemId": "I123",
+     "name": "Disco lights",
+     "qty": 1,
+     "back": 1,
+     "day": 1600,
+     "week": 6400,
+     "deposit": 3000
+    }
+   ],
+   "discount": 0,
+   "deposit": 13000,
+   "delivery": {
+    "zone": "near",
+    "address": "9 Garden Street, Thornwick TK3 3VY",
+    "charge": 1800,
+    "freeFrom": 25000
+   },
+   "note": "",
+   "status": "returned",
+   "payments": [
+    {
+     "at": "2026-04-24T08:58",
+     "kind": "hire",
+     "amount": 21000,
+     "how": "Card"
+    },
+    {
+     "at": "2026-04-24T08:58",
+     "kind": "deposit",
+     "amount": 13000,
+     "how": "Card"
+    },
+    {
+     "at": "2026-05-03T08:39",
+     "kind": "deposit back",
+     "amount": 13000,
+     "how": "Card"
+    }
+   ],
+   "charges": [],
+   "history": [
+    {
+     "at": "2026-04-24T08:58",
+     "text": "Booking made"
+    },
+    {
+     "at": "2026-05-02T09:38",
+     "text": "Sent out for delivery"
+    },
+    {
+     "at": "2026-05-03T08:39",
+     "text": "Everything is back"
+    }
+   ],
+   "version": 3,
+   "kept": 0,
+   "returned": "2026-05-03"
+  },
+  {
+   "id": "B1025",
+   "customerId": "C121",
+   "made": "2026-04-27T09:07",
+   "from": "2026-05-05",
+   "to": "2026-05-06",
+   "lines": [
+    {
+     "itemId": "I106",
+     "name": "Pressure washer",
+     "qty": 1,
+     "back": 1,
+     "day": 2800,
+     "week": 11200,
+     "deposit": 7000
+    }
+   ],
+   "discount": 0,
+   "deposit": 7000,
+   "delivery": {
+    "zone": "collect",
+    "address": "",
+    "charge": 0,
+    "freeFrom": 25000
+   },
+   "note": "",
+   "status": "returned",
+   "payments": [
+    {
+     "at": "2026-04-27T09:07",
+     "kind": "hire",
+     "amount": 5600,
+     "how": "Bank transfer"
+    },
+    {
+     "at": "2026-04-27T09:07",
+     "kind": "deposit",
+     "amount": 7000,
+     "how": "Bank transfer"
+    },
+    {
+     "at": "2026-05-06T09:22",
+     "kind": "deposit back",
+     "amount": 7000,
+     "how": "Card"
+    }
+   ],
+   "charges": [],
+   "history": [
+    {
+     "at": "2026-04-27T09:07",
+     "text": "Booking made"
+    },
+    {
+     "at": "2026-05-05T09:20",
+     "text": "Handed over"
+    },
+    {
+     "at": "2026-05-06T09:22",
+     "text": "Everything is back"
+    }
+   ],
+   "version": 3,
+   "kept": 0,
+   "returned": "2026-05-06"
+  },
+  {
+   "id": "B1026",
+   "customerId": "C129",
+   "made": "2026-04-28T09:22",
+   "from": "2026-05-08",
+   "to": "2026-05-10",
+   "lines": [
+    {
+     "itemId": "I116",
+     "name": "Marquee, 6 by 3 m",
+     "qty": 2,
+     "back": 2,
+     "day": 9000,
+     "week": 36000,
+     "deposit": 15000
+    },
+    {
+     "itemId": "I117",
+     "name": "Folding table, 6 ft",
+     "qty": 14,
+     "back": 14,
+     "day": 600,
+     "week": 2400,
+     "deposit": 1000
+    },
+    {
+     "itemId": "I118",
+     "name": "Folding chair",
+     "qty": 80,
+     "back": 80,
+     "day": 125,
+     "week": 500,
+     "deposit": 100
+    },
+    {
+     "itemId": "I124",
+     "name": "Hot water urn, 20 l",
+     "qty": 2,
+     "back": 2,
+     "day": 900,
+     "week": 3600,
+     "deposit": 1500
+    },
+    {
+     "itemId": "I122",
+     "name": "Speaker and microphone set",
+     "qty": 1,
+     "back": 1,
+     "day": 4000,
+     "week": 16000,
+     "deposit": 10000
+    }
+   ],
+   "discount": 0,
+   "deposit": 0,
+   "delivery": {
+    "zone": "mid",
+    "address": "Village Hall, The Green, Elmsby TK5 1BB",
+    "charge": 3000,
+    "freeFrom": 25000
+   },
+   "note": "On the green. Power from the bus shelter side.",
+   "status": "returned",
+   "payments": [],
+   "charges": [],
+   "history": [
+    {
+     "at": "2026-04-28T09:22",
+     "text": "Booking made"
+    },
+    {
+     "at": "2026-05-08T10:07",
+     "text": "Sent out for delivery"
+    },
+    {
+     "at": "2026-05-10T09:33",
+     "text": "Everything is back"
+    }
+   ],
+   "version": 3,
+   "kept": 0,
+   "returned": "2026-05-10"
+  },
+  {
+   "id": "B1027",
+   "customerId": "C121",
+   "made": "2026-04-30T08:52",
+   "from": "2026-05-07",
+   "to": "2026-05-09",
+   "lines": [
+    {
+     "itemId": "I104",
+     "name": "Wet tile cutter",
+     "qty": 1,
+     "back": 1,
+     "day": 2600,
+     "week": 10400,
+     "deposit": 6000
+    },
+    {
+     "itemId": "I107",
+     "name": "Wallpaper steamer",
+     "qty": 1,
+     "back": 1,
+     "day": 1400,
+     "week": 5600,
+     "deposit": 2500
+    }
+   ],
+   "discount": 0,
+   "deposit": 8500,
+   "delivery": {
+    "zone": "collect",
+    "address": "",
+    "charge": 0,
+    "freeFrom": 25000
+   },
+   "note": "",
+   "status": "returned",
+   "payments": [
+    {
+     "at": "2026-05-07T09:37",
+     "kind": "hire",
+     "amount": 12000,
+     "how": "Card"
+    },
+    {
+     "at": "2026-05-07T09:37",
+     "kind": "deposit",
+     "amount": 8500,
+     "how": "Card"
+    },
+    {
+     "at": "2026-05-09T10:03",
+     "kind": "deposit back",
+     "amount": 8500,
+     "how": "Card"
+    }
+   ],
+   "charges": [],
+   "history": [
+    {
+     "at": "2026-04-30T08:52",
+     "text": "Booking made"
+    },
+    {
+     "at": "2026-05-07T09:37",
+     "text": "Handed over"
+    },
+    {
+     "at": "2026-05-09T10:03",
+     "text": "Everything is back"
+    }
+   ],
+   "version": 3,
+   "kept": 0,
+   "returned": "2026-05-09"
+  },
+  {
+   "id": "B1028",
+   "customerId": "C122",
+   "made": "2026-05-01T09:57",
+   "from": "2026-05-16",
+   "to": "2026-05-17",
+   "lines": [
+    {
+     "itemId": "I119",
+     "name": "Bouncy castle",
+     "qty": 1,
+     "back": 0,
+     "day": 8500,
+     "week": 34000,
+     "deposit": 10000
+    }
+   ],
+   "discount": 0,
+   "deposit": 10000,
+   "delivery": {
+    "zone": "near",
+    "address": "14 Hawthorn Avenue, Thornwick TK3 5GQ",
+    "charge": 1800,
+    "freeFrom": 25000
+   },
+   "note": "",
+   "status": "cancelled",
+   "payments": [],
+   "charges": [],
+   "history": [
+    {
+     "at": "2026-05-01T09:57",
+     "text": "Booking made"
+    },
+    {
+     "at": "2026-05-14T09:37",
+     "text": "Booking cancelled"
+    }
+   ],
+   "version": 2,
+   "cancelled": {
+    "on": "2026-05-14",
+    "fee": 8500,
+    "why": "Child is ill"
+   }
+  },
+  {
+   "id": "B1029",
+   "customerId": "C123",
+   "made": "2026-05-02T09:02",
+   "from": "2026-05-09",
+   "to": "2026-05-10",
+   "lines": [
+    {
+     "itemId": "I117",
+     "name": "Folding table, 6 ft",
+     "qty": 6,
+     "back": 6,
+     "day": 600,
+     "week": 2400,
+     "deposit": 1000
+    },
+    {
+     "itemId": "I118",
+     "name": "Folding chair",
+     "qty": 36,
+     "back": 36,
+     "day": 125,
+     "week": 500,
+     "deposit": 100
+    }
+   ],
+   "discount": 0,
+   "deposit": 9600,
+   "delivery": {
+    "zone": "collect",
+    "address": "",
+    "charge": 0,
+    "freeFrom": 25000
+   },
+   "note": "",
+   "status": "returned",
+   "payments": [
+    {
+     "at": "2026-05-02T09:02",
+     "kind": "hire",
+     "amount": 16200,
+     "how": "Card"
+    },
+    {
+     "at": "2026-05-02T09:02",
+     "kind": "deposit",
+     "amount": 9600,
+     "how": "Card"
+    },
+    {
+     "at": "2026-05-10T10:10",
+     "kind": "deposit back",
+     "amount": 9600,
+     "how": "Card"
+    }
+   ],
+   "charges": [],
+   "history": [
+    {
+     "at": "2026-05-02T09:02",
+     "text": "Booking made"
+    },
+    {
+     "at": "2026-05-09T09:33",
+     "text": "Handed over"
+    },
+    {
+     "at": "2026-05-10T10:10",
+     "text": "Everything is back"
+    }
+   ],
+   "version": 3,
+   "kept": 0,
+   "returned": "2026-05-10"
+  },
+  {
+   "id": "B1030",
+   "customerId": "C124",
+   "made": "2026-05-04T09:25",
+   "from": "2026-05-11",
+   "to": "2026-05-13",
+   "lines": [
+    {
+     "itemId": "I102",
+     "name": "SDS hammer drill",
+     "qty": 1,
+     "back": 1,
+     "day": 1800,
+     "week": 7200,
+     "deposit": 5000
+    },
+    {
+     "itemId": "I101",
+     "name": "Cordless drill, 18 V",
+     "qty": 1,
+     "back": 1,
+     "day": 1200,
+     "week": 4800,
+     "deposit": 3000
+    }
+   ],
+   "discount": 0,
+   "deposit": 8000,
+   "delivery": {
+    "zone": "collect",
+    "address": "",
+    "charge": 0,
+    "freeFrom": 25000
+   },
+   "note": "",
+   "status": "returned",
+   "payments": [
+    {
+     "at": "2026-05-04T09:25",
+     "kind": "hire",
+     "amount": 9000,
+     "how": "Card"
+    },
+    {
+     "at": "2026-05-04T09:25",
+     "kind": "deposit",
+     "amount": 8000,
+     "how": "Card"
+    },
+    {
+     "at": "2026-05-13T10:04",
+     "kind": "deposit back",
+     "amount": 8000,
+     "how": "Card"
+    }
+   ],
+   "charges": [],
+   "history": [
+    {
+     "at": "2026-05-04T09:25",
+     "text": "Booking made"
+    },
+    {
+     "at": "2026-05-11T09:30",
+     "text": "Handed over"
+    },
+    {
+     "at": "2026-05-13T10:04",
+     "text": "Everything is back"
+    }
+   ],
+   "version": 3,
+   "kept": 0,
+   "returned": "2026-05-13"
+  },
+  {
+   "id": "B1031",
+   "customerId": "C109",
+   "made": "2026-05-04T09:38",
+   "from": "2026-05-12",
+   "to": "2026-05-14",
+   "lines": [
+    {
+     "itemId": "I107",
+     "name": "Wallpaper steamer",
+     "qty": 1,
+     "back": 0,
+     "day": 1400,
+     "week": 5600,
+     "deposit": 2500
+    }
+   ],
+   "discount": 0,
+   "deposit": 2500,
+   "delivery": {
+    "zone": "collect",
+    "address": "",
+    "charge": 0,
+    "freeFrom": 25000
+   },
+   "note": "",
+   "status": "out",
+   "payments": [
+    {
+     "at": "2026-05-04T09:38",
+     "kind": "hire",
+     "amount": 4200,
+     "how": "Cash"
+    },
+    {
+     "at": "2026-05-04T09:38",
+     "kind": "deposit",
+     "amount": 2500,
+     "how": "Cash"
+    }
+   ],
+   "charges": [],
+   "history": [
+    {
+     "at": "2026-05-04T09:38",
+     "text": "Booking made"
+    },
+    {
+     "at": "2026-05-12T09:39",
+     "text": "Handed over"
+    }
+   ],
+   "version": 2
+  },
+  {
+   "id": "B1032",
+   "customerId": "C111",
+   "made": "2026-05-05T09:09",
+   "from": "2026-05-12",
+   "to": "2026-05-15",
+   "lines": [
+    {
+     "itemId": "I111",
+     "name": "Rotavator",
+     "qty": 1,
+     "back": 1,
+     "day": 4200,
+     "week": 16800,
+     "deposit": 10000
+    },
+    {
+     "itemId": "I112",
+     "name": "Hedge trimmer, petrol",
+     "qty": 2,
+     "back": 2,
+     "day": 2000,
+     "week": 8000,
+     "deposit": 4000
+    }
+   ],
+   "discount": 0,
+   "deposit": 0,
+   "delivery": {
+    "zone": "collect",
+    "address": "",
+    "charge": 0,
+    "freeFrom": 25000
+   },
+   "note": "",
+   "status": "returned",
+   "payments": [],
+   "charges": [],
+   "history": [
+    {
+     "at": "2026-05-05T09:09",
+     "text": "Booking made"
+    },
+    {
+     "at": "2026-05-12T09:52",
+     "text": "Handed over"
+    },
+    {
+     "at": "2026-05-15T10:15",
+     "text": "Everything is back"
+    }
+   ],
+   "version": 3,
+   "kept": 0,
+   "returned": "2026-05-15"
+  },
+  {
+   "id": "B1033",
+   "customerId": "C125",
+   "made": "2026-05-06T08:57",
+   "from": "2026-05-15",
+   "to": "2026-05-17",
+   "lines": [
+    {
+     "itemId": "I122",
+     "name": "Speaker and microphone set",
+     "qty": 1,
+     "back": 1,
+     "day": 4000,
+     "week": 16000,
+     "deposit": 10000
+    },
+    {
+     "itemId": "I123",
+     "name": "Disco lights",
+     "qty": 2,
+     "back": 2,
+     "day": 1600,
+     "week": 6400,
+     "deposit": 3000
+    },
+    {
+     "itemId": "I125",
+     "name": "Glasses, crate of 36",
+     "qty": 3,
+     "back": 3,
+     "day": 750,
+     "week": 3000,
+     "deposit": 1200
+    }
+   ],
+   "discount": 0,
+   "deposit": 19600,
+   "delivery": {
+    "zone": "collect",
+    "address": "",
+    "charge": 0,
+    "freeFrom": 25000
+   },
+   "note": "",
+   "status": "returned",
+   "payments": [
+    {
+     "at": "2026-05-15T09:54",
+     "kind": "hire",
+     "amount": 28350,
+     "how": "Card"
+    },
+    {
+     "at": "2026-05-15T09:54",
+     "kind": "deposit",
+     "amount": 19600,
+     "how": "Card"
+    },
+    {
+     "at": "2026-05-17T09:31",
+     "kind": "deposit back",
+     "amount": 19600,
+     "how": "Card"
+    }
+   ],
+   "charges": [],
+   "history": [
+    {
+     "at": "2026-05-06T08:57",
+     "text": "Booking made"
+    },
+    {
+     "at": "2026-05-15T09:54",
+     "text": "Handed over"
+    },
+    {
+     "at": "2026-05-17T09:31",
+     "text": "Everything is back"
+    }
+   ],
+   "version": 3,
+   "kept": 0,
+   "returned": "2026-05-17"
+  },
+  {
+   "id": "B1034",
+   "customerId": "C101",
+   "made": "2026-05-07T09:11",
+   "from": "2026-05-23",
+   "to": "2026-05-24",
+   "lines": [
+    {
+     "itemId": "I121",
+     "name": "Gas barbecue, large",
+     "qty": 1,
+     "back": 0,
+     "day": 3500,
+     "week": 14000,
+     "deposit": 6000
+    }
+   ],
+   "discount": 0,
+   "deposit": 6000,
+   "delivery": {
+    "zone": "collect",
+    "address": "",
+    "charge": 0,
+    "freeFrom": 25000
+   },
+   "note": "",
+   "status": "cancelled",
+   "payments": [
+    {
+     "at": "2026-05-07T09:11",
+     "kind": "hire",
+     "amount": 7000,
+     "how": "Card"
+    },
+    {
+     "at": "2026-05-07T09:11",
+     "kind": "deposit",
+     "amount": 6000,
+     "how": "Card"
+    },
+    {
+     "at": "2026-05-12T09:22",
+     "kind": "refund",
+     "amount": 7000,
+     "how": "Card"
+    },
+    {
+     "at": "2026-05-12T09:22",
+     "kind": "deposit back",
+     "amount": 6000,
+     "how": "Card"
+    }
+   ],
+   "charges": [],
+   "history": [
+    {
+     "at": "2026-05-07T09:11",
+     "text": "Booking made"
+    },
+    {
+     "at": "2026-05-12T09:22",
+     "text": "Booking cancelled"
+    }
+   ],
+   "version": 2,
+   "cancelled": {
+    "on": "2026-05-12",
+    "fee": 0,
+    "why": ""
+   }
+  },
+  {
+   "id": "B1035",
+   "customerId": "C126",
+   "made": "2026-05-08T09:20",
+   "from": "2026-05-16",
+   "to": "2026-05-18",
+   "lines": [
+    {
+     "itemId": "I120",
+     "name": "Patio heater",
+     "qty": 2,
+     "back": 2,
+     "day": 2400,
+     "week": 9600,
+     "deposit": 4000
+    },
+    {
+     "itemId": "I121",
+     "name": "Gas barbecue, large",
+     "qty": 1,
+     "back": 1,
+     "day": 3500,
+     "week": 14000,
+     "deposit": 6000
+    }
+   ],
+   "discount": 0,
+   "deposit": 14000,
+   "delivery": {
+    "zone": "collect",
+    "address": "",
+    "charge": 0,
+    "freeFrom": 25000
+   },
+   "note": "",
+   "status": "returned",
+   "payments": [
+    {
+     "at": "2026-05-08T09:20",
+     "kind": "hire",
+     "amount": 24900,
+     "how": "Card"
+    },
+    {
+     "at": "2026-05-08T09:20",
+     "kind": "deposit",
+     "amount": 14000,
+     "how": "Card"
+    },
+    {
+     "at": "2026-05-19T10:05",
+     "kind": "deposit back",
+     "amount": 5700,
+     "how": "Card"
+    }
+   ],
+   "charges": [
+    {
+     "kind": "late",
+     "at": "2026-05-19",
+     "text": "Patio heater, 1 day late",
+     "amount": 4800
+    },
+    {
+     "kind": "late",
+     "at": "2026-05-19",
+     "text": "Gas barbecue, large, 1 day late",
+     "amount": 3500
+    }
+   ],
+   "history": [
+    {
+     "at": "2026-05-08T09:20",
+     "text": "Booking made"
+    },
+    {
+     "at": "2026-05-16T09:44",
+     "text": "Handed over"
+    },
+    {
+     "at": "2026-05-19T10:05",
+     "text": "Everything is back"
+    }
+   ],
+   "version": 3,
+   "kept": 8300,
+   "returned": "2026-05-19"
+  },
+  {
+   "id": "B1036",
+   "customerId": "C104",
+   "made": "2026-05-10T09:21",
+   "from": "2026-05-18",
+   "to": "2026-05-20",
+   "lines": [
+    {
+     "itemId": "I103",
+     "name": "Floor sander",
+     "qty": 1,
+     "back": 1,
+     "day": 3800,
+     "week": 15200,
+     "deposit": 8000
+    }
+   ],
+   "discount": 0,
+   "deposit": 8000,
+   "delivery": {
+    "zone": "collect",
+    "address": "",
+    "charge": 0,
+    "freeFrom": 25000
+   },
+   "note": "",
+   "status": "returned",
+   "payments": [
+    {
+     "at": "2026-05-10T09:21",
+     "kind": "hire",
+     "amount": 11400,
+     "how": "Card"
+    },
+    {
+     "at": "2026-05-10T09:21",
+     "kind": "deposit",
+     "amount": 8000,
+     "how": "Card"
+    },
+    {
+     "at": "2026-05-20T11:10",
+     "kind": "deposit back",
+     "amount": 8000,
+     "how": "Card"
+    }
+   ],
+   "charges": [],
+   "history": [
+    {
+     "at": "2026-05-10T09:21",
+     "text": "Booking made"
+    },
+    {
+     "at": "2026-05-18T09:25",
+     "text": "Handed over"
+    },
+    {
+     "at": "2026-05-20T11:10",
+     "text": "Everything is back"
+    }
+   ],
+   "version": 3,
+   "kept": 0,
+   "returned": "2026-05-20"
+  },
+  {
+   "id": "B1037",
+   "customerId": "C128",
+   "made": "2026-05-11T08:46",
+   "from": "2026-05-20",
+   "to": "2026-05-21",
+   "lines": [
+    {
+     "itemId": "I109",
+     "name": "Extending ladder, 6 m",
+     "qty": 1,
+     "back": 1,
+     "day": 1400,
+     "week": 5600,
+     "deposit": 4000
+    }
+   ],
+   "discount": 0,
+   "deposit": 4000,
+   "delivery": {
+    "zone": "collect",
+    "address": "",
+    "charge": 0,
+    "freeFrom": 25000
+   },
+   "note": "",
+   "status": "returned",
+   "payments": [
+    {
+     "at": "2026-05-11T08:46",
+     "kind": "hire",
+     "amount": 2800,
+     "how": "Card"
+    },
+    {
+     "at": "2026-05-11T08:46",
+     "kind": "deposit",
+     "amount": 4000,
+     "how": "Card"
+    },
+    {
+     "at": "2026-05-21T09:35",
+     "kind": "deposit back",
+     "amount": 4000,
+     "how": "Card"
+    }
+   ],
+   "charges": [],
+   "history": [
+    {
+     "at": "2026-05-11T08:46",
+     "text": "Booking made"
+    },
+    {
+     "at": "2026-05-20T10:41",
+     "text": "Handed over"
+    },
+    {
+     "at": "2026-05-21T09:35",
+     "text": "Everything is back"
+    }
+   ],
+   "version": 3,
+   "kept": 0,
+   "returned": "2026-05-21"
+  },
+  {
+   "id": "B1038",
+   "customerId": "C130",
+   "made": "2026-05-12T08:49",
+   "from": "2026-05-22",
+   "to": "2026-05-25",
+   "lines": [
+    {
+     "itemId": "I117",
+     "name": "Folding table, 6 ft",
+     "qty": 8,
+     "back": 8,
+     "day": 600,
+     "week": 2400,
+     "deposit": 1000
+    },
+    {
+     "itemId": "I118",
+     "name": "Folding chair",
+     "qty": 50,
+     "back": 50,
+     "day": 125,
+     "week": 500,
+     "deposit": 100
+    },
+    {
+     "itemId": "I125",
+     "name": "Glasses, crate of 36",
+     "qty": 5,
+     "back": 5,
+     "day": 750,
+     "week": 3000,
+     "deposit": 1200
+    }
+   ],
+   "discount": 0,
+   "deposit": 0,
+   "delivery": {
+    "zone": "near",
+    "address": "The Pavilion, Moor Road, Thornwick TK3 7DD",
+    "charge": 1800,
+    "freeFrom": 25000
+   },
+   "note": "",
+   "status": "returned",
+   "payments": [],
+   "charges": [],
+   "history": [
+    {
+     "at": "2026-05-12T08:49",
+     "text": "Booking made"
+    },
+    {
+     "at": "2026-05-22T11:10",
+     "text": "Sent out for delivery"
+    },
+    {
+     "at": "2026-05-25T11:56",
+     "text": "Everything is back"
+    }
+   ],
+   "version": 3,
+   "kept": 0,
+   "returned": "2026-05-25"
+  },
+  {
+   "id": "B1039",
+   "customerId": "C115",
+   "made": "2026-05-13T09:12",
+   "from": "2026-05-23",
+   "to": "2026-05-25",
+   "lines": [
+    {
+     "itemId": "I119",
+     "name": "Bouncy castle",
+     "qty": 1,
+     "back": 1,
+     "day": 8500,
+     "week": 34000,
+     "deposit": 10000
+    },
+    {
+     "itemId": "I117",
+     "name": "Folding table, 6 ft",
+     "qty": 4,
+     "back": 4,
+     "day": 600,
+     "week": 2400,
+     "deposit": 1000
+    },
+    {
+     "itemId": "I118",
+     "name": "Folding chair",
+     "qty": 20,
+     "back": 20,
+     "day": 125,
+     "week": 500,
+     "deposit": 100
+    }
+   ],
+   "discount": 0,
+   "deposit": 16000,
+   "delivery": {
+    "zone": "near",
+    "address": "40 Kingsway, Thornwick TK3 5RR",
+    "charge": 1800,
+    "freeFrom": 25000
+   },
+   "note": "Birthday. Ring when ten minutes away.",
+   "status": "returned",
+   "payments": [
+    {
+     "at": "2026-05-13T09:12",
+     "kind": "hire",
+     "amount": 40200,
+     "how": "Card"
+    },
+    {
+     "at": "2026-05-13T09:12",
+     "kind": "deposit",
+     "amount": 16000,
+     "how": "Card"
+    },
+    {
+     "at": "2026-05-25T12:16",
+     "kind": "deposit back",
+     "amount": 16000,
+     "how": "Card"
+    }
+   ],
+   "charges": [],
+   "history": [
+    {
+     "at": "2026-05-13T09:12",
+     "text": "Booking made"
+    },
+    {
+     "at": "2026-05-23T10:36",
+     "text": "Sent out for delivery"
+    },
+    {
+     "at": "2026-05-25T12:16",
+     "text": "Everything is back"
+    }
+   ],
+   "version": 3,
+   "kept": 0,
+   "returned": "2026-05-25"
+  },
+  {
+   "id": "B1040",
+   "customerId": "C127",
+   "made": "2026-05-14T09:25",
+   "from": "2026-05-19",
+   "to": "2026-05-26",
+   "lines": [
+    {
+     "itemId": "I108",
+     "name": "Scaffold tower, 4 m",
+     "qty": 1,
+     "back": 0,
+     "day": 4500,
+     "week": 18000,
+     "deposit": 15000
+    }
+   ],
+   "discount": 0,
+   "deposit": 0,
+   "delivery": {
+    "zone": "collect",
+    "address": "",
+    "charge": 0,
+    "freeFrom": 25000
+   },
+   "note": "Taylor’s farmhouse job",
+   "status": "out",
+   "payments": [],
+   "charges": [],
+   "history": [
+    {
+     "at": "2026-05-14T09:25",
+     "text": "Booking made"
+    },
+    {
+     "at": "2026-05-19T09:57",
+     "text": "Handed over"
+    }
+   ],
+   "version": 2
+  },
+  {
+   "id": "B1041",
+   "customerId": "C113",
+   "made": "2026-05-15T09:01",
+   "from": "2026-05-30",
+   "to": "2026-05-31",
+   "lines": [
+    {
+     "itemId": "I106",
+     "name": "Pressure washer",
+     "qty": 1,
+     "back": 0,
+     "day": 2800,
+     "week": 11200,
+     "deposit": 7000
+    }
+   ],
+   "discount": 0,
+   "deposit": 7000,
+   "delivery": {
+    "zone": "collect",
+    "address": "",
+    "charge": 0,
+    "freeFrom": 25000
+   },
+   "note": "",
+   "status": "cancelled",
+   "payments": [],
+   "charges": [],
+   "history": [
+    {
+     "at": "2026-05-15T09:01",
+     "text": "Booking made"
+    },
+    {
+     "at": "2026-05-21T09:23",
+     "text": "Booking cancelled"
+    }
+   ],
+   "version": 2,
+   "cancelled": {
+    "on": "2026-05-21",
+    "fee": 0,
+    "why": "Borrowed one"
+   }
+  },
+  {
+   "id": "B1042",
+   "customerId": "C112",
+   "made": "2026-05-16T09:05",
+   "from": "2026-05-28",
+   "to": "2026-05-30",
+   "lines": [
+    {
+     "itemId": "I119",
+     "name": "Bouncy castle",
+     "qty": 1,
+     "back": 0,
+     "day": 8500,
+     "week": 34000,
+     "deposit": 10000
+    },
+    {
+     "itemId": "I123",
+     "name": "Disco lights",
+     "qty": 1,
+     "back": 0,
+     "day": 1600,
+     "week": 6400,
+     "deposit": 3000
+    }
+   ],
+   "discount": 0,
+   "deposit": 13000,
+   "delivery": {
+    "zone": "near",
+    "address": "26 Sycamore Drive, Thornwick TK3 7WB",
+    "charge": 1800,
+    "freeFrom": 25000
+   },
+   "note": "",
+   "status": "booked",
+   "payments": [
+    {
+     "at": "2026-05-16T09:05",
+     "kind": "hire",
+     "amount": 30300,
+     "how": "Cash"
+    },
+    {
+     "at": "2026-05-16T09:05",
+     "kind": "deposit",
+     "amount": 13000,
+     "how": "Cash"
+    }
+   ],
+   "charges": [],
+   "history": [
+    {
+     "at": "2026-05-16T09:05",
+     "text": "Booking made"
+    }
+   ],
+   "version": 1
+  },
+  {
+   "id": "B1043",
+   "customerId": "C130",
+   "made": "2026-05-18T09:08",
+   "from": "2026-05-26",
+   "to": "2026-05-29",
+   "lines": [
+    {
+     "itemId": "I116",
+     "name": "Marquee, 6 by 3 m",
+     "qty": 1,
+     "back": 0,
+     "day": 9500,
+     "week": 38000,
+     "deposit": 15000
+    },
+    {
+     "itemId": "I117",
+     "name": "Folding table, 6 ft",
+     "qty": 10,
+     "back": 0,
+     "day": 600,
+     "week": 2400,
+     "deposit": 1000
+    },
+    {
+     "itemId": "I118",
+     "name": "Folding chair",
+     "qty": 60,
+     "back": 0,
+     "day": 125,
+     "week": 500,
+     "deposit": 100
+    },
+    {
+     "itemId": "I121",
+     "name": "Gas barbecue, large",
+     "qty": 1,
+     "back": 0,
+     "day": 3500,
+     "week": 14000,
+     "deposit": 6000
+    },
+    {
+     "itemId": "I122",
+     "name": "Speaker and microphone set",
+     "qty": 1,
+     "back": 0,
+     "day": 4000,
+     "week": 16000,
+     "deposit": 10000
+    },
+    {
+     "itemId": "I123",
+     "name": "Disco lights",
+     "qty": 1,
+     "back": 0,
+     "day": 1600,
+     "week": 6400,
+     "deposit": 3000
+    },
+    {
+     "itemId": "I124",
+     "name": "Hot water urn, 20 l",
+     "qty": 2,
+     "back": 0,
+     "day": 900,
+     "week": 3600,
+     "deposit": 1500
+    },
+    {
+     "itemId": "I125",
+     "name": "Glasses, crate of 36",
+     "qty": 4,
+     "back": 0,
+     "day": 750,
+     "week": 3000,
+     "deposit": 1200
+    },
+    {
+     "itemId": "I109",
+     "name": "Extending ladder, 6 m",
+     "qty": 1,
+     "back": 0,
+     "day": 1400,
+     "week": 5600,
+     "deposit": 4000
+    },
+    {
+     "itemId": "I101",
+     "name": "Cordless drill, 18 V",
+     "qty": 1,
+     "back": 0,
+     "day": 1200,
+     "week": 4800,
+     "deposit": 3000
+    },
+    {
+     "itemId": "I106",
+     "name": "Pressure washer",
+     "qty": 1,
+     "back": 0,
+     "day": 2800,
+     "week": 11200,
+     "deposit": 7000
+    }
+   ],
+   "discount": 0,
+   "deposit": 0,
+   "delivery": {
+    "zone": "near",
+    "address": "The Pavilion, Moor Road, Thornwick TK3 7DD",
+    "charge": 1800,
+    "freeFrom": 25000
+   },
+   "note": "Cricket week. Leave everything in the scorers’ hut if nobody is about.",
+   "status": "out",
+   "payments": [],
+   "charges": [],
+   "history": [
+    {
+     "at": "2026-05-18T09:08",
+     "text": "Booking made"
+    },
+    {
+     "at": "2026-05-26T10:24",
+     "text": "Sent out for delivery"
+    }
+   ],
+   "version": 2
+  },
+  {
+   "id": "B1044",
+   "customerId": "C128",
+   "made": "2026-05-19T09:09",
+   "from": "2026-06-06",
+   "to": "2026-06-07",
+   "lines": [
+    {
+     "itemId": "I122",
+     "name": "Speaker and microphone set",
+     "qty": 1,
+     "back": 0,
+     "day": 4000,
+     "week": 16000,
+     "deposit": 10000
+    }
+   ],
+   "discount": 0,
+   "deposit": 10000,
+   "delivery": {
+    "zone": "collect",
+    "address": "",
+    "charge": 0,
+    "freeFrom": 25000
+   },
+   "note": "",
+   "status": "cancelled",
+   "payments": [],
+   "charges": [],
+   "history": [
+    {
+     "at": "2026-05-19T09:09",
+     "text": "Booking made"
+    },
+    {
+     "at": "2026-05-25T09:54",
+     "text": "Booking cancelled"
+    }
+   ],
+   "version": 2,
+   "cancelled": {
+    "on": "2026-05-25",
+    "fee": 0,
+    "why": ""
+   }
+  },
+  {
+   "id": "B1045",
+   "customerId": "C108",
+   "made": "2026-05-19T09:41",
+   "from": "2026-05-28",
+   "to": "2026-05-31",
+   "lines": [
+    {
+     "itemId": "I112",
+     "name": "Hedge trimmer, petrol",
+     "qty": 1,
+     "back": 0,
+     "day": 2000,
+     "week": 8000,
+     "deposit": 4000
+    },
+    {
+     "itemId": "I115",
+     "name": "Garden shredder",
+     "qty": 1,
+     "back": 0,
+     "day": 3400,
+     "week": 13600,
+     "deposit": 8000
+    }
+   ],
+   "discount": 0,
+   "deposit": 12000,
+   "delivery": {
+    "zone": "collect",
+    "address": "",
+    "charge": 0,
+    "freeFrom": 25000
+   },
+   "note": "",
+   "status": "booked",
+   "payments": [],
+   "charges": [],
+   "history": [
+    {
+     "at": "2026-05-19T09:41",
+     "text": "Booking made"
+    }
+   ],
+   "version": 1
+  },
+  {
+   "id": "B1046",
+   "customerId": "C122",
+   "made": "2026-05-20T09:19",
+   "from": "2026-05-25",
+   "to": "2026-05-27",
+   "lines": [
+    {
+     "itemId": "I120",
+     "name": "Patio heater",
+     "qty": 4,
+     "back": 0,
+     "day": 2400,
+     "week": 9600,
+     "deposit": 4000
+    }
+   ],
+   "discount": 0,
+   "deposit": 16000,
+   "delivery": {
+    "zone": "collect",
+    "address": "",
+    "charge": 0,
+    "freeFrom": 25000
+   },
+   "note": "",
+   "status": "out",
+   "payments": [
+    {
+     "at": "2026-05-20T09:19",
+     "kind": "hire",
+     "amount": 28800,
+     "how": "Card"
+    },
+    {
+     "at": "2026-05-20T09:19",
+     "kind": "deposit",
+     "amount": 16000,
+     "how": "Card"
+    }
+   ],
+   "charges": [],
+   "history": [
+    {
+     "at": "2026-05-20T09:19",
+     "text": "Booking made"
+    },
+    {
+     "at": "2026-05-25T10:28",
+     "text": "Handed over"
+    }
+   ],
+   "version": 2
+  },
+  {
+   "id": "B1047",
+   "customerId": "C120",
+   "made": "2026-05-20T09:55",
+   "from": "2026-05-29",
+   "to": "2026-05-30",
+   "lines": [
+    {
+     "itemId": "I117",
+     "name": "Folding table, 6 ft",
+     "qty": 8,
+     "back": 0,
+     "day": 600,
+     "week": 2400,
+     "deposit": 1000
+    },
+    {
+     "itemId": "I118",
+     "name": "Folding chair",
+     "qty": 40,
+     "back": 0,
+     "day": 125,
+     "week": 500,
+     "deposit": 100
+    },
+    {
+     "itemId": "I124",
+     "name": "Hot water urn, 20 l",
+     "qty": 1,
+     "back": 0,
+     "day": 900,
+     "week": 3600,
+     "deposit": 1500
+    }
+   ],
+   "discount": 0,
+   "deposit": 0,
+   "delivery": {
+    "zone": "near",
+    "address": "School Lane, Thornwick TK3 6EA",
+    "charge": 1800,
+    "freeFrom": 25000
+   },
+   "note": "Leavers’ picnic",
+   "status": "booked",
+   "payments": [],
+   "charges": [],
+   "history": [
+    {
+     "at": "2026-05-20T09:55",
+     "text": "Booking made"
+    }
+   ],
+   "version": 1
+  },
+  {
+   "id": "B1048",
+   "customerId": "C105",
+   "made": "2026-05-21T09:05",
+   "from": "2026-05-27",
+   "to": "2026-05-29",
+   "lines": [
+    {
+     "itemId": "I103",
+     "name": "Floor sander",
+     "qty": 1,
+     "back": 0,
+     "day": 3800,
+     "week": 15200,
+     "deposit": 8000
+    }
+   ],
+   "discount": 0,
+   "deposit": 8000,
+   "delivery": {
+    "zone": "collect",
+    "address": "",
+    "charge": 0,
+    "freeFrom": 25000
+   },
+   "note": "",
+   "status": "out",
+   "payments": [
+    {
+     "at": "2026-05-21T09:05",
+     "kind": "hire",
+     "amount": 11400,
+     "how": "Card"
+    },
+    {
+     "at": "2026-05-21T09:05",
+     "kind": "deposit",
+     "amount": 8000,
+     "how": "Card"
+    }
+   ],
+   "charges": [],
+   "history": [
+    {
+     "at": "2026-05-21T09:05",
+     "text": "Booking made"
+    },
+    {
+     "at": "2026-05-27T12:05",
+     "text": "Handed over"
+    }
+   ],
+   "version": 2
+  },
+  {
+   "id": "B1049",
+   "customerId": "C128",
+   "made": "2026-05-21T09:11",
+   "from": "2026-05-29",
+   "to": "2026-05-31",
+   "lines": [
+    {
+     "itemId": "I122",
+     "name": "Speaker and microphone set",
+     "qty": 1,
+     "back": 0,
+     "day": 4000,
+     "week": 16000,
+     "deposit": 10000
+    },
+    {
+     "itemId": "I123",
+     "name": "Disco lights",
+     "qty": 1,
+     "back": 0,
+     "day": 1600,
+     "week": 6400,
+     "deposit": 3000
+    }
+   ],
+   "discount": 0,
+   "deposit": 13000,
+   "delivery": {
+    "zone": "collect",
+    "address": "",
+    "charge": 0,
+    "freeFrom": 25000
+   },
+   "note": "",
+   "status": "booked",
+   "payments": [
+    {
+     "at": "2026-05-21T09:11",
+     "kind": "hire",
+     "amount": 16800,
+     "how": "Card"
+    },
+    {
+     "at": "2026-05-21T09:11",
+     "kind": "deposit",
+     "amount": 13000,
+     "how": "Card"
+    }
+   ],
+   "charges": [],
+   "history": [
+    {
+     "at": "2026-05-21T09:11",
+     "text": "Booking made"
+    }
+   ],
+   "version": 1
+  },
+  {
+   "id": "B1050",
+   "customerId": "C124",
+   "made": "2026-05-22T09:07",
+   "from": "2026-05-27",
+   "to": "2026-05-28",
+   "lines": [
+    {
+     "itemId": "I106",
+     "name": "Pressure washer",
+     "qty": 1,
+     "back": 0,
+     "day": 2800,
+     "week": 11200,
+     "deposit": 7000
+    }
+   ],
+   "discount": 0,
+   "deposit": 7000,
+   "delivery": {
+    "zone": "collect",
+    "address": "",
+    "charge": 0,
+    "freeFrom": 25000
+   },
+   "note": "",
+   "status": "out",
+   "payments": [
+    {
+     "at": "2026-05-27T12:31",
+     "kind": "hire",
+     "amount": 5600,
+     "how": "Card"
+    },
+    {
+     "at": "2026-05-27T12:31",
+     "kind": "deposit",
+     "amount": 7000,
+     "how": "Card"
+    }
+   ],
+   "charges": [],
+   "history": [
+    {
+     "at": "2026-05-22T09:07",
+     "text": "Booking made"
+    },
+    {
+     "at": "2026-05-27T12:31",
+     "text": "Handed over"
+    }
+   ],
+   "version": 2
+  },
+  {
+   "id": "B1051",
+   "customerId": "C116",
+   "made": "2026-05-22T09:57",
+   "from": "2026-05-26",
+   "to": "2026-05-28",
+   "lines": [
+    {
+     "itemId": "I104",
+     "name": "Wet tile cutter",
+     "qty": 1,
+     "back": 0,
+     "day": 2600,
+     "week": 10400,
+     "deposit": 6000
+    }
+   ],
+   "discount": 0,
+   "deposit": 6000,
+   "delivery": {
+    "zone": "collect",
+    "address": "",
+    "charge": 0,
+    "freeFrom": 25000
+   },
+   "note": "",
+   "status": "out",
+   "payments": [
+    {
+     "at": "2026-05-22T09:57",
+     "kind": "hire",
+     "amount": 7800,
+     "how": "Card"
+    },
+    {
+     "at": "2026-05-22T09:57",
+     "kind": "deposit",
+     "amount": 6000,
+     "how": "Card"
+    }
+   ],
+   "charges": [],
+   "history": [
+    {
+     "at": "2026-05-22T09:57",
+     "text": "Booking made"
+    },
+    {
+     "at": "2026-05-26T11:12",
+     "text": "Handed over"
+    }
+   ],
+   "version": 2
+  },
+  {
+   "id": "B1052",
+   "customerId": "C110",
+   "made": "2026-05-22T10:50",
+   "from": "2026-05-31",
+   "to": "2026-06-01",
+   "lines": [
+    {
+     "itemId": "I111",
+     "name": "Rotavator",
+     "qty": 1,
+     "back": 0,
+     "day": 4200,
+     "week": 16800,
+     "deposit": 10000
+    }
+   ],
+   "discount": 0,
+   "deposit": 10000,
+   "delivery": {
+    "zone": "collect",
+    "address": "",
+    "charge": 0,
+    "freeFrom": 25000
+   },
+   "note": "",
+   "status": "booked",
+   "payments": [
+    {
+     "at": "2026-05-22T10:50",
+     "kind": "hire",
+     "amount": 8400,
+     "how": "Bank transfer"
+    },
+    {
+     "at": "2026-05-22T10:50",
+     "kind": "deposit",
+     "amount": 10000,
+     "how": "Bank transfer"
+    }
+   ],
+   "charges": [],
+   "history": [
+    {
+     "at": "2026-05-22T10:50",
+     "text": "Booking made"
+    }
+   ],
+   "version": 1
+  },
+  {
+   "id": "B1053",
+   "customerId": "C102",
+   "made": "2026-05-23T09:13",
+   "from": "2026-05-25",
+   "to": "2026-06-05",
+   "lines": [
+    {
+     "itemId": "I105",
+     "name": "Cement mixer",
+     "qty": 1,
+     "back": 0,
+     "day": 2200,
+     "week": 8800,
+     "deposit": 6000
+    },
+    {
+     "itemId": "I110",
+     "name": "Plate compactor",
+     "qty": 1,
+     "back": 0,
+     "day": 3600,
+     "week": 14400,
+     "deposit": 10000
+    }
+   ],
+   "discount": 0,
+   "deposit": 0,
+   "delivery": {
+    "zone": "collect",
+    "address": "",
+    "charge": 0,
+    "freeFrom": 25000
+   },
+   "note": "",
+   "status": "out",
+   "payments": [],
+   "charges": [],
+   "history": [
+    {
+     "at": "2026-05-23T09:13",
+     "text": "Booking made"
+    },
+    {
+     "at": "2026-05-25T11:13",
+     "text": "Handed over"
+    }
+   ],
+   "version": 2
+  },
+  {
+   "id": "B1054",
+   "customerId": "C125",
+   "made": "2026-05-23T09:54",
+   "from": "2026-05-30",
+   "to": "2026-05-31",
+   "lines": [
+    {
+     "itemId": "I117",
+     "name": "Folding table, 6 ft",
+     "qty": 4,
+     "back": 0,
+     "day": 600,
+     "week": 2400,
+     "deposit": 1000
+    },
+    {
+     "itemId": "I118",
+     "name": "Folding chair",
+     "qty": 20,
+     "back": 0,
+     "day": 125,
+     "week": 500,
+     "deposit": 100
+    }
+   ],
+   "discount": 0,
+   "deposit": 6000,
+   "delivery": {
+    "zone": "mid",
+    "address": "Riverside field, Moor Road, Oakhurst TK6 2AA",
+    "charge": 3000,
+    "freeFrom": 25000
+   },
+   "note": "Picnic by the river. Through the kissing gate on foot.",
+   "status": "booked",
+   "payments": [
+    {
+     "at": "2026-05-23T09:54",
+     "kind": "hire",
+     "amount": 12800,
+     "how": "Card"
+    },
+    {
+     "at": "2026-05-23T09:54",
+     "kind": "deposit",
+     "amount": 6000,
+     "how": "Card"
+    }
+   ],
+   "charges": [],
+   "history": [
+    {
+     "at": "2026-05-23T09:54",
+     "text": "Booking made"
+    }
+   ],
+   "version": 1
+  },
+  {
+   "id": "B1055",
+   "customerId": "C111",
+   "made": "2026-05-24T08:43",
+   "from": "2026-06-01",
+   "to": "2026-06-12",
+   "lines": [
+    {
+     "itemId": "I115",
+     "name": "Garden shredder",
+     "qty": 1,
+     "back": 0,
+     "day": 3400,
+     "week": 13600,
+     "deposit": 8000
+    },
+    {
+     "itemId": "I112",
+     "name": "Hedge trimmer, petrol",
+     "qty": 1,
+     "back": 0,
+     "day": 2000,
+     "week": 8000,
+     "deposit": 4000
+    }
+   ],
+   "discount": 0,
+   "deposit": 0,
+   "delivery": {
+    "zone": "collect",
+    "address": "",
+    "charge": 0,
+    "freeFrom": 25000
+   },
+   "note": "",
+   "status": "booked",
+   "payments": [],
+   "charges": [],
+   "history": [
+    {
+     "at": "2026-05-24T08:43",
+     "text": "Booking made"
+    }
+   ],
+   "version": 1
+  },
+  {
+   "id": "B1056",
+   "customerId": "C126",
+   "made": "2026-05-25T09:06",
+   "from": "2026-05-27",
+   "to": "2026-05-30",
+   "lines": [
+    {
+     "itemId": "I109",
+     "name": "Extending ladder, 6 m",
+     "qty": 1,
+     "back": 0,
+     "day": 1400,
+     "week": 5600,
+     "deposit": 4000
+    },
+    {
+     "itemId": "I102",
+     "name": "SDS hammer drill",
+     "qty": 1,
+     "back": 0,
+     "day": 1800,
+     "week": 7200,
+     "deposit": 5000
+    }
+   ],
+   "discount": 0,
+   "deposit": 9000,
+   "delivery": {
+    "zone": "collect",
+    "address": "",
+    "charge": 0,
+    "freeFrom": 25000
+   },
+   "note": "",
+   "status": "out",
+   "payments": [
+    {
+     "at": "2026-05-25T09:06",
+     "kind": "hire",
+     "amount": 12800,
+     "how": "Card"
+    },
+    {
+     "at": "2026-05-25T09:06",
+     "kind": "deposit",
+     "amount": 9000,
+     "how": "Card"
+    }
+   ],
+   "charges": [],
+   "history": [
+    {
+     "at": "2026-05-25T09:06",
+     "text": "Booking made"
+    },
+    {
+     "at": "2026-05-27T12:42",
+     "text": "Handed over"
+    }
+   ],
+   "version": 2
+  },
+  {
+   "id": "B1057",
+   "customerId": "C103",
+   "made": "2026-05-25T09:12",
+   "from": "2026-06-06",
+   "to": "2026-06-06",
+   "lines": [
+    {
+     "itemId": "I119",
+     "name": "Bouncy castle",
+     "qty": 1,
+     "back": 0,
+     "day": 8500,
+     "week": 34000,
+     "deposit": 10000
+    }
+   ],
+   "discount": 0,
+   "deposit": 10000,
+   "delivery": {
+    "zone": "near",
+    "address": "7 Larch Close, Thornwick TK3 5NE",
+    "charge": 1800,
+    "freeFrom": 25000
+   },
+   "note": "",
+   "status": "booked",
+   "payments": [
+    {
+     "at": "2026-05-25T09:12",
+     "kind": "hire",
+     "amount": 4000,
+     "how": "Bank transfer"
+    }
+   ],
+   "charges": [],
+   "history": [
+    {
+     "at": "2026-05-25T09:12",
+     "text": "Booking made"
+    }
+   ],
+   "version": 1
+  },
+  {
+   "id": "B1058",
+   "customerId": "C129",
+   "made": "2026-05-26T08:56",
+   "from": "2026-06-12",
+   "to": "2026-06-14",
+   "lines": [
+    {
+     "itemId": "I116",
+     "name": "Marquee, 6 by 3 m",
+     "qty": 1,
+     "back": 0,
+     "day": 9500,
+     "week": 38000,
+     "deposit": 15000
+    },
+    {
+     "itemId": "I117",
+     "name": "Folding table, 6 ft",
+     "qty": 6,
+     "back": 0,
+     "day": 600,
+     "week": 2400,
+     "deposit": 1000
+    },
+    {
+     "itemId": "I118",
+     "name": "Folding chair",
+     "qty": 40,
+     "back": 0,
+     "day": 125,
+     "week": 500,
+     "deposit": 100
+    }
+   ],
+   "discount": 0,
+   "deposit": 0,
+   "delivery": {
+    "zone": "mid",
+    "address": "Village Hall, The Green, Elmsby TK5 1BB",
+    "charge": 3000,
+    "freeFrom": 25000
+   },
+   "note": "",
+   "status": "booked",
+   "payments": [],
+   "charges": [],
+   "history": [
+    {
+     "at": "2026-05-26T08:56",
+     "text": "Booking made"
+    }
+   ],
+   "version": 1
+  },
+  {
+   "id": "B1059",
+   "customerId": "C119",
+   "made": "2026-05-26T09:41",
+   "from": "2026-06-02",
+   "to": "2026-06-04",
+   "lines": [
+    {
+     "itemId": "I103",
+     "name": "Floor sander",
+     "qty": 1,
+     "back": 0,
+     "day": 3800,
+     "week": 15200,
+     "deposit": 8000
+    }
+   ],
+   "discount": 0,
+   "deposit": 8000,
+   "delivery": {
+    "zone": "collect",
+    "address": "",
+    "charge": 0,
+    "freeFrom": 25000
+   },
+   "note": "",
+   "status": "booked",
+   "payments": [],
+   "charges": [],
+   "history": [
+    {
+     "at": "2026-05-26T09:41",
+     "text": "Booking made"
+    }
+   ],
+   "version": 1
+  },
+  {
+   "id": "B1060",
+   "customerId": "C117",
+   "made": "2026-05-27T09:17",
+   "from": "2026-06-20",
+   "to": "2026-06-21",
+   "lines": [
+    {
+     "itemId": "I121",
+     "name": "Gas barbecue, large",
+     "qty": 2,
+     "back": 0,
+     "day": 3500,
+     "week": 14000,
+     "deposit": 6000
+    },
+    {
+     "itemId": "I117",
+     "name": "Folding table, 6 ft",
+     "qty": 5,
+     "back": 0,
+     "day": 600,
+     "week": 2400,
+     "deposit": 1000
+    },
+    {
+     "itemId": "I118",
+     "name": "Folding chair",
+     "qty": 30,
+     "back": 0,
+     "day": 125,
+     "week": 500,
+     "deposit": 100
+    }
+   ],
+   "discount": 5,
+   "deposit": 20000,
+   "delivery": {
+    "zone": "far",
+    "address": "The Old Rectory, Stanbridge TK8 1HN",
+    "charge": 4800,
+    "freeFrom": 25000
+   },
+   "note": "",
+   "status": "booked",
+   "payments": [],
+   "charges": [],
+   "history": [
+    {
+     "at": "2026-05-27T09:17",
+     "text": "Booking made"
+    }
+   ],
+   "version": 1
+  }
+ ],
+ "invoices": [
+  {
+   "id": "INV-2041",
+   "bookingId": "B1004",
+   "issued": "2026-04-06",
+   "due": "2026-05-06",
+   "shop": {
+    "name": "Harrow Lane Hire",
+    "address": "18 Harrow Lane, Thornwick TK3 2AB",
+    "phone": "01632 960140",
+    "email": "hello@harrowlanehire.example",
+    "vatNumber": "GB 999 0140 22"
+   },
+   "to": {
+    "name": "Thornwick Cricket Club",
+    "address": "The Pavilion, Moor Road, Thornwick TK3 7DD"
+   },
+   "from": "2026-04-03",
+   "back": "2026-04-06",
+   "lines": [
+    {
+     "text": "Patio heater",
+     "qty": 3,
+     "days": 4,
+     "amount": 28800,
+     "vat": true
+    },
+    {
+     "text": "Glasses, crate of 36",
+     "qty": 4,
+     "days": 4,
+     "amount": 12000,
+     "vat": true
+    }
+   ],
+   "total": 40800,
+   "withVat": 40800,
+   "vatRate": 20,
+   "vat": 6800
+  },
+  {
+   "id": "INV-2042",
+   "bookingId": "B1002",
+   "issued": "2026-04-08",
+   "due": "2026-05-08",
+   "shop": {
+    "name": "Harrow Lane Hire",
+    "address": "18 Harrow Lane, Thornwick TK3 2AB",
+    "phone": "01632 960140",
+    "email": "hello@harrowlanehire.example",
+    "vatNumber": "GB 999 0140 22"
+   },
+   "to": {
+    "name": "Blackwell Building Ltd",
+    "address": "Unit 4, Station Yard, Thornwick TK3 8RB"
+   },
+   "from": "2026-04-01",
+   "back": "2026-04-08",
+   "lines": [
+    {
+     "text": "Cement mixer",
+     "qty": 1,
+     "days": 8,
+     "amount": 11000,
+     "vat": true
+    },
+    {
+     "text": "Plate compactor",
+     "qty": 1,
+     "days": 8,
+     "amount": 18000,
+     "vat": true
+    }
+   ],
+   "total": 29000,
+   "withVat": 29000,
+   "vatRate": 20,
+   "vat": 4833
+  },
+  {
+   "id": "INV-2043",
+   "bookingId": "B1006",
+   "issued": "2026-04-11",
+   "due": "2026-05-11",
+   "shop": {
+    "name": "Harrow Lane Hire",
+    "address": "18 Harrow Lane, Thornwick TK3 2AB",
+    "phone": "01632 960140",
+    "email": "hello@harrowlanehire.example",
+    "vatNumber": "GB 999 0140 22"
+   },
+   "to": {
+    "name": "Mateusz Nowak",
+    "address": "58 Priory Way, Thornwick TK3 6TS"
+   },
+   "from": "2026-04-08",
+   "back": "2026-04-10",
+   "lines": [
+    {
+     "text": "Wet tile cutter",
+     "qty": 1,
+     "days": 3,
+     "amount": 7800,
+     "vat": true
+    },
+    {
+     "text": "Late: Wet tile cutter, 1 day late",
+     "amount": 2600,
+     "vat": true
+    }
+   ],
+   "total": 10400,
+   "withVat": 10400,
+   "vatRate": 20,
+   "vat": 1733
+  },
+  {
+   "id": "INV-2044",
+   "bookingId": "B1009",
+   "issued": "2026-04-17",
+   "due": "2026-05-17",
+   "shop": {
+    "name": "Harrow Lane Hire",
+    "address": "18 Harrow Lane, Thornwick TK3 2AB",
+    "phone": "01632 960140",
+    "email": "hello@harrowlanehire.example",
+    "vatNumber": "GB 999 0140 22"
+   },
+   "to": {
+    "name": "Green Acre Gardens",
+    "address": "Green Acre Nursery, Moor Road, Oakhurst TK6 3BD"
+   },
+   "from": "2026-04-13",
+   "back": "2026-04-17",
+   "lines": [
+    {
+     "text": "Lawn scarifier",
+     "qty": 1,
+     "days": 5,
+     "amount": 12000,
+     "vat": true
+    },
+    {
+     "text": "Garden shredder",
+     "qty": 1,
+     "days": 5,
+     "amount": 13600,
+     "vat": true
+    }
+   ],
+   "total": 25600,
+   "withVat": 25600,
+   "vatRate": 20,
+   "vat": 4267
+  },
+  {
+   "id": "INV-2045",
+   "bookingId": "B1011",
+   "issued": "2026-04-18",
+   "due": "2026-05-18",
+   "shop": {
+    "name": "Harrow Lane Hire",
+    "address": "18 Harrow Lane, Thornwick TK3 2AB",
+    "phone": "01632 960140",
+    "email": "hello@harrowlanehire.example",
+    "vatNumber": "GB 999 0140 22"
+   },
+   "to": {
+    "name": "Thornwick Primary School PTA",
+    "address": "School Lane, Thornwick TK3 6EA"
+   },
+   "from": "2026-04-17",
+   "back": "2026-04-18",
+   "lines": [
+    {
+     "text": "Folding chair",
+     "qty": 80,
+     "days": 2,
+     "amount": 20000,
+     "vat": true
+    },
+    {
+     "text": "Folding table, 6 ft",
+     "qty": 12,
+     "days": 2,
+     "amount": 14400,
+     "vat": true
+    },
+    {
+     "text": "Hot water urn, 20 l",
+     "qty": 2,
+     "days": 2,
+     "amount": 3600,
+     "vat": true
+    }
+   ],
+   "total": 38000,
+   "withVat": 38000,
+   "vatRate": 20,
+   "vat": 6333
+  },
+  {
+   "id": "INV-2046",
+   "bookingId": "B1014",
+   "issued": "2026-04-19",
+   "due": "2026-05-19",
+   "shop": {
+    "name": "Harrow Lane Hire",
+    "address": "18 Harrow Lane, Thornwick TK3 2AB",
+    "phone": "01632 960140",
+    "email": "hello@harrowlanehire.example",
+    "vatNumber": "GB 999 0140 22"
+   },
+   "to": {
+    "name": "Alan Featherstone",
+    "address": "Rose Cottage, Back Lane, Netherby TK7 4GF"
+   },
+   "from": "2026-04-18",
+   "back": "2026-04-19",
+   "lines": [
+    {
+     "text": "Rotavator",
+     "qty": 1,
+     "days": 2,
+     "amount": 8400,
+     "vat": true
+    }
+   ],
+   "total": 8400,
+   "withVat": 8400,
+   "vatRate": 20,
+   "vat": 1400
+  },
+  {
+   "id": "INV-2047",
+   "bookingId": "B1016",
+   "issued": "2026-04-23",
+   "due": "2026-05-23",
+   "shop": {
+    "name": "Harrow Lane Hire",
+    "address": "18 Harrow Lane, Thornwick TK3 2AB",
+    "phone": "01632 960140",
+    "email": "hello@harrowlanehire.example",
+    "vatNumber": "GB 999 0140 22"
+   },
+   "to": {
+    "name": "Megan Price",
+    "address": "15 Canal Side, Thornwick TK3 9JK"
+   },
+   "from": "2026-04-22",
+   "back": "2026-04-23",
+   "lines": [
+    {
+     "text": "Hedge trimmer, petrol",
+     "qty": 1,
+     "days": 2,
+     "amount": 4000,
+     "vat": true
+    },
+    {
+     "text": "Damage: Hedge trimmer, petrol: Blade guard cracked",
+     "amount": 2500,
+     "vat": false
+    }
+   ],
+   "total": 6500,
+   "withVat": 4000,
+   "vatRate": 20,
+   "vat": 667
+  },
+  {
+   "id": "INV-2048",
+   "bookingId": "B1015",
+   "issued": "2026-04-24",
+   "due": "2026-05-24",
+   "shop": {
+    "name": "Harrow Lane Hire",
+    "address": "18 Harrow Lane, Thornwick TK3 2AB",
+    "phone": "01632 960140",
+    "email": "hello@harrowlanehire.example",
+    "vatNumber": "GB 999 0140 22"
+   },
+   "to": {
+    "name": "Blackwell Building Ltd",
+    "address": "Unit 4, Station Yard, Thornwick TK3 8RB"
+   },
+   "from": "2026-04-20",
+   "back": "2026-04-24",
+   "lines": [
+    {
+     "text": "Scaffold tower, 4 m",
+     "qty": 1,
+     "days": 5,
+     "amount": 18000,
+     "vat": true
+    }
+   ],
+   "total": 18000,
+   "withVat": 18000,
+   "vatRate": 20,
+   "vat": 3000
+  },
+  {
+   "id": "INV-2049",
+   "bookingId": "B1021",
+   "issued": "2026-05-04",
+   "due": "2026-06-03",
+   "shop": {
+    "name": "Harrow Lane Hire",
+    "address": "18 Harrow Lane, Thornwick TK3 2AB",
+    "phone": "01632 960140",
+    "email": "hello@harrowlanehire.example",
+    "vatNumber": "GB 999 0140 22"
+   },
+   "to": {
+    "name": "Caroline Ashdown",
+    "address": "The Old Rectory, Stanbridge TK8 1HN"
+   },
+   "from": "2026-04-30",
+   "back": "2026-05-04",
+   "lines": [
+    {
+     "text": "Marquee, 6 by 3 m",
+     "qty": 1,
+     "days": 5,
+     "amount": 36000,
+     "vat": true
+    },
+    {
+     "text": "Folding table, 6 ft",
+     "qty": 10,
+     "days": 5,
+     "amount": 24000,
+     "vat": true
+    },
+    {
+     "text": "Folding chair",
+     "qty": 60,
+     "days": 5,
+     "amount": 30000,
+     "vat": true
+    },
+    {
+     "text": "Glasses, crate of 36",
+     "qty": 4,
+     "days": 5,
+     "amount": 12000,
+     "vat": true
+    }
+   ],
+   "total": 102000,
+   "withVat": 102000,
+   "vatRate": 20,
+   "vat": 17000
+  },
+  {
+   "id": "INV-2050",
+   "bookingId": "B1022",
+   "issued": "2026-05-05",
+   "due": "2026-06-04",
+   "shop": {
+    "name": "Harrow Lane Hire",
+    "address": "18 Harrow Lane, Thornwick TK3 2AB",
+    "phone": "01632 960140",
+    "email": "hello@harrowlanehire.example",
+    "vatNumber": "GB 999 0140 22"
+   },
+   "to": {
+    "name": "Peter Lomas",
+    "address": "77 Moor Road, Oakhurst TK6 2DT"
+   },
+   "from": "2026-04-28",
+   "back": "2026-05-05",
+   "lines": [
+    {
+     "text": "Cement mixer",
+     "qty": 1,
+     "days": 8,
+     "amount": 11000,
+     "vat": true
+    }
+   ],
+   "total": 11000,
+   "withVat": 11000,
+   "vatRate": 20,
+   "vat": 1833
+  },
+  {
+   "id": "INV-2051",
+   "bookingId": "B1019",
+   "issued": "2026-05-08",
+   "due": "2026-06-07",
+   "shop": {
+    "name": "Harrow Lane Hire",
+    "address": "18 Harrow Lane, Thornwick TK3 2AB",
+    "phone": "01632 960140",
+    "email": "hello@harrowlanehire.example",
+    "vatNumber": "GB 999 0140 22"
+   },
+   "to": {
+    "name": "Calder and Sons Roofing",
+    "address": "Unit 11, Station Yard, Thornwick TK3 8RC"
+   },
+   "from": "2026-04-27",
+   "back": "2026-05-08",
+   "lines": [
+    {
+     "text": "Scaffold tower, 4 m",
+     "qty": 1,
+     "days": 12,
+     "amount": 40500,
+     "vat": true
+    }
+   ],
+   "total": 40500,
+   "withVat": 40500,
+   "vatRate": 20,
+   "vat": 6750
+  },
+  {
+   "id": "INV-2052",
+   "bookingId": "B1026",
+   "issued": "2026-05-10",
+   "due": "2026-06-09",
+   "shop": {
+    "name": "Harrow Lane Hire",
+    "address": "18 Harrow Lane, Thornwick TK3 2AB",
+    "phone": "01632 960140",
+    "email": "hello@harrowlanehire.example",
+    "vatNumber": "GB 999 0140 22"
+   },
+   "to": {
+    "name": "Elmsby Parish Council",
+    "address": "Village Hall, The Green, Elmsby TK5 1BB"
+   },
+   "from": "2026-05-08",
+   "back": "2026-05-10",
+   "lines": [
+    {
+     "text": "Marquee, 6 by 3 m",
+     "qty": 2,
+     "days": 3,
+     "amount": 54000,
+     "vat": true
+    },
+    {
+     "text": "Folding table, 6 ft",
+     "qty": 14,
+     "days": 3,
+     "amount": 25200,
+     "vat": true
+    },
+    {
+     "text": "Folding chair",
+     "qty": 80,
+     "days": 3,
+     "amount": 30000,
+     "vat": true
+    },
+    {
+     "text": "Hot water urn, 20 l",
+     "qty": 2,
+     "days": 3,
+     "amount": 5400,
+     "vat": true
+    },
+    {
+     "text": "Speaker and microphone set",
+     "qty": 1,
+     "days": 3,
+     "amount": 12000,
+     "vat": true
+    }
+   ],
+   "total": 126600,
+   "withVat": 126600,
+   "vatRate": 20,
+   "vat": 21100
+  },
+  {
+   "id": "INV-2053",
+   "bookingId": "B1029",
+   "issued": "2026-05-10",
+   "due": "2026-06-09",
+   "shop": {
+    "name": "Harrow Lane Hire",
+    "address": "18 Harrow Lane, Thornwick TK3 2AB",
+    "phone": "01632 960140",
+    "email": "hello@harrowlanehire.example",
+    "vatNumber": "GB 999 0140 22"
+   },
+   "to": {
+    "name": "Sarah Thompson",
+    "address": "Orchard House, Netherby TK7 4JR"
+   },
+   "from": "2026-05-09",
+   "back": "2026-05-10",
+   "lines": [
+    {
+     "text": "Folding table, 6 ft",
+     "qty": 6,
+     "days": 2,
+     "amount": 7200,
+     "vat": true
+    },
+    {
+     "text": "Folding chair",
+     "qty": 36,
+     "days": 2,
+     "amount": 9000,
+     "vat": true
+    }
+   ],
+   "total": 16200,
+   "withVat": 16200,
+   "vatRate": 20,
+   "vat": 2700
+  },
+  {
+   "id": "INV-2054",
+   "bookingId": "B1032",
+   "issued": "2026-05-15",
+   "due": "2026-06-14",
+   "shop": {
+    "name": "Harrow Lane Hire",
+    "address": "18 Harrow Lane, Thornwick TK3 2AB",
+    "phone": "01632 960140",
+    "email": "hello@harrowlanehire.example",
+    "vatNumber": "GB 999 0140 22"
+   },
+   "to": {
+    "name": "Green Acre Gardens",
+    "address": "Green Acre Nursery, Moor Road, Oakhurst TK6 3BD"
+   },
+   "from": "2026-05-12",
+   "back": "2026-05-15",
+   "lines": [
+    {
+     "text": "Rotavator",
+     "qty": 1,
+     "days": 4,
+     "amount": 16800,
+     "vat": true
+    },
+    {
+     "text": "Hedge trimmer, petrol",
+     "qty": 2,
+     "days": 4,
+     "amount": 16000,
+     "vat": true
+    }
+   ],
+   "total": 32800,
+   "withVat": 32800,
+   "vatRate": 20,
+   "vat": 5467
+  },
+  {
+   "id": "INV-2055",
+   "bookingId": "B1033",
+   "issued": "2026-05-17",
+   "due": "2026-06-16",
+   "shop": {
+    "name": "Harrow Lane Hire",
+    "address": "18 Harrow Lane, Thornwick TK3 2AB",
+    "phone": "01632 960140",
+    "email": "hello@harrowlanehire.example",
+    "vatNumber": "GB 999 0140 22"
+   },
+   "to": {
+    "name": "Naomi Fairclough",
+    "address": "5 Riverside Mews, Thornwick TK3 9CW"
+   },
+   "from": "2026-05-15",
+   "back": "2026-05-17",
+   "lines": [
+    {
+     "text": "Speaker and microphone set",
+     "qty": 1,
+     "days": 3,
+     "amount": 12000,
+     "vat": true
+    },
+    {
+     "text": "Disco lights",
+     "qty": 2,
+     "days": 3,
+     "amount": 9600,
+     "vat": true
+    },
+    {
+     "text": "Glasses, crate of 36",
+     "qty": 3,
+     "days": 3,
+     "amount": 6750,
+     "vat": true
+    }
+   ],
+   "total": 28350,
+   "withVat": 28350,
+   "vatRate": 20,
+   "vat": 4725
+  },
+  {
+   "id": "INV-2056",
+   "bookingId": "B1035",
+   "issued": "2026-05-19",
+   "due": "2026-06-18",
+   "shop": {
+    "name": "Harrow Lane Hire",
+    "address": "18 Harrow Lane, Thornwick TK3 2AB",
+    "phone": "01632 960140",
+    "email": "hello@harrowlanehire.example",
+    "vatNumber": "GB 999 0140 22"
+   },
+   "to": {
+    "name": "Colin Sharpe",
+    "address": "33 Weaver Terrace, Thornwick TK3 4PN"
+   },
+   "from": "2026-05-16",
+   "back": "2026-05-18",
+   "lines": [
+    {
+     "text": "Patio heater",
+     "qty": 2,
+     "days": 3,
+     "amount": 14400,
+     "vat": true
+    },
+    {
+     "text": "Gas barbecue, large",
+     "qty": 1,
+     "days": 3,
+     "amount": 10500,
+     "vat": true
+    },
+    {
+     "text": "Late: Patio heater, 1 day late",
+     "amount": 4800,
+     "vat": true
+    },
+    {
+     "text": "Late: Gas barbecue, large, 1 day late",
+     "amount": 3500,
+     "vat": true
+    }
+   ],
+   "total": 33200,
+   "withVat": 33200,
+   "vatRate": 20,
+   "vat": 5533
+  },
+  {
+   "id": "INV-2057",
+   "bookingId": "B1038",
+   "issued": "2026-05-25",
+   "due": "2026-06-24",
+   "shop": {
+    "name": "Harrow Lane Hire",
+    "address": "18 Harrow Lane, Thornwick TK3 2AB",
+    "phone": "01632 960140",
+    "email": "hello@harrowlanehire.example",
+    "vatNumber": "GB 999 0140 22"
+   },
+   "to": {
+    "name": "Thornwick Cricket Club",
+    "address": "The Pavilion, Moor Road, Thornwick TK3 7DD"
+   },
+   "from": "2026-05-22",
+   "back": "2026-05-25",
+   "lines": [
+    {
+     "text": "Folding table, 6 ft",
+     "qty": 8,
+     "days": 4,
+     "amount": 19200,
+     "vat": true
+    },
+    {
+     "text": "Folding chair",
+     "qty": 50,
+     "days": 4,
+     "amount": 25000,
+     "vat": true
+    },
+    {
+     "text": "Glasses, crate of 36",
+     "qty": 5,
+     "days": 4,
+     "amount": 15000,
+     "vat": true
+    }
+   ],
+   "total": 59200,
+   "withVat": 59200,
+   "vatRate": 20,
+   "vat": 9867
+  }
+ ],
+ "texts": [
+  {
+   "id": "T1",
+   "bookingId": "B1021",
+   "kind": "out",
+   "day": "2026-04-30",
+   "to": "07700 900307",
+   "text": "Harrow Lane Hire: your hire B1021 is on its way. Questions? 01632 960140",
+   "state": "sent",
+   "tries": 1,
+   "at": "2026-04-30T09:43"
+  },
+  {
+   "id": "T2",
+   "bookingId": "B1050",
+   "kind": "back",
+   "day": "2026-05-14",
+   "to": "07700 900385",
+   "text": "Harrow Lane Hire: your hire B1050 is due back. Questions? 01632 960140",
+   "state": "sent",
+   "tries": 1,
+   "at": "2026-05-14T09:38"
+  },
+  {
+   "id": "T3",
+   "bookingId": "B1043",
+   "kind": "out",
+   "day": "2026-05-25",
+   "to": "07700 900450",
+   "text": "Harrow Lane Hire: your hire B1043 is on its way. Questions? 01632 960140",
+   "state": "sent",
+   "tries": 1,
+   "at": "2026-05-25T09:49"
+  },
+  {
+   "id": "T4",
+   "bookingId": "B1046",
+   "kind": "back",
+   "day": "2026-05-26",
+   "to": "07700 900372",
+   "text": "Harrow Lane Hire: your hire B1046 is due back. Questions? 01632 960140",
+   "state": "sent",
+   "tries": 1,
+   "at": "2026-05-26T09:43"
+  },
+  {
+   "id": "T5",
+   "bookingId": "B1051",
+   "kind": "back",
+   "day": "2026-05-27",
+   "to": "07700 900294",
+   "text": "Harrow Lane Hire: your hire B1051 is due back. Questions? 01632 960140",
+   "state": "sent",
+   "tries": 1,
+   "at": "2026-05-27T09:34"
+  }
+ ],
+ "next": {
+  "booking": 1061,
+  "item": 126,
+  "customer": 131,
+  "invoice": 2058,
+  "text": 6
+ }
+}

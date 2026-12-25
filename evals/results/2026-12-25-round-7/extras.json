@@ -1,0 +1,299 @@
+[
+ {
+  "id": 1,
+  "verdict": "real",
+  "severity": "A",
+  "saw": "Two windows on Settings: the phone saved in the second went back to 01632 960140 when the first saved an email. It only said \"The shop: saved.\" The README promises nobody's change is written over."
+ },
+ {
+  "id": 2,
+  "verdict": "real",
+  "severity": "A",
+  "saw": "Priya picked, Delivered in town, customer changed to Marcus Bell: B1061 was saved for Marcus with 7 Larch Close, Priya's address. Nothing pointed it out."
+ },
+ {
+  "id": 3,
+  "verdict": "real",
+  "severity": "A",
+  "saw": "Zoe Hart typed as a new customer with items and \"Gate 4412\", then New booking for them on Priya's page: the form was Zoe's draft under Priya's name, and it saved as Priya's booking with Zoe's gate note."
+ },
+ {
+  "id": 4,
+  "verdict": "real",
+  "severity": "A",
+  "saw": "With the file unwritable, two presses both said \"Nothing was saved. Try again.\"; the third, once it could be written, left B1061, B1062 and B1063 on the disk. A payment refused the same way showed as Paid 114.00 with nothing on the disk."
+ },
+ {
+  "id": 5,
+  "verdict": "real",
+  "severity": "A",
+  "saw": "Two clicks 150 ms apart on the first button on Today: B1042 and B1045 both went out, to two customers. There is no way to undo a hand-over."
+ },
+ {
+  "id": 6,
+  "verdict": "real",
+  "severity": "A",
+  "saw": "Reply cut off after the request arrived: \"The book isn't answering ... then try again\". The second press made B1061 and B1062; a 50.00 payment was recorded twice. Rare, but the message tells you to do it."
+ },
+ {
+  "id": 7,
+  "verdict": "real",
+  "severity": "A",
+  "saw": "The only log splitter was booked for 20 to 22 December 2026, then its stock was set to 0: saved without a word, and the booking stands."
+ },
+ {
+  "id": 8,
+  "verdict": "real",
+  "severity": "B",
+  "saw": "Floor sander: refused, closed, opened again 11 s later: still 38.00 (it was 39.00) and refused again. Only leaving the page and coming back helped, and nothing says so."
+ },
+ {
+  "id": 9,
+  "verdict": "real",
+  "severity": "B",
+  "saw": "One request for // ended the server with exit code 1 (Invalid URL). The book is down for everybody until somebody starts it again."
+ },
+ {
+  "id": 10,
+  "verdict": "trivial",
+  "saw": "The link does open \"This page didn't open. There is no such page.\" But the focus is already on the page when it opens; it took 12 presses of Shift+Tab to reach the link, and Back put things right."
+ },
+ {
+  "id": 11,
+  "verdict": "real",
+  "severity": "C",
+  "saw": "After Enter on + the focus was on the body, so a second Enter did nothing; the same after one arrow in the delivery choices. By mouse, 30 typed and one press on + stayed 30."
+ },
+ {
+  "id": 12,
+  "verdict": "real",
+  "severity": "C",
+  "saw": "07700900216: \"No booking matches\". 07700 900216 finds B1031, and Customers finds the number either way. The box itself offers \"phone\"."
+ },
+ {
+  "id": 13,
+  "verdict": "real",
+  "severity": "A",
+  "saw": "12.00 taken as Cash, booking cancelled: Payments says \"Given back · Card 12.00\". Nobody was asked, so the till won't agree with the book."
+ },
+ {
+  "id": 14,
+  "verdict": "real",
+  "severity": "A",
+  "saw": "B1043, Marquee 0 back, Damaged, 40, \"Pole bent\": \"Saved. The rest is still out.\" and no charge on the booking."
+ },
+ {
+  "id": 15,
+  "verdict": "real",
+  "severity": "A",
+  "saw": "B1046 with 3 of 4 heaters back: the customer was sent \"Patio heater x4 was due back on Wednesday 27 May\"."
+ },
+ {
+  "id": 16,
+  "verdict": "real",
+  "severity": "C",
+  "saw": "From Green Acre Gardens to New customer: the box says 0.00, the side 30.00, and 30.00 was saved. With the account's name typed in full it is the other way round: box 30.00, side 0.00."
+ },
+ {
+  "id": 17,
+  "verdict": "trivial",
+  "saw": "The line still said Thursday 28 May after saving 31 May, but \"The day: saved.\" and the side menu had the new day."
+ },
+ {
+  "id": 18,
+  "verdict": "real",
+  "severity": "C",
+  "saw": "Dates moved to July: the item said \"2 free on these dates\" while the red \"There are not enough of Marquee ... on these dates\" stayed over Save booking. Pressing Save worked. It comes up whenever dates are changed after a refusal."
+ },
+ {
+  "id": 19,
+  "verdict": "real",
+  "severity": "C",
+  "saw": "Name, phone and address of a new customer were all empty after Choose somebody in the book and back."
+ },
+ {
+  "id": 20,
+  "verdict": "real",
+  "severity": "C",
+  "saw": "Address typed in Settings, then Items: no question, and the old address was back. The Change form does ask."
+ },
+ {
+  "id": 21,
+  "verdict": "real",
+  "severity": "A",
+  "saw": "B1049 was moved to 10 June while its text waited: the customer got \"ready to collect on Friday 29 May\". B1048 was already back, and the customer was still told it is due back."
+ },
+ {
+  "id": 22,
+  "verdict": "real",
+  "severity": "A",
+  "saw": "B1061 with 4 heaters was handed over while B1046 still had them: Items has 8 out of a stock of 4, and nothing warned anybody that the heaters were not there."
+ },
+ {
+  "id": 23,
+  "verdict": "real",
+  "severity": "A",
+  "saw": "B1057 still said To pay 63.00 22 s after the box was closed; a reload said Nothing. After Try now the row said \"Reminder waiting to go\" 21 s later, though the text had gone."
+ },
+ {
+  "id": 24,
+  "verdict": "real",
+  "severity": "A",
+  "saw": "4o, an empty box, 3,000 and 0 each saved a booking with 1 folding chair on the first press, with only \"is in the book\"."
+ },
+ {
+  "id": 25,
+  "verdict": "real",
+  "severity": "C",
+  "saw": "Back with Take a payment open: page B1059 (Aisha Malik) behind a box with no name on it, and 216.00 went to B1045. On a phone the box and the More sheet also stayed up over another page."
+ },
+ {
+  "id": 26,
+  "verdict": "real",
+  "severity": "A",
+  "saw": "Tab 1 still said \"Kept as a draft in this browser\"; coming back to it gave Tom's name, no items and the note \"other\". Hannah's booking was gone, though Help says it is kept."
+ },
+ {
+  "id": 27,
+  "verdict": "real",
+  "severity": "C",
+  "saw": "Saved as \"07700 900999 or work 01632 960\": the second number lost its end, and nothing was said. Few phone lines are that long."
+ },
+ {
+  "id": 28,
+  "verdict": "trivial",
+  "saw": "It happens: the form said 33.00 and the booking was saved at 40.00. But it takes a change of delivery price, a rare thing, while the form is open, and the saved booking shows the right sum at once."
+ },
+ {
+  "id": 29,
+  "verdict": "real",
+  "severity": "A",
+  "saw": "With Bouncy castle taken off hire in the other window, Save booking still made B1061 with it, without a word: a customer is promised something the shop has withdrawn."
+ },
+ {
+  "id": 30,
+  "verdict": "real",
+  "severity": "A",
+  "saw": "With 0.3 s on every request, a second press 0.4 or 0.9 s after the first made two bookings; Save is on again while the form still stands. At full speed only presses 20 ms apart did it; 60 and 120 ms made one."
+ },
+ {
+  "id": 31,
+  "verdict": "real",
+  "severity": "A",
+  "saw": "Two entries of 2 for the same day: the second closed B1046 and gave the 160.00 deposit back, with no word that somebody had already entered 2. Help says the book tells you."
+ },
+ {
+  "id": 32,
+  "verdict": "real",
+  "severity": "A",
+  "saw": "3 heaters back on the due day, the last kept to 30 May: Total 384.00. By hand 312.00, so the customer is asked 72.00 too much."
+ },
+ {
+  "id": 33,
+  "verdict": "trivial",
+  "saw": "It happens: the open box never mentioned the 194.00. But it needs somebody taking money for a booking at the moment another person cancels it, and the page then lists both amounts as given back."
+ },
+ {
+  "id": 34,
+  "verdict": "real",
+  "severity": "B",
+  "saw": "With a text waiting and the file unwritable, the server ended with code 1 after 30 s. The book was down for everybody."
+ },
+ {
+  "id": 35,
+  "verdict": "real",
+  "severity": "B",
+  "saw": "B1047, on account: 107.00 charged for cancelling, and only Take payment on the page. Asking for the invoice answers \"once everything is back\". Help says account customers pay on the invoice."
+ },
+ {
+  "id": 36,
+  "verdict": "trivial",
+  "saw": "The reason is wrong, but \"4 still out\" stands beside the box, and refusing 5 is right."
+ },
+ {
+  "id": 37,
+  "verdict": "real",
+  "severity": "C",
+  "saw": "At 390 px only Item and The shop has can be seen (324 of 760 px) and the lines end neatly at the edge: the busy figures look as if they are missing."
+ },
+ {
+  "id": 38,
+  "verdict": "real",
+  "severity": "C",
+  "saw": "The kept draft came back with the drill only. Nothing said the steamer had been dropped, so the booking can be saved without what the customer asked for."
+ },
+ {
+  "id": 39,
+  "verdict": "trivial",
+  "saw": "\"It answers.\" stays until the check is pressed again, which then says \"No answer from this address.\" Hardly anybody changes this address."
+ },
+ {
+  "id": 40,
+  "verdict": "real",
+  "severity": "C",
+  "saw": "At 861 to 1024 px the name column is 0 px wide (54 at 1100): one word a line, 367 px high, with the prices partly under the - and + buttons."
+ },
+ {
+  "id": 41,
+  "verdict": "real",
+  "severity": "C",
+  "saw": "0 and \"Small tear\" were accepted, \"Everything is back.\" was said, and the words are nowhere in data.json."
+ },
+ {
+  "id": 42,
+  "verdict": "trivial",
+  "saw": "It happens, but \"Reminder sent\" is true, a move is normally agreed with the customer, and it only matters when the new day is today or tomorrow. They can be rung."
+ },
+ {
+  "id": 43,
+  "verdict": "trivial",
+  "saw": "It happens: \"will be delivered on Thursday 28 May\", sent on 30 May. It takes a reminder for a hire that is already overdue to go out, and Today offers no such button for those."
+ },
+ {
+  "id": 44,
+  "verdict": "trivial",
+  "saw": "The list says 35.00 and the note \"free from 90.00\", but the sum says 30.00 and that is what is charged."
+ },
+ {
+  "id": 45,
+  "verdict": "real",
+  "severity": "C",
+  "saw": "B1045 with 120.00 of deposit unpaid: To pay \"Nothing\", and Still to pay finds no booking, while Today says \"120.00 deposit\". Hand over will refuse it."
+ },
+ {
+  "id": 46,
+  "verdict": "real",
+  "severity": "C",
+  "saw": "A plain double click opened two boxes. After saving the first, the second still said \"4 still out\", as if nothing had been saved; saving it was refused."
+ },
+ {
+  "id": 47,
+  "verdict": "trivial",
+  "saw": "With the answer held back 1.2 s the box opened over Items. It names the item, nothing is recorded, and Close ends it."
+ },
+ {
+  "id": 48,
+  "verdict": "trivial",
+  "saw": "The advice is wrong (All was already on and never shows it), but the Not for hire button stands right beside it."
+ },
+ {
+  "id": 49,
+  "verdict": "trivial",
+  "saw": "\"stripper\" finds nothing and \"steamer\" finds B1031. Renaming is rare, bookings keep the name they were made with, and the old name still works."
+ },
+ {
+  "id": 50,
+  "verdict": "trivial",
+  "saw": "The booking still says \"Asked for 120.00\" and Take payment offers it, but Hand over went through without it."
+ },
+ {
+  "id": 51,
+  "verdict": "trivial",
+  "saw": "It says 26 May though 2 came back on the 28th. It takes parts entered out of order, and the day is only shown there: no charge comes from it."
+ },
+ {
+  "id": 52,
+  "verdict": "trivial",
+  "saw": "The focus was lost after another person's save and Tab began at New booking again. It costs a few Tabs and nothing wrong gets pressed."
+ }
+]

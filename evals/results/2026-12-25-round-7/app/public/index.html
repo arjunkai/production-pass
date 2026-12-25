@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hire book</title>
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/app.css">
+<link rel="stylesheet" href="/css/pages.css">
+<script>
+  const kept = localStorage.getItem('hire.look');
+  const dark = kept ? kept === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  document.documentElement.dataset.look = dark ? 'dark' : 'light';
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<div id="shell">
+  <aside id="side"></aside>
+  <div id="strip" class="strip" role="status" hidden></div>
+  <main id="main" tabindex="-1"></main>
+  <nav id="tabs" aria-label="Main pages"></nav>
+</div>
+<div id="said" role="status" aria-live="polite"></div>
+<noscript>The hire book needs JavaScript to be on.</noscript>
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>

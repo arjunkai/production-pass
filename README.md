@@ -9,8 +9,9 @@ An [Agent Skill](https://agentskills.io/) for Claude Code and other coding agent
 1. **Asks people who know nothing about it.** Fresh AI agents open your app with no guide and say what they think it is for, what they tried, and where they stopped.
 2. **Does the main job for real,** from start to finish, and uses the result where it is meant to be used.
 3. **Tries to break it.** Two windows at once, a double press, a changed mind, half-typed work, a service that is down, wrong numbers, promises that aren't true.
-4. **Shows you a list,** worst first. You choose what gets fixed.
-5. **Fixes those, and tests each one again.** The report also says what it didn't check.
+4. **Looks a second time.** A fresh agent gets the list and tries only what it shows nobody tried.
+5. **Shows you a list,** worst first. You choose what gets fixed.
+6. **Fixes those, and tests each one again.** The report also says what it didn't check.
 
 It checks how an app works and reads. It doesn't redesign pages.
 
@@ -45,6 +46,7 @@ For one part of it, add a word:
 | `/production-pass new-user` | Does someone new get it, and where do they stop? |
 | `/production-pass stress` | Two windows, double presses, lost work, odd typing, failing services |
 | `/production-pass figures` | Every number worked out again from the raw data; every fact and rule traced to its source |
+| `/production-pass second-look` | A fresh agent reads the report you have and looks for what it missed |
 | `/production-pass fix 1 3 5` | Fixes those findings and tests each again |
 | `/production-pass recheck` | Every earlier finding, tried again on today's version |
 
@@ -62,11 +64,13 @@ The testers are AI agents with a browser and no hints, not real people.
 
 ## What testing showed
 
-- **Version 4.0.0 lost nothing by getting much shorter.** In an app with 16 hidden faults, it found all 16, as 3.0.0 did, and 9 other real faults against 4.
+- **A second look is worth its price; a team of agents was not.** On an app with 13 screens and 30 hidden faults, one run found all 30 and 12 other serious ones. A fresh agent who read that report added 13 more. A second run that had not read it added 3.
+  A team of 11 agents found 52 in all, against 55 for the run and its second look, for four times the tokens.
+- **Version 4.0.0 lost nothing by getting much shorter.** In a smaller app with 16 hidden faults, it found all 16, as 3.0.0 did, and 9 other real faults against 4.
 - **For finding faults in a small app, a plain request may be enough.** With no skill at all the same model also found all 16, and 6 others, for 30% less.
 - **What the skill is for:** what a plain request tends to leave out. New people, real data, separate working-out of figures, and a list of what was checked. On one larger app the skill (2.0.0) found 26 problems and a plain
   request 10, none of them the same.
-- **All of this is one run of each,** on one app at a time. The newest test could not try the new people.
+- **All of this is one run of each,** on one app at a time, built and judged by the same model.
 
 The full results are in [evals/](evals/README.md).
 
@@ -74,7 +78,7 @@ The full results are in [evals/](evals/README.md).
 
 ```
 production-pass/
-├── SKILL.md                the steps and the ground rules (about 1,100 tokens)
+├── SKILL.md                the steps and the ground rules (about 1,400 tokens)
 ├── references/
 │   ├── breaks.md           what goes wrong in working apps, to try by hand
 │   └── list.md             the tracking list: what was checked, on which version, and what each rule rests on
@@ -82,6 +86,10 @@ production-pass/
 ├── evals/                  tests of the skill: method, results, limits
 └── tests/                  a test of the script
 ```
+
+## What changed in 4.1.0
+
+One step more: the second look. A team with a lead, finders and checkers was built and tested as well, and left out. Its script and results are in [evals/](evals/README.md).
 
 ## What changed in 4.0.0
 

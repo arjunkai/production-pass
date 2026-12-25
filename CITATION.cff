@@ -3,13 +3,13 @@ message: "If you use production-pass in your work, please cite it as below."
 title: "production-pass: an Agent Skill that uses your app like real people do"
 abstract: >-
   Uses your app like real people do, finds what breaks, and fixes it.
-  Version 4.0.0 keeps only what found real faults in use. That rests on two apps and one small test with hidden faults;
+  Version 4 keeps only what found real faults in use, and 4.1.0 adds a second look. That rests on two apps and two tests with hidden faults;
   the README gives the figures and the limits.
 authors:
   - family-names: Bansal
     given-names: Arjun
-version: 4.0.0
-date-released: 2026-12-24
+version: 4.1.0
+date-released: 2026-12-25
 license: MIT
 repository-code: "https://github.com/arjunkai/production-pass"
 url: "https://github.com/arjunkai/production-pass"

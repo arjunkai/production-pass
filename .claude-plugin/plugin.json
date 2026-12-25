@@ -1,6 +1,6 @@
 {
   "name": "production-pass",
-  "version": "4.0.0",
+  "version": "4.1.0",
   "description": "Uses your app like real people do, finds what breaks, and fixes it. New people first, then two windows, lost work, failing services and wrong numbers. It does not redesign.",
   "author": {
     "name": "Arjun Bansal",
