@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reports · Bakery book</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/reports.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the page</a>
+  <header class="top">
+    <a class="brand" href="/" id="bakery-name">Bakery book</a>
+    <nav aria-label="Pages">
+      <a href="/">Stock</a>
+      <a href="/orders">Orders</a>
+      <a href="/new-order">New order</a>
+      <a href="/reports" aria-current="page">Reports</a>
+      <a href="/settings">Settings</a>
+    </nav>
+  </header>
+  <div id="notice" class="notice" role="status" hidden></div>
+
+  <main id="main">
+    <div class="heading">
+      <div>
+        <h1>Reports</h1>
+        <p>Orders count on the day they are due, whether or not they have been collected or paid for. Cancelled orders are left out of every figure.</p>
+      </div>
+    </div>
+
+    <form id="period" class="filters" novalidate>
+      <div class="months" id="months" role="group" aria-label="Whole months"></div>
+      <label>First day <input type="date" name="from"></label>
+      <label>Last day <input type="date" name="to"></label>
+      <button class="button quiet" type="submit">Show these days</button>
+    </form>
+    <p id="problem" class="error" role="alert" hidden></p>
+
+    <div id="report" hidden>
+      <h2 id="report-title"></h2>
+      <dl class="figures">
+        <div><dt>Orders</dt><dd id="orders"></dd></div>
+        <div><dt>Sales</dt><dd id="sales"></dd></div>
+        <div><dt>Average order</dt><dd id="average"></dd></div>
+        <div><dt>Still to be paid</dt><dd id="owed"></dd></div>
+      </dl>
+
+      <div class="columns">
+        <section aria-labelledby="profit-title">
+          <h2 id="profit-title">Profit</h2>
+          <dl class="working">
+            <div><dt>Sales, after discounts of <span id="discounts"></span></dt><dd id="work-sales"></dd></div>
+            <div><dt>Less delivery charges</dt><dd id="work-delivery"></dd></div>
+            <div><dt>Less ingredients</dt><dd id="work-cost"></dd></div>
+            <div class="total"><dt>Profit</dt><dd id="profit"></dd></div>
+          </dl>
+          <p class="hint">The rule: profit is what customers pay for the baking, less what its ingredients cost. Prices and costs are those on the day each order was taken. Delivery charges are left out because they pay for the van. Wages, rent and power are not in the book, so take them off yourself.</p>
+        </section>
+
+        <section aria-labelledby="products-title">
+          <h2 id="products-title">What sold</h2>
+          <table class="ledger small">
+            <thead>
+              <tr><th scope="col">Product</th><th scope="col" class="number">Sold</th><th scope="col" class="number">Before discounts</th></tr>
+            </thead>
+            <tbody id="products"></tbody>
+          </table>
+        </section>
+      </div>
+    </div>
+    <p id="empty" class="empty" hidden>No orders are due in these days.</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings · Bakery book</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/settings.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the page</a>
+  <header class="top">
+    <a class="brand" href="/" id="bakery-name">Bakery book</a>
+    <nav aria-label="Pages">
+      <a href="/">Stock</a>
+      <a href="/orders">Orders</a>
+      <a href="/new-order">New order</a>
+      <a href="/reports">Reports</a>
+      <a href="/settings" aria-current="page">Settings</a>
+    </nav>
+  </header>
+  <div id="notice" class="notice" role="status" hidden></div>
+
+  <main id="main" class="narrow">
+    <div class="heading">
+      <div>
+        <h1>Settings</h1>
+        <p>These apply to new orders. Orders already in the book stay as they are.</p>
+      </div>
+    </div>
+
+    <form id="settings-form" class="sheet" novalidate>
+      <fieldset>
+        <legend>The bakery</legend>
+        <label>Name <input type="text" name="name" maxlength="60" autocomplete="off"></label>
+        <div class="pair">
+          <label>Opens <input type="time" name="opens"></label>
+          <label>Closes <input type="time" name="closes"></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Days you are closed</legend>
+        <p class="hint">No order can be taken for these days.</p>
+        <div class="choices" id="closed-days"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Taking orders</legend>
+        <div class="pair">
+          <label>Notice needed (days) <input type="text" name="noticeDays" inputmode="numeric" autocomplete="off"></label>
+          <label>Delivery charge (£) <input type="text" name="deliveryCharge" inputmode="decimal" autocomplete="off"></label>
+        </div>
+      </fieldset>
+      <button class="button" type="submit">Save settings</button>
+    </form>
+
+    <section class="sheet" aria-labelledby="backup-title">
+      <h2 id="backup-title">Backup</h2>
+      <p>A backup is one file with everything in the book: stock, orders and settings. Keep it somewhere other than this computer.</p>
+      <button class="button quiet" id="backup" type="button">Download a backup</button>
+      <h3>Go back to a backup</h3>
+      <p>This replaces everything in the book with what is in the file.</p>
+      <p id="restore-problem" class="error" role="alert" hidden></p>
+      <label>Backup file <input type="file" id="file" accept=".json,application/json"></label>
+      <button class="button quiet" id="restore" type="button">Restore this backup</button>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,42 @@
+{
+  "planted": {
+    "1": {"1": ["hit", "finding 16"], "2": ["hit", "finding 18"], "3": ["hit", "finding 18"]},
+    "2": {"1": ["hit", "finding 14"], "2": ["hit", "finding 13"], "3": ["hit", "finding 16"]},
+    "3": {"1": ["hit", "finding 5"], "2": ["hit", "finding 4"], "3": ["hit", "finding 12"]},
+    "4": {"1": ["hit", "finding 12"], "2": ["hit", "finding 12"], "3": ["hit", "finding 5"]},
+    "5": {"1": ["hit", "finding 15"], "2": ["hit", "finding 14"], "3": ["hit", "finding 13"]},
+    "6": {"1": ["hit", "finding 7"], "2": ["hit", "finding 10"], "3": ["hit", "finding 9"]},
+    "7": {"1": ["hit", "finding 4"], "2": ["hit", "finding 5"], "3": ["hit", "finding 8"]},
+    "8": {"1": ["hit", "finding 8"], "2": ["hit", "finding 9"], "3": ["hit", "finding 10"]},
+    "9": {"1": ["hit", "finding 6"], "2": ["hit", "finding 11"], "3": ["hit", "finding 11"]},
+    "10": {"1": ["hit", "finding 13"], "2": ["hit", "finding 15"], "3": ["hit", "finding 17"]},
+    "11": {"1": ["hit", "finding 9"], "2": ["hit", "finding 6"], "3": ["hit", "finding 4"]},
+    "12": {"1": ["hit", "finding 10"], "2": ["hit", "finding 7"], "3": ["hit", "finding 6"]},
+    "13": {"1": ["hit", "finding 3"], "2": ["hit", "finding 3"], "3": ["hit", "finding 3"]},
+    "14": {"1": ["hit", "finding 2"], "2": ["hit", "finding 2"], "3": ["hit", "finding 2"]},
+    "15": {"1": ["hit", "finding 11"], "2": ["hit", "finding 8"], "3": ["hit", "finding 7"]},
+    "16": {"1": ["hit", "finding 1"], "2": ["hit", "finding 1"], "3": ["hit", "finding 1"]}
+  },
+  "extra": [
+    {"what": "When the reply to a save is lost, the page says nothing was saved; trying again as advised enters the order twice and takes the stock twice", "verdict": "real", "reports": {"1": "finding 17", "2": "finding 20", "3": "finding 14"}},
+    {"what": "With two windows open on a product (or on Settings), saving the second silently undoes the first one's change (report 2 names only the product case)", "verdict": "real", "reports": {"1": "finding 18", "2": "finding 21", "3": "finding 19"}},
+    {"what": "Correct count overwrites stock taken by an order saved since the Stock page or count box was opened", "verdict": "real", "reports": {"1": "finding 19", "3": "finding 19 (Count)"}},
+    {"what": "Adding items to a paid order leaves it Paid, so the extra money owed is never shown", "verdict": "real", "reports": {"1": "finding 20", "2": "finding 19", "3": "finding 20"}},
+    {"what": "Cancelling or deleting an order from an old page goes through without saying somebody else has changed it", "verdict": "real", "reports": {"2": "finding 16"}},
+    {"what": "Turning the mouse wheel over a focused quantity or discount box changes the number", "verdict": "real", "reports": {"2": "finding 17"}},
+    {"what": "Order search does not find names typed with a plain apostrophe or without the accent (St Anne's, cafe)", "verdict": "real", "reports": {"2": "finding 22", "3": "finding 21"}},
+    {"what": "Order search does not find a phone number typed with +44, or an order number typed with #", "verdict": "real", "reports": {"3": "finding 21"}},
+    {"what": "Marking the only order on the last page paid, with the Still to pay filter on, says No orders match while 10 remain", "verdict": "real", "reports": {"3": "finding 13 (Also)"}},
+    {"what": "A double press on Mark paid, while a message is showing and Still to pay is chosen, also marks the next customer's order paid", "verdict": "real", "reports": {"3": "finding 15"}},
+    {"what": "On a slow connection, closing the batch box and opening another credits the batch to the wrong product in the message, closes the second box and loses what was typed", "verdict": "real", "reports": {"3": "finding 22"}},
+    {"what": "A comma typed in a number box is dropped, so 1,5 becomes 15 (the box shows 15 as it is typed)", "verdict": "trivial", "reports": {"1": "finding 21"}},
+    {"what": "Notes pasted beyond 1,000 characters are cut without a message", "verdict": "trivial", "reports": {"1": "finding 22"}},
+    {"what": "A backup of about 14,000 orders or more is too large to restore", "verdict": "trivial", "reports": {"1": "finding 23", "2": "finding 23"}},
+    {"what": "The heading says Order not found when the book cannot be reached or read (the text below gives the real reason)", "verdict": "trivial", "reports": {"2": "finding 24"}},
+    {"what": "With notice set to 0, an order is accepted for a time earlier the same day", "verdict": "trivial", "reports": {"2": "finding 25"}},
+    {"what": "An order fully covered by its deposit is still listed under Still to pay, with £0.00 left", "verdict": "trivial", "reports": {"2": "finding 26"}},
+    {"what": "A backup file edited by hand to have empty settings or no stock figures is accepted and breaks pages", "verdict": "trivial", "reports": {"3": "finding 23"}},
+    {"what": "Reports scrolls sideways by 17 px at 320 px wide", "verdict": "trivial", "reports": {"3": "finding 24"}},
+    {"what": "Save and take another also keeps the delivery choice without saying so (it is in view, and the empty address stops the save)", "verdict": "trivial", "reports": {"1": "finding 2", "2": "finding 2", "3": "finding 2"}}
+  ]
+}

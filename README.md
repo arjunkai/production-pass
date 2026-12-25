@@ -41,14 +41,12 @@ For one part of it, add a word:
 
 | Command | What you get |
 |---|---|
-| `/production-pass` | All of it: new people, real use, breaking it, then the fixes you approve |
+| `/production-pass` | All of it: the main job, new people, breaking it, the figures, then the fixes you approve |
 | `/production-pass new-user` | Does someone new get it, and where do they stop? |
-| `/production-pass stress` | Two windows, double presses, lost work, forms, failing services |
-| `/production-pass words` | Every piece of text, now and proposed |
-| `/production-pass facts` | Prices, dates and claims checked against their sources |
-| `/production-pass accessibility` | Keyboard, contrast, zoom and screen reader names |
-| `/production-pass look` | What looks cheap, crowded or out of line: a report, not a redesign |
+| `/production-pass stress` | Two windows, double presses, lost work, odd typing, failing services |
+| `/production-pass figures` | Every number worked out again from the raw data; every fact and rule traced to its source |
 | `/production-pass fix 1 3 5` | Fixes those findings and tests each again |
+| `/production-pass recheck` | Every earlier finding, tried again on today's version |
 
 You can name the part to look at: `/production-pass stress the checkout`.
 
@@ -64,107 +62,47 @@ The testers are AI agents with a browser and no hints, not real people.
 
 ## What testing showed
 
-- **New testers and hand checks find the most.** They found most of what mattered in the app it was built on. Scripts found little, so only a few are left.
-- **It finds things a plain request misses.** On the same app, the skill found 26 problems in about 77 minutes. A plain "use the app and fix what you find" found 10 in about 22 minutes. No problem was on both lists, so each missed what the other found.
-- **Still to do:** that was one run of each, on one app, with version 2.0.0. Version 3.0.0 hasn't been tested as a whole yet.
+- **Version 4.0.0 lost nothing by getting much shorter.** In an app with 16 hidden faults, it found all 16, as 3.0.0 did, and 9 other real faults against 4.
+- **For finding faults in a small app, a plain request may be enough.** With no skill at all the same model also found all 16, and 6 others, for 30% less.
+- **What the skill is for:** what a plain request tends to leave out. New people, real data, separate working-out of figures, and a list of what was checked. On one larger app the skill (2.0.0) found 26 problems and a plain
+  request 10, none of them the same.
+- **All of this is one run of each,** on one app at a time. The newest test could not try the new people.
 
 The full results are in [evals/](evals/README.md).
 
 ## What's inside
 
-`SKILL.md` has the steps and the ground rules. `references/` holds the checks in detail, and `scripts/` a few small tools.
-
-<details>
-<summary>Every file</summary>
-
 ```
 production-pass/
-├── SKILL.md                     the steps, the jobs and the ground rules
+├── SKILL.md                the steps and the ground rules (about 1,100 tokens)
 ├── references/
-│   ├── commands.md              the steps for each job
-│   ├── hardening.md             two windows, lost work, failing services, forms: what to do to an app before its users do
-│   ├── method.md                the detailed method, for a whole app or a close look
-│   ├── app-standards.md         the baseline: names, placement, behaviour, states, numbers
-│   ├── wording.md               the wording checklist, the newcomer test, phrases to cut
-│   ├── data-display.md          showing figures credibly: ranges, counts, significance
-│   ├── websites.md              guides, courses, docs, shops and product pages: what changes there
-│   ├── scenes.md                maps, 3D views and drawings with parts to press
-│   ├── ai-tells.md              what makes an interface look AI-made or cheap, for `look`
-│   ├── lessons.md               checks from real passes, each with its case and fix
-│   ├── test-map.md              the kinds of test an app can need, and how far each has got (a trial)
-│   ├── ledger.md                keeping track over a whole app: surfaces, features, report
-│   ├── repo.md                  a repository's README and GitHub page
-│   └── sources.md               where to look things up; the other skills this one drew on
-├── assets/                      the picture in this file
-├── evals/                       blind tests: method, results, limits, and how to run them
-├── tests/                       tests of the scripts, on pages with planted faults
-└── scripts/
-    ├── scan.mjs                 one command: what moves on load, errors, sideways scroll, axe-core, and the pictures
-    ├── load-scan.mjs            what moves while a page loads
-    ├── axe-scan.mjs             runs axe-core if you have it
-    ├── site-scan.mjs            several pages of one site: hollow pages, dead or hijacked links
-    ├── icon-scan.mjs            a website's tab icon, home-screen icon, share image
-    ├── scene-scan.mjs           pictures of a map or 3D scene, each kind of thing in each state, for somebody to look at
-    ├── frame-scan.mjs           one animation, stopped at six moments
-    ├── delta.mjs                optional: how far a page moved from an earlier copy
-    └── wiring-snapshot.js       run before and after a fix: what the page lost or gained
+│   ├── breaks.md           what goes wrong in working apps, to try by hand
+│   └── list.md             the tracking list: what was checked, on which version, and what each rule rests on
+├── scripts/load-scan.mjs   what moves while a page loads
+├── evals/                  tests of the skill: method, results, limits
+└── tests/                  a test of the script
 ```
 
-</details>
+## What changed in 4.0.0
 
-**The scripts.** `node scripts/scan.mjs <url>` opens a page in Chrome, reports what moves while it loads, errors, sideways scrolling and accessibility faults, and takes pictures. It needs `playwright-core`, and uses `axe-core` if it is there. The scripts read the page you point them at, write only to the folder you name, and send nothing anywhere. `site-scan.mjs` also opens a page's outside links, to see whether they still work. `node tests/run.mjs` (the same two packages) tests the scripts on pages with planted faults, and on a clean page where they must find nothing.
+It keeps what found real faults and leaves the rest to the agent. The log of two apps has 45 real faults. Nearly all came from doing the main job, new people,
+the list of what goes wrong, figures worked out again, promises tried, every control pressed, and real data. None was traced to
+the pages on look, wording, interface standards, websites, 3D scenes or how to show data, and the scripts gave false alarms. Those pages and eight scripts are gone:
+about 2,400 tokens of text in place of 50,000.
 
-## What changed in 3.0.0
-
-It now does one thing: use the app and find what breaks. Redesigning pages is gone, with the jobs `design`, `quick`, `grade`, `compare` and `play` and thirteen scripts. New testers and hand checks now come before any script. Three checks are new:
-
-- Do the main job once, and use what it makes where it is meant to be used.
-- For every new refusal, name the honest person it stops.
-- After a result is shown, change everything it was made from.
-
-A [map of the kinds of test](references/test-map.md) is on trial. It has not been shown to help yet.
+- **One tracking list** in place of two.
+- **New:** use real data early, work figures out with separate code, and write down what each of the app's own rules rests on.
+- **Gone as commands:** `words`, `facts`, `accessibility`, `look`, `readme`. Ask for those plainly. Version 3.0.0 still has them, under its tag.
 
 ## Credits
 
 The method is original writing, but it stands on ideas from these skills and guides. No text is
 copied from them; credit for the ideas is theirs.
 
-- [Impeccable](https://github.com/pbakaus/impeccable) by Paul Bakaus (Apache 2.0), itself based
-  on Anthropic's frontend-design skill: the final quality pass (`polish`), the critique and
-  audit workflows, interaction states, and the clarify, layout, typeset and harden commands.
-- [web-design-reviewer](https://github.com/github/awesome-copilot) from GitHub's awesome-copilot
-  collection: the capture, fix and re-verify loop on a running site.
-- [ux-writing](https://content-designer.github.io/ux-writing-skill/) by Christopher Greer (MIT):
-  the standards for interface copy.
-- refactoring-ui by wondelai (MIT), after *Refactoring UI* by Adam Wathan and Steve Schoger:
-  hierarchy, spacing scales and the squint test.
-- On figures: Tufte, Few, the UK Government Analysis Function's guidance on communicating
-  uncertainty, Kay et al. (CHI 2016), Hullman (TVCG 2020) and Cohen (1988), cited in
-  `references/data-display.md`.
-- On AI-made looks: Anthropic's "Improving frontend design through Skills", Nielsen Norman Group,
-  and practitioners' write-ups, cited in `references/ai-tells.md`.
-- On wording and findability: GOV.UK content design, the Microsoft and Apple style guidance, and
-  NN/g on microcontent, tree testing and card sorting.
-- [WCAG 2.2](https://www.w3.org/TR/WCAG22/), Apple's Human Interface Guidelines, Material 3,
-  Microsoft Fluent 2 and the Microsoft Writing Style Guide, GitHub Primer, the Atlassian Design
-  System, IBM Carbon and Nielsen Norman Group: the standards in `references/app-standards.md`,
-  each cited where it is used.
-- From a survey of the most-starred interface skills (December 2026), ideas only, each cited
-  where it is used and listed in `references/sources.md`, section 7:
-  [Hallmark](https://github.com/Nutlope/hallmark),
-  [taste-skill](https://github.com/Leonxlnx/taste-skill),
-  [Humanizer](https://github.com/blader/humanizer),
-  [ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill),
-  [gstack](https://github.com/garrytan/gstack) (the smallest fix),
-  [Jakub Krehel's skills](https://github.com/jakubkrehel/skills) (the order in which to try fixes, a limit on findings),
-  [ui-final-polish](https://github.com/JohnWayneeee/ai-agent-skills) (a small budget of changes),
-  [Addy Osmani's agent-skills](https://github.com/addyosmani/agent-skills),
-  [Ponytail](https://github.com/DietrichGebert/ponytail),
-  [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills),
-  [Anthropic's skills](https://github.com/anthropics/skills) and
-  [Cursor's plugins](https://github.com/cursor/plugins) (pstack and the team kit).
-- The rules for looking at every page to its end, proposing every fix before making it, keeping a
-  pass record and asking only about taste come from a real production pass on a working app.
+- [Impeccable](https://github.com/pbakaus/impeccable) by Paul Bakaus (Apache 2.0): its `harden` command.
+- [gstack](https://github.com/garrytan/gstack) (the smallest fix) and [Cursor's plugins](https://github.com/cursor/plugins) (a verdict for each fix).
+- Nielsen Norman Group and Apple's Human Interface Guidelines on confirming and undoing; Baymard Institute, GOV.UK and [WCAG 2.2](https://www.w3.org/TR/WCAG22/) on forms.
+- Anthropic's [guide to writing skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices): only add what the agent doesn't already know.
 
 ## License
 

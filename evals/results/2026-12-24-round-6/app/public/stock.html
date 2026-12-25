@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stock · Bakery book</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/stock.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the page</a>
+  <header class="top">
+    <a class="brand" href="/" id="bakery-name">Bakery book</a>
+    <nav aria-label="Pages">
+      <a href="/" aria-current="page">Stock</a>
+      <a href="/orders">Orders</a>
+      <a href="/new-order">New order</a>
+      <a href="/reports">Reports</a>
+      <a href="/settings">Settings</a>
+    </nav>
+  </header>
+  <div id="notice" class="notice" role="status" hidden></div>
+
+  <main id="main">
+    <div class="heading">
+      <div>
+        <h1>Stock</h1>
+        <p>What is free to sell. An order takes its items off as soon as it is saved.</p>
+      </div>
+      <button class="button" id="add-product" type="button">Add a product</button>
+    </div>
+
+    <p id="low-warning" class="warning" hidden></p>
+
+    <div class="filters">
+      <label>Find a product <input type="search" id="search" autocomplete="off"></label>
+      <label>Category <select id="category"><option value="">All categories</option></select></label>
+      <label class="tick"><input type="checkbox" id="low-only"> Only what is running low</label>
+    </div>
+
+    <table class="ledger">
+      <thead>
+        <tr>
+          <th scope="col">Product</th>
+          <th scope="col">Category</th>
+          <th scope="col" class="number">Price</th>
+          <th scope="col" class="number">Ingredient cost</th>
+          <th scope="col" class="number">Free to sell</th>
+          <th scope="col" class="number">Low level</th>
+          <th scope="col"><span class="unseen">Actions</span></th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p id="empty" class="empty" hidden>No products match.</p>
+  </main>
+
+  <dialog id="batch-dialog" class="dialog" aria-labelledby="batch-title">
+    <form novalidate>
+      <h2 id="batch-title">Add a batch</h2>
+      <p class="error" role="alert" hidden></p>
+      <label>How many were baked? <input type="number" name="qty" min="1" step="1" inputmode="numeric"></label>
+      <div class="actions">
+        <button class="button" type="submit">Add to stock</button>
+        <button class="button quiet" type="button" data-close>Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="count-dialog" class="dialog" aria-labelledby="count-title">
+    <form novalidate>
+      <h2 id="count-title">Correct the count</h2>
+      <p class="error" role="alert" hidden></p>
+      <label>How many are free to sell now? <input type="text" name="count" inputmode="numeric" autocomplete="off"></label>
+      <p class="hint">Leave out anything already promised to an order.</p>
+      <div class="actions">
+        <button class="button" type="submit">Save the count</button>
+        <button class="button quiet" type="button" data-close>Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="product-dialog" class="dialog" aria-labelledby="product-title">
+    <form novalidate>
+      <h2 id="product-title">Change a product</h2>
+      <p class="error" role="alert" hidden></p>
+      <label>Name <input type="text" name="name" maxlength="60" autocomplete="off"></label>
+      <label>Category
+        <select name="category">
+          <option>Bread</option><option>Pastries</option><option>Savouries</option><option>Cakes</option><option>Biscuits and pies</option>
+        </select>
+      </label>
+      <div class="pair">
+        <label>Price (£) <input type="text" name="price" inputmode="decimal" autocomplete="off"></label>
+        <label>Ingredient cost (£) <input type="text" name="cost" inputmode="decimal" autocomplete="off"></label>
+      </div>
+      <label>Low level <input type="number" name="low" min="0" step="1" inputmode="numeric"></label>
+      <p class="hint">A new price is for new orders. Orders already in the book keep the price they were taken at.</p>
+      <div class="actions">
+        <button class="button" type="submit">Save product</button>
+        <button class="button quiet" type="button" data-close>Close</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

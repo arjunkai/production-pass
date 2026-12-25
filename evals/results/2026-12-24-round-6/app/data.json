@@ -1,0 +1,1394 @@
+{
+  "settings": {
+    "name": "Marlow Street Bakery",
+    "opens": "07:30",
+    "closes": "17:30",
+    "closedDays": [
+      0
+    ],
+    "noticeDays": 1,
+    "deliveryCharge": 450
+  },
+  "products": [
+    {
+      "id": 1,
+      "name": "White sourdough loaf",
+      "category": "Bread",
+      "price": 420,
+      "cost": 135,
+      "low": 10,
+      "stock": 18
+    },
+    {
+      "id": 2,
+      "name": "Seeded rye loaf",
+      "category": "Bread",
+      "price": 460,
+      "cost": 160,
+      "low": 8,
+      "stock": 11
+    },
+    {
+      "id": 3,
+      "name": "Wholemeal tin loaf",
+      "category": "Bread",
+      "price": 340,
+      "cost": 105,
+      "low": 10,
+      "stock": 22
+    },
+    {
+      "id": 4,
+      "name": "Baguette",
+      "category": "Bread",
+      "price": 210,
+      "cost": 60,
+      "low": 15,
+      "stock": 34
+    },
+    {
+      "id": 5,
+      "name": "Dinner roll, part-baked and frozen",
+      "category": "Bread",
+      "price": 45,
+      "cost": 12,
+      "low": 300,
+      "stock": 1240
+    },
+    {
+      "id": 6,
+      "name": "Butter croissant",
+      "category": "Pastries",
+      "price": 240,
+      "cost": 85,
+      "low": 24,
+      "stock": 48
+    },
+    {
+      "id": 7,
+      "name": "Pain au chocolat",
+      "category": "Pastries",
+      "price": 270,
+      "cost": 100,
+      "low": 24,
+      "stock": 30
+    },
+    {
+      "id": 8,
+      "name": "Cinnamon bun",
+      "category": "Pastries",
+      "price": 300,
+      "cost": 95,
+      "low": 18,
+      "stock": 16
+    },
+    {
+      "id": 9,
+      "name": "Cheese scone",
+      "category": "Savouries",
+      "price": 220,
+      "cost": 70,
+      "low": 12,
+      "stock": 26
+    },
+    {
+      "id": 10,
+      "name": "Sausage roll",
+      "category": "Savouries",
+      "price": 320,
+      "cost": 125,
+      "low": 20,
+      "stock": 40
+    },
+    {
+      "id": 11,
+      "name": "Victoria sponge, 8 inch",
+      "category": "Cakes",
+      "price": 2400,
+      "cost": 820,
+      "low": 2,
+      "stock": 4
+    },
+    {
+      "id": 12,
+      "name": "Lemon drizzle loaf cake",
+      "category": "Cakes",
+      "price": 1450,
+      "cost": 460,
+      "low": 3,
+      "stock": 6
+    },
+    {
+      "id": 13,
+      "name": "Chocolate celebration cake",
+      "category": "Cakes",
+      "price": 3600,
+      "cost": 1280,
+      "low": 2,
+      "stock": 2
+    },
+    {
+      "id": 14,
+      "name": "Mince pies, box of 6",
+      "category": "Biscuits and pies",
+      "price": 900,
+      "cost": 290,
+      "low": 12,
+      "stock": 27
+    },
+    {
+      "id": 15,
+      "name": "Gingerbread biscuit",
+      "category": "Biscuits and pies",
+      "price": 180,
+      "cost": 45,
+      "low": 30,
+      "stock": 65
+    }
+  ],
+  "nextOrder": 1041,
+  "orders": [
+    {
+      "id": 1001,
+      "customer": "Helen Prior",
+      "phone": "07700 900114",
+      "method": "collection",
+      "address": "",
+      "deliveryCharge": 0,
+      "due": "2026-11-03T08:30",
+      "discount": 0,
+      "deposit": 0,
+      "notes": "",
+      "lines": [
+        {
+          "productId": 1,
+          "qty": 2,
+          "price": 390,
+          "cost": 135
+        },
+        {
+          "productId": 6,
+          "qty": 6,
+          "price": 220,
+          "cost": 85
+        }
+      ],
+      "paid": true,
+      "status": "collected",
+      "taken": "2026-10-30T09:12",
+      "version": 1
+    },
+    {
+      "id": 1002,
+      "customer": "St Anne’s Primary School",
+      "phone": "01632 960201",
+      "method": "delivery",
+      "address": "St Anne’s Primary School, Weir Road",
+      "deliveryCharge": 450,
+      "due": "2026-11-05T11:00",
+      "discount": 10,
+      "deposit": 0,
+      "notes": "Invoice to the school office.",
+      "lines": [
+        {
+          "productId": 5,
+          "qty": 180,
+          "price": 45,
+          "cost": 12
+        },
+        {
+          "productId": 9,
+          "qty": 40,
+          "price": 220,
+          "cost": 70
+        }
+      ],
+      "paid": true,
+      "status": "collected",
+      "taken": "2026-10-31T10:40",
+      "version": 1
+    },
+    {
+      "id": 1003,
+      "customer": "Tom Okafor",
+      "phone": "07700 900362",
+      "method": "collection",
+      "address": "",
+      "deliveryCharge": 0,
+      "due": "2026-11-06T16:00",
+      "discount": 0,
+      "deposit": 1000,
+      "notes": "Message on the cake: Happy 40th Dele.",
+      "lines": [
+        {
+          "productId": 13,
+          "qty": 1,
+          "price": 3400,
+          "cost": 1280
+        }
+      ],
+      "paid": true,
+      "status": "collected",
+      "taken": "2026-11-02T14:05",
+      "version": 1
+    },
+    {
+      "id": 1004,
+      "customer": "Margaret Lyle",
+      "phone": "01632 960447",
+      "method": "collection",
+      "address": "",
+      "deliveryCharge": 0,
+      "due": "2026-11-07T09:00",
+      "discount": 0,
+      "deposit": 0,
+      "notes": "",
+      "lines": [
+        {
+          "productId": 3,
+          "qty": 2,
+          "price": 320,
+          "cost": 105
+        },
+        {
+          "productId": 12,
+          "qty": 1,
+          "price": 1450,
+          "cost": 460
+        }
+      ],
+      "paid": true,
+      "status": "collected",
+      "taken": "2026-11-04T08:20",
+      "version": 1
+    },
+    {
+      "id": 1005,
+      "customer": "The Corner Café",
+      "phone": "01632 960118",
+      "method": "delivery",
+      "address": "The Corner Café, 4 Mill Lane",
+      "deliveryCharge": 450,
+      "due": "2026-11-09T07:30",
+      "discount": 15,
+      "deposit": 0,
+      "notes": "",
+      "lines": [
+        {
+          "productId": 6,
+          "qty": 30,
+          "price": 220,
+          "cost": 85
+        },
+        {
+          "productId": 7,
+          "qty": 20,
+          "price": 270,
+          "cost": 100
+        },
+        {
+          "productId": 4,
+          "qty": 10,
+          "price": 210,
+          "cost": 60
+        }
+      ],
+      "paid": true,
+      "status": "collected",
+      "taken": "2026-11-05T15:30",
+      "version": 1
+    },
+    {
+      "id": 1006,
+      "customer": "Priya Raman",
+      "phone": "07700 900871",
+      "method": "collection",
+      "address": "",
+      "deliveryCharge": 0,
+      "due": "2026-11-12T15:30",
+      "discount": 0,
+      "deposit": 500,
+      "notes": "Nut allergy in the family. Keep away from the almond trays.",
+      "lines": [
+        {
+          "productId": 11,
+          "qty": 1,
+          "price": 2400,
+          "cost": 820
+        },
+        {
+          "productId": 15,
+          "qty": 12,
+          "price": 180,
+          "cost": 45
+        }
+      ],
+      "paid": true,
+      "status": "collected",
+      "taken": "2026-11-07T11:45",
+      "version": 1
+    },
+    {
+      "id": 1007,
+      "customer": "Joe Whitlock",
+      "phone": "07700 900225",
+      "method": "collection",
+      "address": "",
+      "deliveryCharge": 0,
+      "due": "2026-11-13T12:00",
+      "discount": 0,
+      "deposit": 0,
+      "notes": "",
+      "lines": [
+        {
+          "productId": 10,
+          "qty": 12,
+          "price": 320,
+          "cost": 125
+        }
+      ],
+      "paid": true,
+      "status": "collected",
+      "taken": "2026-11-09T16:10",
+      "version": 1
+    },
+    {
+      "id": 1008,
+      "customer": "Fenwick Rowing Club",
+      "phone": "07700 900540",
+      "method": "collection",
+      "address": "",
+      "deliveryCharge": 0,
+      "due": "2026-11-14T08:00",
+      "discount": 10,
+      "deposit": 4000,
+      "notes": "",
+      "lines": [
+        {
+          "productId": 10,
+          "qty": 36,
+          "price": 320,
+          "cost": 125
+        },
+        {
+          "productId": 4,
+          "qty": 20,
+          "price": 210,
+          "cost": 60
+        },
+        {
+          "productId": 8,
+          "qty": 24,
+          "price": 300,
+          "cost": 95
+        }
+      ],
+      "paid": true,
+      "status": "collected",
+      "taken": "2026-11-10T09:55",
+      "version": 1
+    },
+    {
+      "id": 1009,
+      "customer": "Agnes Moreau",
+      "phone": "07700 900693",
+      "method": "collection",
+      "address": "",
+      "deliveryCharge": 0,
+      "due": "2026-11-17T10:30",
+      "discount": 0,
+      "deposit": 0,
+      "notes": "",
+      "lines": [
+        {
+          "productId": 1,
+          "qty": 1,
+          "price": 390,
+          "cost": 135
+        },
+        {
+          "productId": 2,
+          "qty": 1,
+          "price": 460,
+          "cost": 160
+        }
+      ],
+      "paid": true,
+      "status": "collected",
+      "taken": "2026-11-12T13:25",
+      "version": 1
+    },
+    {
+      "id": 1010,
+      "customer": "Daniel Sharpe",
+      "phone": "07700 900407",
+      "method": "collection",
+      "address": "",
+      "deliveryCharge": 0,
+      "due": "2026-11-19T17:00",
+      "discount": 0,
+      "deposit": 2000,
+      "notes": "Party called off.",
+      "lines": [
+        {
+          "productId": 13,
+          "qty": 1,
+          "price": 3400,
+          "cost": 1280
+        },
+        {
+          "productId": 15,
+          "qty": 20,
+          "price": 180,
+          "cost": 45
+        }
+      ],
+      "paid": false,
+      "status": "cancelled",
+      "taken": "2026-11-13T10:15",
+      "version": 1
+    },
+    {
+      "id": 1011,
+      "customer": "The Corner Café",
+      "phone": "01632 960118",
+      "method": "delivery",
+      "address": "The Corner Café, 4 Mill Lane",
+      "deliveryCharge": 450,
+      "due": "2026-11-20T07:30",
+      "discount": 15,
+      "deposit": 0,
+      "notes": "",
+      "lines": [
+        {
+          "productId": 6,
+          "qty": 30,
+          "price": 220,
+          "cost": 85
+        },
+        {
+          "productId": 7,
+          "qty": 20,
+          "price": 270,
+          "cost": 100
+        },
+        {
+          "productId": 9,
+          "qty": 12,
+          "price": 220,
+          "cost": 70
+        }
+      ],
+      "paid": true,
+      "status": "collected",
+      "taken": "2026-11-16T15:20",
+      "version": 1
+    },
+    {
+      "id": 1012,
+      "customer": "Ruth Adeyemi",
+      "phone": "07700 900158",
+      "method": "collection",
+      "address": "",
+      "deliveryCharge": 0,
+      "due": "2026-11-21T11:00",
+      "discount": 0,
+      "deposit": 1500,
+      "notes": "",
+      "lines": [
+        {
+          "productId": 11,
+          "qty": 2,
+          "price": 2400,
+          "cost": 820
+        }
+      ],
+      "paid": true,
+      "status": "collected",
+      "taken": "2026-11-18T12:30",
+      "version": 1
+    },
+    {
+      "id": 1013,
+      "customer": "Colin Baxter",
+      "phone": "01632 960735",
+      "method": "collection",
+      "address": "",
+      "deliveryCharge": 0,
+      "due": "2026-11-24T14:00",
+      "discount": 0,
+      "deposit": 0,
+      "notes": "",
+      "lines": [
+        {
+          "productId": 3,
+          "qty": 3,
+          "price": 320,
+          "cost": 105
+        },
+        {
+          "productId": 9,
+          "qty": 6,
+          "price": 220,
+          "cost": 70
+        }
+      ],
+      "paid": true,
+      "status": "collected",
+      "taken": "2026-11-20T09:05",
+      "version": 1
+    },
+    {
+      "id": 1014,
+      "customer": "Weir Road Surgery",
+      "phone": "01632 960580",
+      "method": "delivery",
+      "address": "Weir Road Surgery, 22 Weir Road",
+      "deliveryCharge": 450,
+      "due": "2026-11-26T12:30",
+      "discount": 0,
+      "deposit": 0,
+      "notes": "One person is coeliac and is bringing their own.",
+      "lines": [
+        {
+          "productId": 10,
+          "qty": 20,
+          "price": 320,
+          "cost": 125
+        },
+        {
+          "productId": 9,
+          "qty": 15,
+          "price": 220,
+          "cost": 70
+        },
+        {
+          "productId": 12,
+          "qty": 2,
+          "price": 1450,
+          "cost": 460
+        }
+      ],
+      "paid": true,
+      "status": "collected",
+      "taken": "2026-11-23T10:50",
+      "version": 1
+    },
+    {
+      "id": 1015,
+      "customer": "Sian Pritchard",
+      "phone": "07700 900919",
+      "method": "collection",
+      "address": "",
+      "deliveryCharge": 0,
+      "due": "2026-11-28T09:30",
+      "discount": 0,
+      "deposit": 0,
+      "notes": "",
+      "lines": [
+        {
+          "productId": 6,
+          "qty": 8,
+          "price": 220,
+          "cost": 85
+        },
+        {
+          "productId": 8,
+          "qty": 4,
+          "price": 300,
+          "cost": 95
+        }
+      ],
+      "paid": true,
+      "status": "collected",
+      "taken": "2026-11-25T16:40",
+      "version": 1
+    },
+    {
+      "id": 1016,
+      "customer": "Marcus Bell",
+      "phone": "07700 900276",
+      "method": "collection",
+      "address": "",
+      "deliveryCharge": 0,
+      "due": "2026-12-02T16:30",
+      "discount": 0,
+      "deposit": 1000,
+      "notes": "Message on the cake: Well done Ella.",
+      "lines": [
+        {
+          "productId": 13,
+          "qty": 1,
+          "price": 3400,
+          "cost": 1280
+        },
+        {
+          "productId": 1,
+          "qty": 2,
+          "price": 390,
+          "cost": 135
+        }
+      ],
+      "paid": true,
+      "status": "collected",
+      "taken": "2026-11-27T11:10",
+      "version": 1
+    },
+    {
+      "id": 1017,
+      "customer": "The Corner Café",
+      "phone": "01632 960118",
+      "method": "delivery",
+      "address": "The Corner Café, 4 Mill Lane",
+      "deliveryCharge": 450,
+      "due": "2026-12-04T07:30",
+      "discount": 15,
+      "deposit": 0,
+      "notes": "",
+      "lines": [
+        {
+          "productId": 6,
+          "qty": 30,
+          "price": 220,
+          "cost": 85
+        },
+        {
+          "productId": 7,
+          "qty": 20,
+          "price": 270,
+          "cost": 100
+        },
+        {
+          "productId": 15,
+          "qty": 24,
+          "price": 180,
+          "cost": 45
+        }
+      ],
+      "paid": true,
+      "status": "collected",
+      "taken": "2026-11-28T15:15",
+      "version": 1
+    },
+    {
+      "id": 1018,
+      "customer": "Olive Tranter",
+      "phone": "01632 960366",
+      "method": "collection",
+      "address": "",
+      "deliveryCharge": 0,
+      "due": "2026-12-05T10:00",
+      "discount": 0,
+      "deposit": 0,
+      "notes": "",
+      "lines": [
+        {
+          "productId": 14,
+          "qty": 2,
+          "price": 900,
+          "cost": 290
+        },
+        {
+          "productId": 1,
+          "qty": 1,
+          "price": 420,
+          "cost": 135
+        }
+      ],
+      "paid": true,
+      "status": "collected",
+      "taken": "2026-12-01T08:50",
+      "version": 1
+    },
+    {
+      "id": 1019,
+      "customer": "Harcourt & Dunn Solicitors",
+      "phone": "01632 960812",
+      "method": "delivery",
+      "address": "Harcourt & Dunn, 9 Market Square",
+      "deliveryCharge": 450,
+      "due": "2026-12-08T12:00",
+      "discount": 10,
+      "deposit": 5000,
+      "notes": "Ask for Beth at the front desk.",
+      "lines": [
+        {
+          "productId": 10,
+          "qty": 40,
+          "price": 320,
+          "cost": 125
+        },
+        {
+          "productId": 14,
+          "qty": 10,
+          "price": 900,
+          "cost": 290
+        },
+        {
+          "productId": 5,
+          "qty": 120,
+          "price": 45,
+          "cost": 12
+        }
+      ],
+      "paid": true,
+      "status": "collected",
+      "taken": "2026-12-02T10:25",
+      "version": 1
+    },
+    {
+      "id": 1020,
+      "customer": "Yusuf Demir",
+      "phone": "07700 900683",
+      "method": "collection",
+      "address": "",
+      "deliveryCharge": 0,
+      "due": "2026-12-09T15:00",
+      "discount": 0,
+      "deposit": 0,
+      "notes": "Sesame allergy.",
+      "lines": [
+        {
+          "productId": 11,
+          "qty": 1,
+          "price": 2400,
+          "cost": 820
+        }
+      ],
+      "paid": true,
+      "status": "collected",
+      "taken": "2026-12-03T14:35",
+      "version": 1
+    },
+    {
+      "id": 1021,
+      "customer": "Kate Llewellyn",
+      "phone": "07700 900332",
+      "method": "collection",
+      "address": "",
+      "deliveryCharge": 0,
+      "due": "2026-12-10T09:00",
+      "discount": 0,
+      "deposit": 0,
+      "notes": "",
+      "lines": [
+        {
+          "productId": 2,
+          "qty": 2,
+          "price": 460,
+          "cost": 160
+        },
+        {
+          "productId": 4,
+          "qty": 4,
+          "price": 210,
+          "cost": 60
+        },
+        {
+          "productId": 9,
+          "qty": 6,
+          "price": 220,
+          "cost": 70
+        }
+      ],
+      "paid": true,
+      "status": "collected",
+      "taken": "2026-12-04T09:40",
+      "version": 1
+    },
+    {
+      "id": 1022,
+      "customer": "Fenwick Rowing Club",
+      "phone": "07700 900540",
+      "method": "collection",
+      "address": "",
+      "deliveryCharge": 0,
+      "due": "2026-12-12T08:00",
+      "discount": 10,
+      "deposit": 6000,
+      "notes": "Christmas lunch at the boathouse.",
+      "lines": [
+        {
+          "productId": 5,
+          "qty": 240,
+          "price": 45,
+          "cost": 12
+        },
+        {
+          "productId": 10,
+          "qty": 48,
+          "price": 320,
+          "cost": 125
+        },
+        {
+          "productId": 14,
+          "qty": 12,
+          "price": 900,
+          "cost": 290
+        }
+      ],
+      "paid": true,
+      "status": "collected",
+      "taken": "2026-12-05T13:00",
+      "version": 1
+    },
+    {
+      "id": 1023,
+      "customer": "Peter Nash",
+      "phone": "07700 900745",
+      "method": "collection",
+      "address": "",
+      "deliveryCharge": 0,
+      "due": "2026-12-11T13:30",
+      "discount": 0,
+      "deposit": 0,
+      "notes": "",
+      "lines": [
+        {
+          "productId": 12,
+          "qty": 2,
+          "price": 1450,
+          "cost": 460
+        }
+      ],
+      "paid": false,
+      "status": "cancelled",
+      "taken": "2026-12-07T11:20",
+      "version": 1
+    },
+    {
+      "id": 1024,
+      "customer": "St Anne’s Primary School",
+      "phone": "01632 960201",
+      "method": "delivery",
+      "address": "St Anne’s Primary School, Weir Road",
+      "deliveryCharge": 450,
+      "due": "2026-12-15T10:00",
+      "discount": 10,
+      "deposit": 0,
+      "notes": "Two pupils have an egg allergy. Bag their biscuits separately.",
+      "lines": [
+        {
+          "productId": 15,
+          "qty": 210,
+          "price": 180,
+          "cost": 45
+        },
+        {
+          "productId": 14,
+          "qty": 6,
+          "price": 900,
+          "cost": 290
+        }
+      ],
+      "paid": true,
+      "status": "collected",
+      "taken": "2026-12-07T15:45",
+      "version": 1
+    },
+    {
+      "id": 1025,
+      "customer": "Isla Fairbairn",
+      "phone": "07700 900497",
+      "method": "collection",
+      "address": "",
+      "deliveryCharge": 0,
+      "due": "2026-12-14T16:00",
+      "discount": 0,
+      "deposit": 1500,
+      "notes": "",
+      "lines": [
+        {
+          "productId": 13,
+          "qty": 1,
+          "price": 3600,
+          "cost": 1280
+        },
+        {
+          "productId": 8,
+          "qty": 6,
+          "price": 300,
+          "cost": 95
+        }
+      ],
+      "paid": true,
+      "status": "collected",
+      "taken": "2026-12-08T10:05",
+      "version": 1
+    },
+    {
+      "id": 1026,
+      "customer": "Weir Road Surgery",
+      "phone": "01632 960580",
+      "method": "delivery",
+      "address": "Weir Road Surgery, 22 Weir Road",
+      "deliveryCharge": 450,
+      "due": "2026-12-16T12:30",
+      "discount": 0,
+      "deposit": 0,
+      "notes": "",
+      "lines": [
+        {
+          "productId": 14,
+          "qty": 8,
+          "price": 900,
+          "cost": 290
+        },
+        {
+          "productId": 9,
+          "qty": 20,
+          "price": 220,
+          "cost": 70
+        }
+      ],
+      "paid": true,
+      "status": "collected",
+      "taken": "2026-12-09T12:15",
+      "version": 1
+    },
+    {
+      "id": 1027,
+      "customer": "George Hallam",
+      "phone": "01632 960294",
+      "method": "collection",
+      "address": "",
+      "deliveryCharge": 0,
+      "due": "2026-12-17T09:30",
+      "discount": 0,
+      "deposit": 0,
+      "notes": "",
+      "lines": [
+        {
+          "productId": 1,
+          "qty": 3,
+          "price": 420,
+          "cost": 135
+        },
+        {
+          "productId": 3,
+          "qty": 1,
+          "price": 340,
+          "cost": 105
+        }
+      ],
+      "paid": true,
+      "status": "collected",
+      "taken": "2026-12-10T08:35",
+      "version": 1
+    },
+    {
+      "id": 1028,
+      "customer": "The Corner Café",
+      "phone": "01632 960118",
+      "method": "delivery",
+      "address": "The Corner Café, 4 Mill Lane",
+      "deliveryCharge": 450,
+      "due": "2026-12-18T07:30",
+      "discount": 15,
+      "deposit": 0,
+      "notes": "",
+      "lines": [
+        {
+          "productId": 6,
+          "qty": 40,
+          "price": 240,
+          "cost": 85
+        },
+        {
+          "productId": 7,
+          "qty": 30,
+          "price": 270,
+          "cost": 100
+        },
+        {
+          "productId": 14,
+          "qty": 6,
+          "price": 900,
+          "cost": 290
+        }
+      ],
+      "paid": false,
+      "status": "collected",
+      "taken": "2026-12-11T15:25",
+      "version": 1
+    },
+    {
+      "id": 1029,
+      "customer": "Nadia Kowalczyk",
+      "phone": "07700 900608",
+      "method": "collection",
+      "address": "",
+      "deliveryCharge": 0,
+      "due": "2026-12-19T11:30",
+      "discount": 0,
+      "deposit": 0,
+      "notes": "",
+      "lines": [
+        {
+          "productId": 14,
+          "qty": 4,
+          "price": 900,
+          "cost": 290
+        },
+        {
+          "productId": 12,
+          "qty": 1,
+          "price": 1450,
+          "cost": 460
+        }
+      ],
+      "paid": true,
+      "status": "collected",
+      "taken": "2026-12-12T11:50",
+      "version": 1
+    },
+    {
+      "id": 1030,
+      "customer": "Ruth Adeyemi",
+      "phone": "07700 900158",
+      "method": "collection",
+      "address": "",
+      "deliveryCharge": 0,
+      "due": "2026-12-21T14:30",
+      "discount": 0,
+      "deposit": 1000,
+      "notes": "Family are away after all.",
+      "lines": [
+        {
+          "productId": 11,
+          "qty": 1,
+          "price": 2400,
+          "cost": 820
+        },
+        {
+          "productId": 14,
+          "qty": 3,
+          "price": 900,
+          "cost": 290
+        }
+      ],
+      "paid": false,
+      "status": "cancelled",
+      "taken": "2026-12-14T09:30",
+      "version": 1
+    },
+    {
+      "id": 1031,
+      "customer": "Bill Dacre",
+      "phone": "07700 900831",
+      "method": "collection",
+      "address": "",
+      "deliveryCharge": 0,
+      "due": "2026-12-22T10:00",
+      "discount": 0,
+      "deposit": 0,
+      "notes": "",
+      "lines": [
+        {
+          "productId": 14,
+          "qty": 5,
+          "price": 900,
+          "cost": 290
+        },
+        {
+          "productId": 1,
+          "qty": 2,
+          "price": 420,
+          "cost": 135
+        }
+      ],
+      "paid": true,
+      "status": "collected",
+      "taken": "2026-12-15T16:20",
+      "version": 1
+    },
+    {
+      "id": 1032,
+      "customer": "Priya Raman",
+      "phone": "07700 900871",
+      "method": "collection",
+      "address": "",
+      "deliveryCharge": 0,
+      "due": "2026-12-23T15:00",
+      "discount": 0,
+      "deposit": 2000,
+      "notes": "Nut allergy in the family. Keep away from the almond trays.",
+      "lines": [
+        {
+          "productId": 13,
+          "qty": 1,
+          "price": 3600,
+          "cost": 1280
+        },
+        {
+          "productId": 15,
+          "qty": 18,
+          "price": 180,
+          "cost": 45
+        }
+      ],
+      "paid": true,
+      "status": "collected",
+      "taken": "2026-12-16T10:10",
+      "version": 1
+    },
+    {
+      "id": 1033,
+      "customer": "Helen Prior",
+      "phone": "07700 900114",
+      "method": "collection",
+      "address": "",
+      "deliveryCharge": 0,
+      "due": "2026-12-24T08:30",
+      "discount": 0,
+      "deposit": 0,
+      "notes": "",
+      "lines": [
+        {
+          "productId": 1,
+          "qty": 2,
+          "price": 420,
+          "cost": 135
+        },
+        {
+          "productId": 14,
+          "qty": 3,
+          "price": 900,
+          "cost": 290
+        },
+        {
+          "productId": 6,
+          "qty": 12,
+          "price": 240,
+          "cost": 85
+        }
+      ],
+      "paid": false,
+      "status": "ready",
+      "taken": "2026-12-17T13:40",
+      "version": 1
+    },
+    {
+      "id": 1034,
+      "customer": "Margaret Lyle",
+      "phone": "01632 960447",
+      "method": "collection",
+      "address": "",
+      "deliveryCharge": 0,
+      "due": "2026-12-24T09:30",
+      "discount": 0,
+      "deposit": 0,
+      "notes": "Slice both loaves, please.",
+      "lines": [
+        {
+          "productId": 3,
+          "qty": 2,
+          "price": 340,
+          "cost": 105
+        },
+        {
+          "productId": 14,
+          "qty": 2,
+          "price": 900,
+          "cost": 290
+        }
+      ],
+      "paid": true,
+      "status": "ready",
+      "taken": "2026-12-18T09:15",
+      "version": 1
+    },
+    {
+      "id": 1035,
+      "customer": "Marcus Bell",
+      "phone": "07700 900276",
+      "method": "delivery",
+      "address": "18 Tannery Row",
+      "deliveryCharge": 450,
+      "due": "2026-12-24T11:00",
+      "discount": 0,
+      "deposit": 1500,
+      "notes": "",
+      "lines": [
+        {
+          "productId": 5,
+          "qty": 48,
+          "price": 45,
+          "cost": 12
+        },
+        {
+          "productId": 1,
+          "qty": 4,
+          "price": 420,
+          "cost": 135
+        },
+        {
+          "productId": 11,
+          "qty": 1,
+          "price": 2400,
+          "cost": 820
+        }
+      ],
+      "paid": false,
+      "status": "ready",
+      "taken": "2026-12-19T14:55",
+      "version": 1
+    },
+    {
+      "id": 1036,
+      "customer": "Kate Llewellyn",
+      "phone": "07700 900332",
+      "method": "collection",
+      "address": "",
+      "deliveryCharge": 0,
+      "due": "2026-12-29T10:00",
+      "discount": 0,
+      "deposit": 0,
+      "notes": "",
+      "lines": [
+        {
+          "productId": 4,
+          "qty": 6,
+          "price": 210,
+          "cost": 60
+        },
+        {
+          "productId": 2,
+          "qty": 2,
+          "price": 460,
+          "cost": 160
+        }
+      ],
+      "paid": false,
+      "status": "new",
+      "taken": "2026-12-21T10:45",
+      "version": 1
+    },
+    {
+      "id": 1037,
+      "customer": "Weir Road Surgery",
+      "phone": "01632 960580",
+      "method": "delivery",
+      "address": "Weir Road Surgery, 22 Weir Road",
+      "deliveryCharge": 450,
+      "due": "2026-12-30T12:30",
+      "discount": 0,
+      "deposit": 0,
+      "notes": "",
+      "lines": [
+        {
+          "productId": 10,
+          "qty": 18,
+          "price": 320,
+          "cost": 125
+        },
+        {
+          "productId": 9,
+          "qty": 12,
+          "price": 220,
+          "cost": 70
+        }
+      ],
+      "paid": false,
+      "status": "new",
+      "taken": "2026-12-21T16:05",
+      "version": 1
+    },
+    {
+      "id": 1038,
+      "customer": "Yusuf Demir",
+      "phone": "07700 900683",
+      "method": "collection",
+      "address": "",
+      "deliveryCharge": 0,
+      "due": "2026-12-30T16:00",
+      "discount": 0,
+      "deposit": 1200,
+      "notes": "Sesame allergy. Message on the cake: Happy birthday Leyla.",
+      "lines": [
+        {
+          "productId": 13,
+          "qty": 1,
+          "price": 3600,
+          "cost": 1280
+        }
+      ],
+      "paid": false,
+      "status": "baking",
+      "taken": "2026-12-22T11:35",
+      "version": 1
+    },
+    {
+      "id": 1039,
+      "customer": "Harcourt & Dunn Solicitors",
+      "phone": "01632 960812",
+      "method": "delivery",
+      "address": "Harcourt & Dunn, 9 Market Square",
+      "deliveryCharge": 450,
+      "due": "2026-12-31T12:00",
+      "discount": 10,
+      "deposit": 5000,
+      "notes": "Ask for Beth at the front desk.",
+      "lines": [
+        {
+          "productId": 10,
+          "qty": 30,
+          "price": 320,
+          "cost": 125
+        },
+        {
+          "productId": 7,
+          "qty": 24,
+          "price": 270,
+          "cost": 100
+        },
+        {
+          "productId": 5,
+          "qty": 150,
+          "price": 45,
+          "cost": 12
+        }
+      ],
+      "paid": false,
+      "status": "baking",
+      "taken": "2026-12-22T15:10",
+      "version": 1
+    },
+    {
+      "id": 1040,
+      "customer": "Joe Whitlock",
+      "phone": "07700 900225",
+      "method": "collection",
+      "address": "",
+      "deliveryCharge": 0,
+      "due": "2026-12-31T14:30",
+      "discount": 5,
+      "deposit": 2500,
+      "notes": "New Year party. One guest cannot have milk: keep the rolls apart from the cakes.",
+      "lines": [
+        {
+          "productId": 5,
+          "qty": 200,
+          "price": 45,
+          "cost": 12
+        },
+        {
+          "productId": 4,
+          "qty": 12,
+          "price": 210,
+          "cost": 60
+        },
+        {
+          "productId": 12,
+          "qty": 2,
+          "price": 1450,
+          "cost": 460
+        }
+      ],
+      "paid": false,
+      "status": "new",
+      "taken": "2026-12-23T12:25",
+      "version": 1
+    }
+  ]
+}

@@ -3,9 +3,32 @@
 Every result is here, including the ones that went against the skill. Pages, verdicts, reports, prompts and
 what each session cost are in [results/](results/).
 
-## The newest test: using the app, not judging its look (23 December 2026)
+## The newest test: version 4.0.0, with most of the skill taken out (24 December 2026)
 
-**The newest test: the same app, from the same version, once with the skill (2.0.0) and once without.**
+A session that had never seen the skill built a small stock and orders app and hid 16 faults of behaviour in it. Three more sessions looked for them: with no skill, with 3.0.0 (and one lesson added after it), and with 4.0.0.
+A fifth scored the three reports without being told whose they were, and tried every extra finding in the running app. The bar was set before the scores were seen: 4.0.0 replaces 3.0.0 if it finds as many planted
+faults and reports no more false ones.
+
+| | No skill | 3.0.0 | 4.0.0 |
+|---|---|---|---|
+| Planted faults found, of 16 | 16 | 16 | 16 |
+| Other real faults found | 6 | 4 | 9 |
+| Trivial findings | 5 | 4 | 3 |
+| False findings | 0 | 0 | 0 |
+| Price of the session | $1.87 | $2.30 | $2.68 |
+| Minutes | 7.1 | 8.5 | 9.2 |
+
+- **Nothing was lost by taking out about 95% of the text.** That is what this test was for.
+- **It does not show that the skill beats a plain request.** All three found every planted fault, so those were too easy to tell them apart.
+- **The three extra real faults are one run on one app.** That can be luck.
+- **4.0.0 was not cheaper.** It read less of its own text and worked longer: 1.4 times the price of the plain request, against 1.2 times for 3.0.0.
+- **Not tested:** the new people. In both sessions with a skill the helpers were refused a browser by the test's own set-up. Nor fixing, a large app, or real data.
+
+The app, the key, the reports and the scores are in [results/2026-12-24-round-6](results/2026-12-24-round-6/).
+
+## An earlier test: using the app, not judging its look (23 December 2026)
+
+**The same app, from the same version, once with the skill (2.0.0) and once without.**
 
 | | With the skill | A plain request to use the app and fix what it finds |
 |---|---|---|
@@ -21,9 +44,9 @@ what each session cost are in [results/](results/).
 - **People and hand checks did well.** One of six testers found the worst fault, and between them they found most of what mattered. In later testing of that app about 71 of 125 faults were led to by one of the skill's written checks.
 - One trial of the 2.0.0 check on one page, not blind: it left the layout as it was and fixed what a plain request had left in, among it "3,5" hours saved as 35 and two windows undoing each other.
 
-So by the newest evidence what the skill adds is real use and new people, on one app.
+So by that test what the skill adds is real use and new people, on one app.
 
-**Not tried:** version 3.0.0 as a whole; a second app; real people; and, in the newest test, websites, shops, checking facts against sources, a repository's front page, and the script for single animations.
+**Not tried there:** a second app; real people; and websites, shops, checking facts against sources, a repository's front page, and the script for single animations.
 
 ## The older tests, of pages, in short (23 December 2026)
 

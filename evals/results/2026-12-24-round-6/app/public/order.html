@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New order · Bakery book</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/order.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the page</a>
+  <header class="top">
+    <a class="brand" href="/" id="bakery-name">Bakery book</a>
+    <nav aria-label="Pages">
+      <a href="/">Stock</a>
+      <a href="/orders">Orders</a>
+      <a href="/new-order">New order</a>
+      <a href="/reports">Reports</a>
+      <a href="/settings">Settings</a>
+    </nav>
+  </header>
+  <div id="notice" class="notice" role="status" hidden></div>
+
+  <main id="main">
+    <div class="heading">
+      <div>
+        <h1 id="title">New order</h1>
+        <p id="intro">Your draft is kept on this computer as you type. You can close this page and come back to finish it.</p>
+      </div>
+    </div>
+
+    <form id="order-form" class="order-form" novalidate hidden>
+      <div class="sheet">
+        <div id="problems" class="error" role="alert" tabindex="-1" hidden></div>
+
+        <fieldset>
+          <legend>Customer</legend>
+          <div class="pair">
+            <label>Name <input type="text" name="customer" maxlength="80" autocomplete="off"></label>
+            <label>Phone <input type="tel" name="phone" maxlength="30" autocomplete="off"></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Collection or delivery</legend>
+          <div class="choices">
+            <label class="tick"><input type="radio" name="method" value="collection" checked> Collection</label>
+            <label class="tick"><input type="radio" name="method" value="delivery"> Delivery <span id="charge"></span></label>
+          </div>
+          <label id="address-row" hidden>Delivery address <input type="text" name="address" maxlength="200" autocomplete="off"></label>
+          <div class="pair">
+            <label>Date <input type="date" name="date"></label>
+            <label>Time <input type="time" name="time"></label>
+          </div>
+          <p class="hint" id="hours"></p>
+        </fieldset>
+
+        <fieldset id="items">
+          <legend>Items</legend>
+          <p class="hint" id="items-locked" hidden>This order has been collected, so its items, prices and discount stay as they were.</p>
+          <div id="lines"></div>
+          <button class="button quiet" id="add-line" type="button">Add another item</button>
+          <label class="short">Discount (%) <input type="number" name="discount" min="0" max="100" step="1" inputmode="numeric"></label>
+        </fieldset>
+
+        <details id="notes-box">
+          <summary>Allergies and notes (optional)</summary>
+          <label>What the kitchen needs to know <textarea name="notes" rows="3" maxlength="1000"></textarea></label>
+        </details>
+      </div>
+
+      <aside class="slip" aria-label="Order total">
+        <dl>
+          <div><dt>Items</dt><dd id="sum-goods"></dd></div>
+          <div id="discount-row"><dt>Discount</dt><dd id="sum-discount"></dd></div>
+          <div id="delivery-row"><dt>Delivery</dt><dd id="sum-delivery"></dd></div>
+          <div class="total"><dt>Total</dt><dd id="sum-total"></dd></div>
+        </dl>
+        <label>Deposit taken (£) <input type="text" name="deposit" inputmode="decimal" autocomplete="off"></label>
+        <dl>
+          <div class="total"><dt>Left to pay</dt><dd id="sum-balance"></dd></div>
+        </dl>
+
+        <div id="progress" hidden>
+          <label>Status
+            <select name="status">
+              <option value="new">New</option>
+              <option value="baking">Baking</option>
+              <option value="ready">Ready</option>
+              <option value="collected">Collected</option>
+            </select>
+          </label>
+          <label class="tick"><input type="checkbox" name="paid"> Paid in full</label>
+        </div>
+
+        <div class="stack" id="new-actions" hidden>
+          <button class="button" type="submit" value="save">Save order</button>
+          <button class="button quiet" type="submit" value="another">Save and take another</button>
+          <button class="link" type="button" id="clear">Clear the form</button>
+        </div>
+        <div class="stack" id="edit-actions" hidden>
+          <button class="button" type="submit" value="save">Save changes</button>
+          <button class="button quiet" type="button" id="cancel-order">Cancel this order</button>
+          <button class="button quiet danger-text" type="button" id="delete-order">Delete order</button>
+        </div>
+      </aside>
+    </form>
+  </main>
+</body>
+</html>
