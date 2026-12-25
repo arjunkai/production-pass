@@ -14,7 +14,7 @@ metadata:
 step is yours to decide. It leaves out what you do as well without it: design, wording, accessibility scans, code review. Asked for one of those, just do it.
 
 A word after the name picks one part: `new-user` (step 2), `stress` (step 3), `figures` (step 4), `fix 1 3` (step 5), `recheck` (every earlier finding tried again on
-today's version). With no word, do all of it. The first four parts change nothing until the user approves.
+today's version). With no word, do all of it. Steps 1 to 4 change nothing; step 5 starts when the user approves.
 
 ## Ground rules
 
