@@ -37,6 +37,7 @@ From faults found in working apps whose own tests passed. Do them by hand; choos
 
 **States nobody designed**
 - Empty, first run, one item, 1,000 items, half done, stopped, the last day of the month.
+- Watch what runs by itself (a job, a live list, an upload) from its first second to its last, in a new account with the least in it. What is there already doesn't shift or vanish. (Case: a side list jumped five times in 14 seconds. Two checks had looked at the page, but not from the start.)
 - Text at 200% and by keyboard alone.
 - Choices the page made for its reader (a default, a recommendation, an order): are they the best for this person?
 
